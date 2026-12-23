@@ -1,0 +1,21 @@
+@startuml
+title Login flow
+autonumber
+actor User
+participant "Web App" as Web
+participant "Auth Service" as Auth
+database "User DB" as DB
+User -> Web: enter credentials
+Web -> Auth: validate(token)
+activate Auth
+Auth -> DB: SELECT user
+DB --> Auth: user row
+alt credentials valid
+    Auth --> Web: session token
+    Web --> User: welcome back
+else invalid
+    Auth --> Web: 401 Unauthorized
+    Web --> User: please retry
+end
+deactivate Auth
+@enduml

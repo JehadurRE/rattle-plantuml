@@ -1,0 +1,8 @@
+@startuml
+participant A
+participant B
+participant C
+A -> B: this is a very long message label that needs room between participants
+B -> C: another quite long label spanning the second gap here
+A -> C: direct long message across both gaps with plenty of text
+@enduml

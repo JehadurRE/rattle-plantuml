@@ -1,0 +1,5 @@
+@startuml
+!theme cyborg
+Alice -> Bob: dark theme
+Bob --> Alice: ok
+@enduml

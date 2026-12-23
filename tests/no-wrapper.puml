@@ -1,0 +1,2 @@
+Alice -> Bob: no startuml wrapper
+Bob --> Alice: still works

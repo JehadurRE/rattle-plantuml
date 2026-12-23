@@ -1,0 +1,10 @@
+@startuml
+title Notes + autonumber
+autonumber
+Alice -> Bob: request
+note right: processing happens here
+Bob -> Carol: delegate
+note over Bob, Carol: shared context
+Carol --> Bob: result
+Bob --> Alice: response
+@enduml

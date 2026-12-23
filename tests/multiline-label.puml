@@ -1,0 +1,4 @@
+@startuml
+Alice -> Bob: first line\nsecond line\nthird line
+Bob --> Alice: ok\ndone
+@enduml

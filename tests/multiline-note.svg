@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="402.5" height="279" viewBox="0 0 402.5 279" font-family="'Noto Sans','Noto Sans Bengali',sans-serif">
+<rect x="0" y="0" width="402.5" height="279" fill="#ffffff"/>
+<line x1="62" y1="54" x2="62" y2="217" stroke="#8a9bb0" stroke-dasharray="5 4"/>
+<line x1="198" y1="54" x2="198" y2="217" stroke="#8a9bb0" stroke-dasharray="5 4"/>
+<line x1="62" y1="102.3" x2="196" y2="102.3" stroke="#333333" stroke-width="1.5"/>
+<path d="M187 97.8 L198 102.3 M187 106.8 L198 102.3" stroke="#333333" stroke-width="1.6" fill="none"/>
+<text x="130" y="85" font-size="13" text-anchor="middle" fill="#1a1a2e">hello</text>
+<path d="M212 116.3 L389.5 116.3 L400.5 127.3 L400.5 162.8 L212 162.8 Z" fill="#fff8d6" stroke="#c9b458" stroke-width="1.2"/><path d="M389.5 116.3 L389.5 127.3 L400.5 127.3" fill="none" stroke="#c9b458"/>
+<text x="306.3" y="135.9" font-size="13" text-anchor="middle" fill="#1a1a2e">A note can also be defined<tspan x="306.3" dy="16.3">on several lines</tspan></text>
+<line x1="198" y1="195" x2="64" y2="195" stroke="#333333" stroke-width="1.5" stroke-dasharray="6 4"/>
+<path d="M73 190.5 L62 195 M73 199.5 L62 195" stroke="#333333" stroke-width="1.6" fill="none"/>
+<text x="130" y="177.8" font-size="13" text-anchor="middle" fill="#1a1a2e">ok</text>
+<rect x="26" y="14" width="72" height="40" rx="4" fill="#e8eef7" stroke="#5b7fa6" stroke-width="1.4"/><text x="62" y="38.6" font-size="13" text-anchor="middle" fill="#1a1a2e" font-weight="bold">Alice</text>
+<rect x="26" y="217" width="72" height="40" rx="4" fill="#e8eef7" stroke="#5b7fa6" stroke-width="1.4"/><text x="62" y="241.6" font-size="13" text-anchor="middle" fill="#1a1a2e" font-weight="bold">Alice</text>
+<rect x="162" y="14" width="72" height="40" rx="4" fill="#e8eef7" stroke="#5b7fa6" stroke-width="1.4"/><text x="198" y="38.6" font-size="13" text-anchor="middle" fill="#1a1a2e" font-weight="bold">Bob</text>
+<rect x="162" y="217" width="72" height="40" rx="4" fill="#e8eef7" stroke="#5b7fa6" stroke-width="1.4"/><text x="198" y="241.6" font-size="13" text-anchor="middle" fill="#1a1a2e" font-weight="bold">Bob</text>
+</svg>

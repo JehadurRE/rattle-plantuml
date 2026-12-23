@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="396" height="290.8" viewBox="0 0 396 290.8" font-family="'Noto Sans','Noto Sans Bengali',sans-serif">
+<rect x="0" y="0" width="396" height="290.8" fill="#ffffff"/>
+<rect x="16" y="16" width="228" height="68" rx="6" fill="lightblue" fill-opacity="0.55" stroke="#8a9bb0" stroke-dasharray="5 4"/>
+<text x="130" y="28" font-size="12" text-anchor="middle" fill="#1a1a2e" font-weight="bold">Internal Service</text>
+<line x1="62" y1="74" x2="62" y2="228.8" stroke="#8a9bb0" stroke-dasharray="5 4"/>
+<line x1="198" y1="74" x2="198" y2="228.8" stroke="#8a9bb0" stroke-dasharray="5 4"/>
+<line x1="334" y1="74" x2="334" y2="228.8" stroke="#8a9bb0" stroke-dasharray="5 4"/>
+<line x1="62" y1="122.3" x2="196" y2="122.3" stroke="#333333" stroke-width="1.5"/>
+<path d="M187 117.8 L198 122.3 M187 126.8 L198 122.3" stroke="#333333" stroke-width="1.6" fill="none"/>
+<text x="130" y="105" font-size="13" text-anchor="middle" fill="#1a1a2e">hello</text>
+<line x1="198" y1="164.5" x2="332" y2="164.5" stroke="#333333" stroke-width="1.5"/>
+<path d="M323 160 L334 164.5 M323 169 L334 164.5" stroke="#333333" stroke-width="1.6" fill="none"/>
+<text x="266" y="147.3" font-size="13" text-anchor="middle" fill="#1a1a2e">hello</text>
+<line x1="334" y1="206.8" x2="64" y2="206.8" stroke="#333333" stroke-width="1.5"/>
+<path d="M73 202.3 L62 206.8 M73 211.3 L62 206.8" stroke="#333333" stroke-width="1.6" fill="none"/>
+<text x="198" y="189.5" font-size="13" text-anchor="middle" fill="#1a1a2e">hello</text>
+<rect x="26" y="34" width="72" height="40" rx="4" fill="#e8eef7" stroke="#5b7fa6" stroke-width="1.4"/><text x="62" y="58.6" font-size="13" text-anchor="middle" fill="#1a1a2e" font-weight="bold">Bob</text>
+<rect x="26" y="228.8" width="72" height="40" rx="4" fill="#e8eef7" stroke="#5b7fa6" stroke-width="1.4"/><text x="62" y="253.3" font-size="13" text-anchor="middle" fill="#1a1a2e" font-weight="bold">Bob</text>
+<rect x="162" y="34" width="72" height="40" rx="4" fill="#e8eef7" stroke="#5b7fa6" stroke-width="1.4"/><text x="198" y="58.6" font-size="13" text-anchor="middle" fill="#1a1a2e" font-weight="bold">Alice</text>
+<rect x="162" y="228.8" width="72" height="40" rx="4" fill="#e8eef7" stroke="#5b7fa6" stroke-width="1.4"/><text x="198" y="253.3" font-size="13" text-anchor="middle" fill="#1a1a2e" font-weight="bold">Alice</text>
+<rect x="298" y="34" width="72" height="40" rx="4" fill="#e8eef7" stroke="#5b7fa6" stroke-width="1.4"/><text x="334" y="58.6" font-size="13" text-anchor="middle" fill="#1a1a2e" font-weight="bold">Other</text>
+<rect x="298" y="228.8" width="72" height="40" rx="4" fill="#e8eef7" stroke="#5b7fa6" stroke-width="1.4"/><text x="334" y="253.3" font-size="13" text-anchor="middle" fill="#1a1a2e" font-weight="bold">Other</text>
+</svg>

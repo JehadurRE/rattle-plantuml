@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="419.4" height="402.8" viewBox="0 0 419.4 402.8" font-family="'Noto Sans','Noto Sans Bengali',sans-serif">
+<rect x="0" y="0" width="419.4" height="402.8" fill="#ffffff"/>
+<text x="209.7" y="32" font-size="17" text-anchor="middle" fill="#1a1a2e" font-weight="bold">বাংলা সিকোয়েন্স</text>
+<line x1="69" y1="115.5" x2="69" y2="312.5" stroke="#8a9bb0" stroke-dasharray="5 4"/>
+<line x1="216.8" y1="115.5" x2="216.8" y2="312.5" stroke="#8a9bb0" stroke-dasharray="5 4"/>
+<line x1="357.4" y1="115.5" x2="357.4" y2="312.5" stroke="#8a9bb0" stroke-dasharray="5 4"/>
+<line x1="69" y1="163.8" x2="214.8" y2="163.8" stroke="#333333" stroke-width="1.5"/>
+<path d="M205.8 159.3 L216.8 163.8 M205.8 168.3 L216.8 163.8" stroke="#333333" stroke-width="1.6" fill="none"/>
+<text x="142.9" y="146.5" font-size="13" text-anchor="middle" fill="#1a1a2e">লগইন অনুরোধ</text>
+<line x1="216.8" y1="206" x2="355.4" y2="206" stroke="#333333" stroke-width="1.5"/>
+<path d="M346.4 201.5 L357.4 206 M346.4 210.5 L357.4 206" stroke="#333333" stroke-width="1.6" fill="none"/>
+<text x="287.1" y="188.8" font-size="13" text-anchor="middle" fill="#1a1a2e">তথ্য যাচাই</text>
+<line x1="357.4" y1="248.3" x2="218.8" y2="248.3" stroke="#333333" stroke-width="1.5" stroke-dasharray="6 4"/>
+<path d="M227.8 243.8 L216.8 248.3 M227.8 252.8 L216.8 248.3" stroke="#333333" stroke-width="1.6" fill="none"/>
+<text x="287.1" y="231" font-size="13" text-anchor="middle" fill="#1a1a2e">সফল</text>
+<line x1="216.8" y1="290.5" x2="71" y2="290.5" stroke="#333333" stroke-width="1.5" stroke-dasharray="6 4"/>
+<path d="M80 286 L69 290.5 M80 295 L69 290.5" stroke="#333333" stroke-width="1.6" fill="none"/>
+<text x="142.9" y="273.3" font-size="13" text-anchor="middle" fill="#1a1a2e">স্বাগতম!</text>
+<g stroke="#5b7fa6" stroke-width="1.6" fill="none"><circle cx="69" cy="56.3" r="7" fill="#e8eef7"/><path d="M69 63.3 L69 80.3 M58 70.3 L80 70.3 M69 80.3 L59 94.3 M69 80.3 L79 94.3"/></g><text x="69" y="107.3" font-size="13" text-anchor="middle" fill="#1a1a2e" font-weight="bold">ব্যবহারকারী</text>
+<g stroke="#5b7fa6" stroke-width="1.6" fill="none"><circle cx="69" cy="321.5" r="7" fill="#e8eef7"/><path d="M69 328.5 L69 345.5 M58 335.5 L80 335.5 M69 345.5 L59 359.5 M69 345.5 L79 359.5"/></g><text x="69" y="372.5" font-size="13" text-anchor="middle" fill="#1a1a2e" font-weight="bold">ব্যবহারকারী</text>
+<rect x="176.1" y="47.3" width="81.4" height="68.3" rx="4" fill="#e8eef7" stroke="#5b7fa6" stroke-width="1.4"/><text x="216.8" y="85.9" font-size="13" text-anchor="middle" fill="#1a1a2e" font-weight="bold">ওয়েব অ্যাপ</text>
+<rect x="176.1" y="312.5" width="81.4" height="68.3" rx="4" fill="#e8eef7" stroke="#5b7fa6" stroke-width="1.4"/><text x="216.8" y="351.2" font-size="13" text-anchor="middle" fill="#1a1a2e" font-weight="bold">ওয়েব অ্যাপ</text>
+<path d="M321.4 54.3 L321.4 108.5 A36 7 0 0 0 393.4 108.5 L393.4 54.3 A36 7 0 0 0 321.4 54.3" fill="#e8eef7" stroke="#5b7fa6" stroke-width="1.4"/><path d="M321.4 54.3 A36 7 0 0 0 393.4 54.3" fill="none" stroke="#5b7fa6" stroke-width="1.4"/><text x="357.4" y="89.9" font-size="13" text-anchor="middle" fill="#1a1a2e" font-weight="bold">ডাটাবেস</text>
+<path d="M321.4 319.5 L321.4 373.8 A36 7 0 0 0 393.4 373.8 L393.4 319.5 A36 7 0 0 0 321.4 319.5" fill="#e8eef7" stroke="#5b7fa6" stroke-width="1.4"/><path d="M321.4 319.5 A36 7 0 0 0 393.4 319.5" fill="none" stroke="#5b7fa6" stroke-width="1.4"/><text x="357.4" y="355.2" font-size="13" text-anchor="middle" fill="#1a1a2e" font-weight="bold">ডাটাবেস</text>
+</svg>

@@ -1,0 +1,8 @@
+@startuml
+Alice -> Bob: hello
+note right
+  A note can also be defined
+  on several lines
+end note
+Bob --> Alice: ok
+@enduml

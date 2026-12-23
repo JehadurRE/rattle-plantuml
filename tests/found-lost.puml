@@ -1,0 +1,6 @@
+@startuml
+[ -> Alice: found message
+Alice -> ]: lost message
+Alice -> Bob: normal
+Bob -> ]: also lost
+@enduml

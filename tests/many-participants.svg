@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1076" height="482" viewBox="0 0 1076 482" font-family="'Noto Sans','Noto Sans Bengali',sans-serif">
+<rect x="0" y="0" width="1076" height="482" fill="#ffffff"/>
+<line x1="62" y1="54" x2="62" y2="420" stroke="#8a9bb0" stroke-dasharray="5 4"/>
+<line x1="198" y1="54" x2="198" y2="420" stroke="#8a9bb0" stroke-dasharray="5 4"/>
+<line x1="334" y1="54" x2="334" y2="420" stroke="#8a9bb0" stroke-dasharray="5 4"/>
+<line x1="470" y1="54" x2="470" y2="420" stroke="#8a9bb0" stroke-dasharray="5 4"/>
+<line x1="606" y1="54" x2="606" y2="420" stroke="#8a9bb0" stroke-dasharray="5 4"/>
+<line x1="742" y1="54" x2="742" y2="420" stroke="#8a9bb0" stroke-dasharray="5 4"/>
+<line x1="878" y1="54" x2="878" y2="420" stroke="#8a9bb0" stroke-dasharray="5 4"/>
+<line x1="1014" y1="54" x2="1014" y2="420" stroke="#8a9bb0" stroke-dasharray="5 4"/>
+<line x1="62" y1="102.3" x2="196" y2="102.3" stroke="#333333" stroke-width="1.5"/>
+<path d="M187 97.8 L198 102.3 M187 106.8 L198 102.3" stroke="#333333" stroke-width="1.6" fill="none"/>
+<text x="130" y="85" font-size="13" text-anchor="middle" fill="#1a1a2e">step 1</text>
+<line x1="198" y1="144.5" x2="332" y2="144.5" stroke="#333333" stroke-width="1.5"/>
+<path d="M323 140 L334 144.5 M323 149 L334 144.5" stroke="#333333" stroke-width="1.6" fill="none"/>
+<text x="266" y="127.3" font-size="13" text-anchor="middle" fill="#1a1a2e">step 2</text>
+<line x1="334" y1="186.8" x2="468" y2="186.8" stroke="#333333" stroke-width="1.5"/>
+<path d="M459 182.3 L470 186.8 M459 191.3 L470 186.8" stroke="#333333" stroke-width="1.6" fill="none"/>
+<text x="402" y="169.5" font-size="13" text-anchor="middle" fill="#1a1a2e">step 3</text>
+<line x1="470" y1="229" x2="604" y2="229" stroke="#333333" stroke-width="1.5"/>
+<path d="M595 224.5 L606 229 M595 233.5 L606 229" stroke="#333333" stroke-width="1.6" fill="none"/>
+<text x="538" y="211.8" font-size="13" text-anchor="middle" fill="#1a1a2e">step 4</text>
+<line x1="606" y1="271.3" x2="740" y2="271.3" stroke="#333333" stroke-width="1.5"/>
+<path d="M731 266.8 L742 271.3 M731 275.8 L742 271.3" stroke="#333333" stroke-width="1.6" fill="none"/>
+<text x="674" y="254" font-size="13" text-anchor="middle" fill="#1a1a2e">step 5</text>
+<line x1="742" y1="313.5" x2="876" y2="313.5" stroke="#333333" stroke-width="1.5"/>
+<path d="M867 309 L878 313.5 M867 318 L878 313.5" stroke="#333333" stroke-width="1.6" fill="none"/>
+<text x="810" y="296.3" font-size="13" text-anchor="middle" fill="#1a1a2e">step 6</text>
+<line x1="878" y1="355.8" x2="1012" y2="355.8" stroke="#333333" stroke-width="1.5"/>
+<path d="M1003 351.3 L1014 355.8 M1003 360.3 L1014 355.8" stroke="#333333" stroke-width="1.6" fill="none"/>
+<text x="946" y="338.5" font-size="13" text-anchor="middle" fill="#1a1a2e">step 7</text>
+<line x1="1014" y1="398" x2="64" y2="398" stroke="#333333" stroke-width="1.5" stroke-dasharray="6 4"/>
+<path d="M73 393.5 L62 398 M73 402.5 L62 398" stroke="#333333" stroke-width="1.6" fill="none"/>
+<text x="538" y="380.8" font-size="13" text-anchor="middle" fill="#1a1a2e">done</text>
+<rect x="26" y="14" width="72" height="40" rx="4" fill="#e8eef7" stroke="#5b7fa6" stroke-width="1.4"/><text x="62" y="38.6" font-size="13" text-anchor="middle" fill="#1a1a2e" font-weight="bold">P1</text>
+<rect x="26" y="420" width="72" height="40" rx="4" fill="#e8eef7" stroke="#5b7fa6" stroke-width="1.4"/><text x="62" y="444.6" font-size="13" text-anchor="middle" fill="#1a1a2e" font-weight="bold">P1</text>
+<rect x="162" y="14" width="72" height="40" rx="4" fill="#e8eef7" stroke="#5b7fa6" stroke-width="1.4"/><text x="198" y="38.6" font-size="13" text-anchor="middle" fill="#1a1a2e" font-weight="bold">P2</text>
+<rect x="162" y="420" width="72" height="40" rx="4" fill="#e8eef7" stroke="#5b7fa6" stroke-width="1.4"/><text x="198" y="444.6" font-size="13" text-anchor="middle" fill="#1a1a2e" font-weight="bold">P2</text>
+<rect x="298" y="14" width="72" height="40" rx="4" fill="#e8eef7" stroke="#5b7fa6" stroke-width="1.4"/><text x="334" y="38.6" font-size="13" text-anchor="middle" fill="#1a1a2e" font-weight="bold">P3</text>
+<rect x="298" y="420" width="72" height="40" rx="4" fill="#e8eef7" stroke="#5b7fa6" stroke-width="1.4"/><text x="334" y="444.6" font-size="13" text-anchor="middle" fill="#1a1a2e" font-weight="bold">P3</text>
+<rect x="434" y="14" width="72" height="40" rx="4" fill="#e8eef7" stroke="#5b7fa6" stroke-width="1.4"/><text x="470" y="38.6" font-size="13" text-anchor="middle" fill="#1a1a2e" font-weight="bold">P4</text>
+<rect x="434" y="420" width="72" height="40" rx="4" fill="#e8eef7" stroke="#5b7fa6" stroke-width="1.4"/><text x="470" y="444.6" font-size="13" text-anchor="middle" fill="#1a1a2e" font-weight="bold">P4</text>
+<rect x="570" y="14" width="72" height="40" rx="4" fill="#e8eef7" stroke="#5b7fa6" stroke-width="1.4"/><text x="606" y="38.6" font-size="13" text-anchor="middle" fill="#1a1a2e" font-weight="bold">P5</text>
+<rect x="570" y="420" width="72" height="40" rx="4" fill="#e8eef7" stroke="#5b7fa6" stroke-width="1.4"/><text x="606" y="444.6" font-size="13" text-anchor="middle" fill="#1a1a2e" font-weight="bold">P5</text>
+<rect x="706" y="14" width="72" height="40" rx="4" fill="#e8eef7" stroke="#5b7fa6" stroke-width="1.4"/><text x="742" y="38.6" font-size="13" text-anchor="middle" fill="#1a1a2e" font-weight="bold">P6</text>
+<rect x="706" y="420" width="72" height="40" rx="4" fill="#e8eef7" stroke="#5b7fa6" stroke-width="1.4"/><text x="742" y="444.6" font-size="13" text-anchor="middle" fill="#1a1a2e" font-weight="bold">P6</text>
+<rect x="842" y="14" width="72" height="40" rx="4" fill="#e8eef7" stroke="#5b7fa6" stroke-width="1.4"/><text x="878" y="38.6" font-size="13" text-anchor="middle" fill="#1a1a2e" font-weight="bold">P7</text>
+<rect x="842" y="420" width="72" height="40" rx="4" fill="#e8eef7" stroke="#5b7fa6" stroke-width="1.4"/><text x="878" y="444.6" font-size="13" text-anchor="middle" fill="#1a1a2e" font-weight="bold">P7</text>
+<rect x="978" y="14" width="72" height="40" rx="4" fill="#e8eef7" stroke="#5b7fa6" stroke-width="1.4"/><text x="1014" y="38.6" font-size="13" text-anchor="middle" fill="#1a1a2e" font-weight="bold">P8</text>
+<rect x="978" y="420" width="72" height="40" rx="4" fill="#e8eef7" stroke="#5b7fa6" stroke-width="1.4"/><text x="1014" y="444.6" font-size="13" text-anchor="middle" fill="#1a1a2e" font-weight="bold">P8</text>
+</svg>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940.6" height="270.8" viewBox="0 0 940.6 270.8" font-family="'Noto Sans','Noto Sans Bengali',sans-serif">
+<rect x="0" y="0" width="940.6" height="270.8" fill="#ffffff"/>
+<line x1="62" y1="54" x2="62" y2="208.8" stroke="#8a9bb0" stroke-dasharray="5 4"/>
+<line x1="524.4" y1="54" x2="524.4" y2="208.8" stroke="#8a9bb0" stroke-dasharray="5 4"/>
+<line x1="878.6" y1="54" x2="878.6" y2="208.8" stroke="#8a9bb0" stroke-dasharray="5 4"/>
+<line x1="62" y1="102.3" x2="522.4" y2="102.3" stroke="#333333" stroke-width="1.5"/>
+<path d="M513.4 97.8 L524.4 102.3 M513.4 106.8 L524.4 102.3" stroke="#333333" stroke-width="1.6" fill="none"/>
+<text x="293.2" y="85" font-size="13" text-anchor="middle" fill="#1a1a2e">this is a very long message label that needs room between participants</text>
+<line x1="524.4" y1="144.5" x2="876.6" y2="144.5" stroke="#333333" stroke-width="1.5"/>
+<path d="M867.6 140 L878.6 144.5 M867.6 149 L878.6 144.5" stroke="#333333" stroke-width="1.6" fill="none"/>
+<text x="701.5" y="127.3" font-size="13" text-anchor="middle" fill="#1a1a2e">another quite long label spanning the second gap here</text>
+<line x1="62" y1="186.8" x2="876.6" y2="186.8" stroke="#333333" stroke-width="1.5"/>
+<path d="M867.6 182.3 L878.6 186.8 M867.6 191.3 L878.6 186.8" stroke="#333333" stroke-width="1.6" fill="none"/>
+<text x="470.3" y="169.5" font-size="13" text-anchor="middle" fill="#1a1a2e">direct long message across both gaps with plenty of text</text>
+<rect x="26" y="14" width="72" height="40" rx="4" fill="#e8eef7" stroke="#5b7fa6" stroke-width="1.4"/><text x="62" y="38.6" font-size="13" text-anchor="middle" fill="#1a1a2e" font-weight="bold">A</text>
+<rect x="26" y="208.8" width="72" height="40" rx="4" fill="#e8eef7" stroke="#5b7fa6" stroke-width="1.4"/><text x="62" y="233.3" font-size="13" text-anchor="middle" fill="#1a1a2e" font-weight="bold">A</text>
+<rect x="488.4" y="14" width="72" height="40" rx="4" fill="#e8eef7" stroke="#5b7fa6" stroke-width="1.4"/><text x="524.4" y="38.6" font-size="13" text-anchor="middle" fill="#1a1a2e" font-weight="bold">B</text>
+<rect x="488.4" y="208.8" width="72" height="40" rx="4" fill="#e8eef7" stroke="#5b7fa6" stroke-width="1.4"/><text x="524.4" y="233.3" font-size="13" text-anchor="middle" fill="#1a1a2e" font-weight="bold">B</text>
+<rect x="842.6" y="14" width="72" height="40" rx="4" fill="#e8eef7" stroke="#5b7fa6" stroke-width="1.4"/><text x="878.6" y="38.6" font-size="13" text-anchor="middle" fill="#1a1a2e" font-weight="bold">C</text>
+<rect x="842.6" y="208.8" width="72" height="40" rx="4" fill="#e8eef7" stroke="#5b7fa6" stroke-width="1.4"/><text x="878.6" y="233.3" font-size="13" text-anchor="middle" fill="#1a1a2e" font-weight="bold">C</text>
+</svg>

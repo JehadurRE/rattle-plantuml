@@ -1,0 +1,11 @@
+@startuml
+Alice -> Bob: process items
+loop each item
+    break item invalid
+        Bob --> Alice: abort
+    end
+end
+critical section
+    Bob -> DB: write
+end
+@enduml

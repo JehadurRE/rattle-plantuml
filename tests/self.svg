@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="351.8" height="279" viewBox="0 0 351.8 279" font-family="'Noto Sans','Noto Sans Bengali',sans-serif">
+<rect x="0" y="0" width="351.8" height="279" fill="#ffffff"/>
+<line x1="62" y1="54" x2="62" y2="217" stroke="#8a9bb0" stroke-dasharray="5 4"/>
+<line x1="289.8" y1="54" x2="289.8" y2="217" stroke="#8a9bb0" stroke-dasharray="5 4"/>
+<path d="M67 126.8 L114 126.8 L114 146.8 L68 146.8" fill="none" stroke="#333333" stroke-width="1.5"/>
+<path d="M78 142.3 L67 146.8 M78 151.3 L67 146.8" stroke="#333333" stroke-width="1.6" fill="none"/>
+<text x="122" y="85" font-size="13" text-anchor="start" fill="#1a1a2e">This is a signal to self.<tspan x="122" dy="16.3">It also demonstrates</tspan><tspan x="122" dy="16.3">multiline labels</tspan></text>
+<line x1="62" y1="195" x2="287.8" y2="195" stroke="#333333" stroke-width="1.5"/>
+<path d="M278.8 190.5 L289.8 195 M278.8 199.5 L289.8 195" stroke="#333333" stroke-width="1.6" fill="none"/>
+<text x="175.9" y="177.8" font-size="13" text-anchor="middle" fill="#1a1a2e">hello</text>
+<rect x="26" y="14" width="72" height="40" rx="4" fill="#e8eef7" stroke="#5b7fa6" stroke-width="1.4"/><text x="62" y="38.6" font-size="13" text-anchor="middle" fill="#1a1a2e" font-weight="bold">Alice</text>
+<rect x="26" y="217" width="72" height="40" rx="4" fill="#e8eef7" stroke="#5b7fa6" stroke-width="1.4"/><text x="62" y="241.6" font-size="13" text-anchor="middle" fill="#1a1a2e" font-weight="bold">Alice</text>
+<rect x="253.8" y="14" width="72" height="40" rx="4" fill="#e8eef7" stroke="#5b7fa6" stroke-width="1.4"/><text x="289.8" y="38.6" font-size="13" text-anchor="middle" fill="#1a1a2e" font-weight="bold">Bob</text>
+<rect x="253.8" y="217" width="72" height="40" rx="4" fill="#e8eef7" stroke="#5b7fa6" stroke-width="1.4"/><text x="289.8" y="241.6" font-size="13" text-anchor="middle" fill="#1a1a2e" font-weight="bold">Bob</text>
+</svg>

@@ -1,0 +1,12 @@
+@startuml
+boundary UI
+control Controller
+entity Order
+database DB
+UI -> Controller: submit
+Controller -> Order: validate
+Order -> DB: save
+DB --> Order: saved
+Order --> Controller: ok
+Controller --> UI: confirmed
+@enduml

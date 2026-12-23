@@ -1,0 +1,8 @@
+@startuml
+title Example Sequence
+header Page Header
+footer Page %page% of %lastpage%
+caption Figure 1: example
+Alice -> Bob: message 1
+Alice -> Bob: message 2
+@enduml

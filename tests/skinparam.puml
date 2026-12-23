@@ -1,0 +1,8 @@
+@startuml
+skinparam backgroundColor #EEEBDC
+skinparam sequenceArrowColor DeepSkyBlue
+skinparam participantBackgroundColor #DCEBFF
+skinparam participantBorderColor #2A7AB0
+Alice -> Bob: styled
+Bob --> Alice: reply
+@enduml

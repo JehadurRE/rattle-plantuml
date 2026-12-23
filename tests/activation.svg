@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="332.7" height="413.3" viewBox="0 0 332.7 413.3" font-family="'Noto Sans','Noto Sans Bengali',sans-serif">
+<rect x="0" y="0" width="332.7" height="413.3" fill="#ffffff"/>
+<line x1="62" y1="54" x2="62" y2="351.3" stroke="#8a9bb0" stroke-dasharray="5 4"/>
+<line x1="198" y1="54" x2="198" y2="351.3" stroke="#8a9bb0" stroke-dasharray="5 4"/>
+<rect x="193" y="116.3" width="10" height="231" fill="#e8eef7" stroke="#5b7fa6" stroke-width="1.1"/>
+<rect x="198" y="184.5" width="10" height="162.8" fill="#e8eef7" stroke="#5b7fa6" stroke-width="1.1"/>
+<rect x="203" y="285" width="10" height="62.3" fill="#e8eef7" stroke="#5b7fa6" stroke-width="1.1"/>
+<line x1="62" y1="102.3" x2="196" y2="102.3" stroke="#333333" stroke-width="1.5"/>
+<path d="M187 97.8 L198 102.3 M187 106.8 L198 102.3" stroke="#333333" stroke-width="1.6" fill="none"/>
+<text x="130" y="85" font-size="13" text-anchor="middle" fill="#1a1a2e">hello</text>
+<path d="M203 144.5 L250 144.5 L250 164.5 L204 164.5" fill="none" stroke="#333333" stroke-width="1.5"/>
+<path d="M214 160 L203 164.5 M214 169 L203 164.5" stroke="#333333" stroke-width="1.6" fill="none"/>
+<text x="258" y="135.3" font-size="13" text-anchor="start" fill="#1a1a2e">self call</text>
+<line x1="198" y1="220.8" x2="64" y2="220.8" stroke="#333333" stroke-width="1.5" stroke-dasharray="6 4"/>
+<path d="M73 216.3 L62 220.8 M73 225.3 L62 220.8" stroke="#333333" stroke-width="1.6" fill="none"/>
+<text x="130" y="203.5" font-size="13" text-anchor="middle" fill="#1a1a2e">done</text>
+<line x1="62" y1="271" x2="196" y2="271" stroke="#333333" stroke-width="1.5"/>
+<path d="M187 266.5 L198 271 M187 275.5 L198 271" stroke="#333333" stroke-width="1.6" fill="none"/>
+<text x="130" y="253.8" font-size="13" text-anchor="middle" fill="#1a1a2e">colored activation</text>
+<line x1="198" y1="321.3" x2="64" y2="321.3" stroke="#333333" stroke-width="1.5" stroke-dasharray="6 4"/>
+<path d="M73 316.8 L62 321.3 M73 325.8 L62 321.3" stroke="#333333" stroke-width="1.6" fill="none"/>
+<text x="130" y="304" font-size="13" text-anchor="middle" fill="#1a1a2e">ok</text>
+<rect x="26" y="14" width="72" height="40" rx="4" fill="#e8eef7" stroke="#5b7fa6" stroke-width="1.4"/><text x="62" y="38.6" font-size="13" text-anchor="middle" fill="#1a1a2e" font-weight="bold">Alice</text>
+<rect x="26" y="351.3" width="72" height="40" rx="4" fill="#e8eef7" stroke="#5b7fa6" stroke-width="1.4"/><text x="62" y="375.8" font-size="13" text-anchor="middle" fill="#1a1a2e" font-weight="bold">Alice</text>
+<rect x="162" y="14" width="72" height="40" rx="4" fill="#e8eef7" stroke="#5b7fa6" stroke-width="1.4"/><text x="198" y="38.6" font-size="13" text-anchor="middle" fill="#1a1a2e" font-weight="bold">Bob</text>
+<rect x="162" y="351.3" width="72" height="40" rx="4" fill="#e8eef7" stroke="#5b7fa6" stroke-width="1.4"/><text x="198" y="375.8" font-size="13" text-anchor="middle" fill="#1a1a2e" font-weight="bold">Bob</text>
+</svg>

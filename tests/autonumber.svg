@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="372.9" height="313" viewBox="0 0 372.9 313" font-family="'Noto Sans','Noto Sans Bengali',sans-serif">
+<rect x="0" y="0" width="372.9" height="313" fill="#ffffff"/>
+<line x1="62" y1="54" x2="62" y2="251" stroke="#8a9bb0" stroke-dasharray="5 4"/>
+<line x1="310.9" y1="54" x2="310.9" y2="251" stroke="#8a9bb0" stroke-dasharray="5 4"/>
+<line x1="62" y1="102.3" x2="308.9" y2="102.3" stroke="#333333" stroke-width="1.5"/>
+<path d="M299.9 97.8 L310.9 102.3 M299.9 106.8 L310.9 102.3" stroke="#333333" stroke-width="1.6" fill="none"/>
+<text x="186.5" y="85" font-size="13" text-anchor="middle" fill="#1a1a2e">1. Authentication Request</text>
+<line x1="310.9" y1="144.5" x2="64" y2="144.5" stroke="#333333" stroke-width="1.5"/>
+<path d="M73 140 L62 144.5 M73 149 L62 144.5" stroke="#333333" stroke-width="1.6" fill="none"/>
+<text x="186.5" y="127.3" font-size="13" text-anchor="middle" fill="#1a1a2e">2. Authentication Response</text>
+<line x1="62" y1="186.8" x2="308.9" y2="186.8" stroke="#333333" stroke-width="1.5"/>
+<path d="M299.9 182.3 L310.9 186.8 M299.9 191.3 L310.9 186.8" stroke="#333333" stroke-width="1.6" fill="none"/>
+<text x="186.5" y="169.5" font-size="13" text-anchor="middle" fill="#1a1a2e">40. Another authentication Request</text>
+<line x1="310.9" y1="229" x2="64" y2="229" stroke="#333333" stroke-width="1.5"/>
+<path d="M73 224.5 L62 229 M73 233.5 L62 229" stroke="#333333" stroke-width="1.6" fill="none"/>
+<text x="186.5" y="211.8" font-size="13" text-anchor="middle" fill="#1a1a2e">50. Another authentication Response</text>
+<rect x="26" y="14" width="72" height="40" rx="4" fill="#e8eef7" stroke="#5b7fa6" stroke-width="1.4"/><text x="62" y="38.6" font-size="13" text-anchor="middle" fill="#1a1a2e" font-weight="bold">Bob</text>
+<rect x="26" y="251" width="72" height="40" rx="4" fill="#e8eef7" stroke="#5b7fa6" stroke-width="1.4"/><text x="62" y="275.6" font-size="13" text-anchor="middle" fill="#1a1a2e" font-weight="bold">Bob</text>
+<rect x="274.9" y="14" width="72" height="40" rx="4" fill="#e8eef7" stroke="#5b7fa6" stroke-width="1.4"/><text x="310.9" y="38.6" font-size="13" text-anchor="middle" fill="#1a1a2e" font-weight="bold">Alice</text>
+<rect x="274.9" y="251" width="72" height="40" rx="4" fill="#e8eef7" stroke="#5b7fa6" stroke-width="1.4"/><text x="310.9" y="275.6" font-size="13" text-anchor="middle" fill="#1a1a2e" font-weight="bold">Alice</text>
+</svg>

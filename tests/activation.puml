@@ -1,0 +1,7 @@
+@startuml
+Alice -> Bob ++: hello
+Bob -> Bob ++: self call
+Bob --> Alice --: done
+Alice -> Bob ++ #FFBBBB: colored activation
+Bob --> Alice --: ok
+@enduml

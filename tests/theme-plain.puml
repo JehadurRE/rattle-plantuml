@@ -1,0 +1,5 @@
+@startuml
+!theme plain
+Alice -> Bob: plain theme
+Bob --> Alice: ok
+@enduml

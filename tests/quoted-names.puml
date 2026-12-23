@@ -1,0 +1,6 @@
+@startuml
+participant "Alice Smith" as Alice
+participant "Bob Jones" as Bob
+Alice -> Bob: hello there
+Bob --> Alice: hi Alice
+@enduml

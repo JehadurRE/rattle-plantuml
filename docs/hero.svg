@@ -1,0 +1,153 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="974" height="1298" viewBox="0 0 974 1298" font-family="'Noto Sans','Noto Sans Bengali',sans-serif">
+<rect width="974" height="1298" fill="#f4f6f9"/>
+<g transform="translate(18,18) scale(0.7954)">
+<rect x="0" y="0" width="578.3" height="659.8" fill="#ffffff"/>
+<text x="289.1" y="32" font-size="17" text-anchor="middle" fill="#1a1a2e" font-weight="bold">Login flow</text>
+<rect x="10" y="310.5" width="558.3" height="241" fill="#f4f6f9" fill-opacity="0.6" stroke="#5b7fa6" stroke-width="1.2"/>
+<path d="M10 310.5 L42.9 310.5 L34.9 329.5 L10 329.5 L10 310.5 Z" fill="#e8eef7" stroke="#5b7fa6" stroke-width="1.2"/>
+<text x="23.4" y="324.5" font-size="12" text-anchor="middle" fill="#1a1a2e" font-weight="bold">alt</text>
+<text x="50.9" y="324.5" font-size="12" text-anchor="start" fill="#1a1a2e">[credentials valid]</text>
+<line x1="10" y1="429" x2="568.3" y2="429" stroke="#5b7fa6" stroke-dasharray="6 4"/>
+<text x="20" y="444" font-size="12" text-anchor="start" fill="#1a1a2e">[invalid]</text>
+<line x1="62" y1="115.5" x2="62" y2="569.5" stroke="#8a9bb0" stroke-dasharray="5 4"/>
+<line x1="204.8" y1="115.5" x2="204.8" y2="569.5" stroke="#8a9bb0" stroke-dasharray="5 4"/>
+<line x1="360.6" y1="115.5" x2="360.6" y2="569.5" stroke="#8a9bb0" stroke-dasharray="5 4"/>
+<line x1="514.6" y1="115.5" x2="514.6" y2="569.5" stroke="#8a9bb0" stroke-dasharray="5 4"/>
+<rect x="355.6" y="220" width="10" height="335.5" fill="#e8eef7" stroke="#5b7fa6" stroke-width="1.1"/>
+<line x1="62" y1="163.8" x2="202.8" y2="163.8" stroke="#333333" stroke-width="1.5"/>
+<path d="M193.8 159.3 L204.8 163.8 M193.8 168.3 L204.8 163.8" stroke="#333333" stroke-width="1.6" fill="none"/>
+<text x="133.4" y="146.5" font-size="13" text-anchor="middle" fill="#1a1a2e">1. enter credentials</text>
+<line x1="204.8" y1="206" x2="358.6" y2="206" stroke="#333333" stroke-width="1.5"/>
+<path d="M349.6 201.5 L360.6 206 M349.6 210.5 L360.6 206" stroke="#333333" stroke-width="1.6" fill="none"/>
+<text x="282.7" y="188.8" font-size="13" text-anchor="middle" fill="#1a1a2e">2. validate(token)</text>
+<line x1="360.6" y1="256.3" x2="512.6" y2="256.3" stroke="#333333" stroke-width="1.5"/>
+<path d="M503.6 251.8 L514.6 256.3 M503.6 260.8 L514.6 256.3" stroke="#333333" stroke-width="1.6" fill="none"/>
+<text x="437.6" y="239" font-size="13" text-anchor="middle" fill="#1a1a2e">3. SELECT user</text>
+<line x1="514.6" y1="298.5" x2="362.6" y2="298.5" stroke="#333333" stroke-width="1.5" stroke-dasharray="6 4"/>
+<path d="M371.6 294 L360.6 298.5 M371.6 303 L360.6 298.5" stroke="#333333" stroke-width="1.6" fill="none"/>
+<text x="437.6" y="281.3" font-size="13" text-anchor="middle" fill="#1a1a2e">4. user row</text>
+<line x1="360.6" y1="370.8" x2="206.8" y2="370.8" stroke="#333333" stroke-width="1.5" stroke-dasharray="6 4"/>
+<path d="M215.8 366.3 L204.8 370.8 M215.8 375.3 L204.8 370.8" stroke="#333333" stroke-width="1.6" fill="none"/>
+<text x="282.7" y="353.5" font-size="13" text-anchor="middle" fill="#1a1a2e">5. session token</text>
+<line x1="204.8" y1="413" x2="64" y2="413" stroke="#333333" stroke-width="1.5" stroke-dasharray="6 4"/>
+<path d="M73 408.5 L62 413 M73 417.5 L62 413" stroke="#333333" stroke-width="1.6" fill="none"/>
+<text x="133.4" y="395.8" font-size="13" text-anchor="middle" fill="#1a1a2e">6. welcome back</text>
+<line x1="360.6" y1="481.3" x2="206.8" y2="481.3" stroke="#333333" stroke-width="1.5" stroke-dasharray="6 4"/>
+<path d="M215.8 476.8 L204.8 481.3 M215.8 485.8 L204.8 481.3" stroke="#333333" stroke-width="1.6" fill="none"/>
+<text x="282.7" y="464" font-size="13" text-anchor="middle" fill="#1a1a2e">7. 401 Unauthorized</text>
+<line x1="204.8" y1="523.5" x2="64" y2="523.5" stroke="#333333" stroke-width="1.5" stroke-dasharray="6 4"/>
+<path d="M73 519 L62 523.5 M73 528 L62 523.5" stroke="#333333" stroke-width="1.6" fill="none"/>
+<text x="133.4" y="506.3" font-size="13" text-anchor="middle" fill="#1a1a2e">8. please retry</text>
+<g stroke="#5b7fa6" stroke-width="1.6" fill="none"><circle cx="62" cy="56.3" r="7" fill="#e8eef7"/><path d="M62 63.3 L62 80.3 M51 70.3 L73 70.3 M62 80.3 L52 94.3 M62 80.3 L72 94.3"/></g><text x="62" y="107.3" font-size="13" text-anchor="middle" fill="#1a1a2e" font-weight="bold">User</text>
+<g stroke="#5b7fa6" stroke-width="1.6" fill="none"><circle cx="62" cy="578.5" r="7" fill="#e8eef7"/><path d="M62 585.5 L62 602.5 M51 592.5 L73 592.5 M62 602.5 L52 616.5 M62 602.5 L72 616.5"/></g><text x="62" y="629.5" font-size="13" text-anchor="middle" fill="#1a1a2e" font-weight="bold">User</text>
+<rect x="165.3" y="47.3" width="79" height="68.3" rx="4" fill="#e8eef7" stroke="#5b7fa6" stroke-width="1.4"/><text x="204.8" y="85.9" font-size="13" text-anchor="middle" fill="#1a1a2e" font-weight="bold">Web App</text>
+<rect x="165.3" y="569.5" width="79" height="68.3" rx="4" fill="#e8eef7" stroke="#5b7fa6" stroke-width="1.4"/><text x="204.8" y="608.2" font-size="13" text-anchor="middle" fill="#1a1a2e" font-weight="bold">Web App</text>
+<rect x="308.3" y="47.3" width="104.5" height="68.3" rx="4" fill="#e8eef7" stroke="#5b7fa6" stroke-width="1.4"/><text x="360.6" y="85.9" font-size="13" text-anchor="middle" fill="#1a1a2e" font-weight="bold">Auth Service</text>
+<rect x="308.3" y="569.5" width="104.5" height="68.3" rx="4" fill="#e8eef7" stroke="#5b7fa6" stroke-width="1.4"/><text x="360.6" y="608.2" font-size="13" text-anchor="middle" fill="#1a1a2e" font-weight="bold">Auth Service</text>
+<path d="M476.9 54.3 L476.9 108.5 A37.7 7 0 0 0 552.3 108.5 L552.3 54.3 A37.7 7 0 0 0 476.9 54.3" fill="#e8eef7" stroke="#5b7fa6" stroke-width="1.4"/><path d="M476.9 54.3 A37.7 7 0 0 0 552.3 54.3" fill="none" stroke="#5b7fa6" stroke-width="1.4"/><text x="514.6" y="89.9" font-size="13" text-anchor="middle" fill="#1a1a2e" font-weight="bold">User DB</text>
+<path d="M476.9 576.5 L476.9 630.8 A37.7 7 0 0 0 552.3 630.8 L552.3 576.5 A37.7 7 0 0 0 476.9 576.5" fill="#e8eef7" stroke="#5b7fa6" stroke-width="1.4"/><path d="M476.9 576.5 A37.7 7 0 0 0 552.3 576.5" fill="none" stroke="#5b7fa6" stroke-width="1.4"/><text x="514.6" y="612.2" font-size="13" text-anchor="middle" fill="#1a1a2e" font-weight="bold">User DB</text>
+</g>
+<text x="248" y="561" font-size="13" text-anchor="middle" fill="#445">Login flow, alt/else, autonumber</text>
+<g transform="translate(496,18) scale(1.1616)">
+<rect x="0" y="0" width="396" height="402.8" fill="#1e1e2e"/>
+<text x="198" y="32" font-size="17" text-anchor="middle" fill="#e6e9f0" font-weight="bold">Dark theme</text>
+<line x1="62" y1="115.5" x2="62" y2="312.5" stroke="#6c7086" stroke-dasharray="5 4"/>
+<line x1="198" y1="115.5" x2="198" y2="312.5" stroke="#6c7086" stroke-dasharray="5 4"/>
+<line x1="334" y1="115.5" x2="334" y2="312.5" stroke="#6c7086" stroke-dasharray="5 4"/>
+<line x1="62" y1="163.8" x2="196" y2="163.8" stroke="#cdd6f4" stroke-width="1.5"/>
+<path d="M187 159.3 L198 163.8 M187 168.3 L198 163.8" stroke="#cdd6f4" stroke-width="1.6" fill="none"/>
+<text x="130" y="146.5" font-size="13" text-anchor="middle" fill="#e6e9f0">GET /profile</text>
+<line x1="198" y1="206" x2="332" y2="206" stroke="#cdd6f4" stroke-width="1.5"/>
+<path d="M323 201.5 L334 206 M323 210.5 L334 206" stroke="#cdd6f4" stroke-width="1.6" fill="none"/>
+<text x="266" y="188.8" font-size="13" text-anchor="middle" fill="#e6e9f0">SELECT</text>
+<line x1="334" y1="248.3" x2="200" y2="248.3" stroke="#cdd6f4" stroke-width="1.5" stroke-dasharray="6 4"/>
+<path d="M209 243.8 L198 248.3 M209 252.8 L198 248.3" stroke="#cdd6f4" stroke-width="1.6" fill="none"/>
+<text x="266" y="231" font-size="13" text-anchor="middle" fill="#e6e9f0">row</text>
+<line x1="198" y1="290.5" x2="64" y2="290.5" stroke="#cdd6f4" stroke-width="1.5" stroke-dasharray="6 4"/>
+<path d="M73 286 L62 290.5 M73 295 L62 290.5" stroke="#cdd6f4" stroke-width="1.6" fill="none"/>
+<text x="130" y="273.3" font-size="13" text-anchor="middle" fill="#e6e9f0">200 OK</text>
+<g stroke="#89b4fa" stroke-width="1.6" fill="none"><circle cx="62" cy="56.3" r="7" fill="#313244"/><path d="M62 63.3 L62 80.3 M51 70.3 L73 70.3 M62 80.3 L52 94.3 M62 80.3 L72 94.3"/></g><text x="62" y="107.3" font-size="13" text-anchor="middle" fill="#e6e9f0" font-weight="bold">User</text>
+<g stroke="#89b4fa" stroke-width="1.6" fill="none"><circle cx="62" cy="321.5" r="7" fill="#313244"/><path d="M62 328.5 L62 345.5 M51 335.5 L73 335.5 M62 345.5 L52 359.5 M62 345.5 L72 359.5"/></g><text x="62" y="372.5" font-size="13" text-anchor="middle" fill="#e6e9f0" font-weight="bold">User</text>
+<rect x="162" y="47.3" width="72" height="68.3" rx="4" fill="#313244" stroke="#89b4fa" stroke-width="1.4"/><text x="198" y="85.9" font-size="13" text-anchor="middle" fill="#e6e9f0" font-weight="bold">API</text>
+<rect x="162" y="312.5" width="72" height="68.3" rx="4" fill="#313244" stroke="#89b4fa" stroke-width="1.4"/><text x="198" y="351.2" font-size="13" text-anchor="middle" fill="#e6e9f0" font-weight="bold">API</text>
+<path d="M298 54.3 L298 108.5 A36 7 0 0 0 370 108.5 L370 54.3 A36 7 0 0 0 298 54.3" fill="#313244" stroke="#89b4fa" stroke-width="1.4"/><path d="M298 54.3 A36 7 0 0 0 370 54.3" fill="none" stroke="#89b4fa" stroke-width="1.4"/><text x="334" y="89.9" font-size="13" text-anchor="middle" fill="#e6e9f0" font-weight="bold">DB</text>
+<path d="M298 319.5 L298 373.8 A36 7 0 0 0 370 373.8 L370 319.5 A36 7 0 0 0 298 319.5" fill="#313244" stroke="#89b4fa" stroke-width="1.4"/><path d="M298 319.5 A36 7 0 0 0 370 319.5" fill="none" stroke="#89b4fa" stroke-width="1.4"/><text x="334" y="355.2" font-size="13" text-anchor="middle" fill="#e6e9f0" font-weight="bold">DB</text>
+</g>
+<text x="726" y="504" font-size="13" text-anchor="middle" fill="#445">Dark theme</text>
+<g transform="translate(18,587) scale(1.0968)">
+<rect x="0" y="0" width="419.4" height="402.8" fill="#ffffff"/>
+<text x="209.7" y="32" font-size="17" text-anchor="middle" fill="#1a1a2e" font-weight="bold">বাংলা সিকোয়েন্স</text>
+<line x1="69" y1="115.5" x2="69" y2="312.5" stroke="#8a9bb0" stroke-dasharray="5 4"/>
+<line x1="216.8" y1="115.5" x2="216.8" y2="312.5" stroke="#8a9bb0" stroke-dasharray="5 4"/>
+<line x1="357.4" y1="115.5" x2="357.4" y2="312.5" stroke="#8a9bb0" stroke-dasharray="5 4"/>
+<line x1="69" y1="163.8" x2="214.8" y2="163.8" stroke="#333333" stroke-width="1.5"/>
+<path d="M205.8 159.3 L216.8 163.8 M205.8 168.3 L216.8 163.8" stroke="#333333" stroke-width="1.6" fill="none"/>
+<text x="142.9" y="146.5" font-size="13" text-anchor="middle" fill="#1a1a2e">লগইন অনুরোধ</text>
+<line x1="216.8" y1="206" x2="355.4" y2="206" stroke="#333333" stroke-width="1.5"/>
+<path d="M346.4 201.5 L357.4 206 M346.4 210.5 L357.4 206" stroke="#333333" stroke-width="1.6" fill="none"/>
+<text x="287.1" y="188.8" font-size="13" text-anchor="middle" fill="#1a1a2e">তথ্য যাচাই</text>
+<line x1="357.4" y1="248.3" x2="218.8" y2="248.3" stroke="#333333" stroke-width="1.5" stroke-dasharray="6 4"/>
+<path d="M227.8 243.8 L216.8 248.3 M227.8 252.8 L216.8 248.3" stroke="#333333" stroke-width="1.6" fill="none"/>
+<text x="287.1" y="231" font-size="13" text-anchor="middle" fill="#1a1a2e">সফল</text>
+<line x1="216.8" y1="290.5" x2="71" y2="290.5" stroke="#333333" stroke-width="1.5" stroke-dasharray="6 4"/>
+<path d="M80 286 L69 290.5 M80 295 L69 290.5" stroke="#333333" stroke-width="1.6" fill="none"/>
+<text x="142.9" y="273.3" font-size="13" text-anchor="middle" fill="#1a1a2e">স্বাগতম!</text>
+<g stroke="#5b7fa6" stroke-width="1.6" fill="none"><circle cx="69" cy="56.3" r="7" fill="#e8eef7"/><path d="M69 63.3 L69 80.3 M58 70.3 L80 70.3 M69 80.3 L59 94.3 M69 80.3 L79 94.3"/></g><text x="69" y="107.3" font-size="13" text-anchor="middle" fill="#1a1a2e" font-weight="bold">ব্যবহারকারী</text>
+<g stroke="#5b7fa6" stroke-width="1.6" fill="none"><circle cx="69" cy="321.5" r="7" fill="#e8eef7"/><path d="M69 328.5 L69 345.5 M58 335.5 L80 335.5 M69 345.5 L59 359.5 M69 345.5 L79 359.5"/></g><text x="69" y="372.5" font-size="13" text-anchor="middle" fill="#1a1a2e" font-weight="bold">ব্যবহারকারী</text>
+<rect x="176.1" y="47.3" width="81.4" height="68.3" rx="4" fill="#e8eef7" stroke="#5b7fa6" stroke-width="1.4"/><text x="216.8" y="85.9" font-size="13" text-anchor="middle" fill="#1a1a2e" font-weight="bold">ওয়েব অ্যাপ</text>
+<rect x="176.1" y="312.5" width="81.4" height="68.3" rx="4" fill="#e8eef7" stroke="#5b7fa6" stroke-width="1.4"/><text x="216.8" y="351.2" font-size="13" text-anchor="middle" fill="#1a1a2e" font-weight="bold">ওয়েব অ্যাপ</text>
+<path d="M321.4 54.3 L321.4 108.5 A36 7 0 0 0 393.4 108.5 L393.4 54.3 A36 7 0 0 0 321.4 54.3" fill="#e8eef7" stroke="#5b7fa6" stroke-width="1.4"/><path d="M321.4 54.3 A36 7 0 0 0 393.4 54.3" fill="none" stroke="#5b7fa6" stroke-width="1.4"/><text x="357.4" y="89.9" font-size="13" text-anchor="middle" fill="#1a1a2e" font-weight="bold">ডাটাবেস</text>
+<path d="M321.4 319.5 L321.4 373.8 A36 7 0 0 0 393.4 373.8 L393.4 319.5 A36 7 0 0 0 321.4 319.5" fill="#e8eef7" stroke="#5b7fa6" stroke-width="1.4"/><path d="M321.4 319.5 A36 7 0 0 0 393.4 319.5" fill="none" stroke="#5b7fa6" stroke-width="1.4"/><text x="357.4" y="355.2" font-size="13" text-anchor="middle" fill="#1a1a2e" font-weight="bold">ডাটাবেস</text>
+</g>
+<text x="248" y="1047" font-size="13" text-anchor="middle" fill="#445">Bengali labels</text>
+<g transform="translate(496,587) scale(1.0599)">
+<rect x="0" y="0" width="434" height="629.8" fill="#ffffff"/>
+<rect x="10" y="114.3" width="414" height="443.5" fill="#f4f6f9" fill-opacity="0.6" stroke="#5b7fa6" stroke-width="1.2"/>
+<path d="M10 114.3 L42.9 114.3 L34.9 133.3 L10 133.3 L10 114.3 Z" fill="#e8eef7" stroke="#5b7fa6" stroke-width="1.2"/>
+<text x="23.4" y="128.3" font-size="12" text-anchor="middle" fill="#1a1a2e" font-weight="bold">alt</text>
+<text x="50.9" y="128.3" font-size="12" text-anchor="start" fill="#1a1a2e">[successful case]</text>
+<line x1="10" y1="190.5" x2="424" y2="190.5" stroke="#5b7fa6" stroke-dasharray="6 4"/>
+<text x="20" y="205.5" font-size="12" text-anchor="start" fill="#1a1a2e">[some kind of failure]</text>
+<line x1="10" y1="477.5" x2="424" y2="477.5" stroke="#5b7fa6" stroke-dasharray="6 4"/>
+<text x="20" y="492.5" font-size="12" text-anchor="start" fill="#1a1a2e">[Another type of failure]</text>
+<rect x="20" y="254.8" width="394" height="218.8" fill="#f4f6f9" fill-opacity="0.6" stroke="#5b7fa6" stroke-width="1.2"/>
+<path d="M20 254.8 L69 254.8 L61 273.8 L20 273.8 L20 254.8 Z" fill="#e8eef7" stroke="#5b7fa6" stroke-width="1.2"/>
+<text x="41.5" y="268.8" font-size="12" text-anchor="middle" fill="#1a1a2e" font-weight="bold">group</text>
+<text x="77" y="268.8" font-size="12" text-anchor="start" fill="#1a1a2e">[My own label]</text>
+<rect x="30" y="327" width="374" height="88.3" fill="#f4f6f9" fill-opacity="0.6" stroke="#5b7fa6" stroke-width="1.2"/>
+<path d="M30 327 L72.2 327 L64.2 346 L30 346 L30 327 Z" fill="#e8eef7" stroke="#5b7fa6" stroke-width="1.2"/>
+<text x="48.1" y="341" font-size="12" text-anchor="middle" fill="#1a1a2e" font-weight="bold">loop</text>
+<text x="80.2" y="341" font-size="12" text-anchor="start" fill="#1a1a2e">[1000 times]</text>
+<line x1="62" y1="54" x2="62" y2="567.8" stroke="#8a9bb0" stroke-dasharray="5 4"/>
+<line x1="236" y1="54" x2="236" y2="567.8" stroke="#8a9bb0" stroke-dasharray="5 4"/>
+<line x1="372" y1="54" x2="372" y2="567.8" stroke="#8a9bb0" stroke-dasharray="5 4"/>
+<line x1="62" y1="102.3" x2="234" y2="102.3" stroke="#333333" stroke-width="1.5"/>
+<path d="M225 97.8 L236 102.3 M225 106.8 L236 102.3" stroke="#333333" stroke-width="1.6" fill="none"/>
+<text x="149" y="85" font-size="13" text-anchor="middle" fill="#1a1a2e">Authentication Request</text>
+<line x1="236" y1="174.5" x2="64" y2="174.5" stroke="#333333" stroke-width="1.5"/>
+<path d="M73 170 L62 174.5 M73 179 L62 174.5" stroke="#333333" stroke-width="1.6" fill="none"/>
+<text x="149" y="157.3" font-size="13" text-anchor="middle" fill="#1a1a2e">Authentication Accepted</text>
+<line x1="236" y1="242.8" x2="64" y2="242.8" stroke="#333333" stroke-width="1.5"/>
+<path d="M73 238.3 L62 242.8 M73 247.3 L62 242.8" stroke="#333333" stroke-width="1.6" fill="none"/>
+<text x="149" y="225.5" font-size="13" text-anchor="middle" fill="#1a1a2e">Authentication Failure</text>
+<line x1="62" y1="315" x2="370" y2="315" stroke="#333333" stroke-width="1.5"/>
+<path d="M361 310.5 L372 315 M361 319.5 L372 315" stroke="#333333" stroke-width="1.6" fill="none"/>
+<text x="217" y="297.8" font-size="13" text-anchor="middle" fill="#1a1a2e">Log attack start</text>
+<line x1="62" y1="387.3" x2="234" y2="387.3" stroke="#333333" stroke-width="1.5"/>
+<path d="M225 382.8 L236 387.3 M225 391.8 L236 387.3" stroke="#333333" stroke-width="1.6" fill="none"/>
+<text x="149" y="370" font-size="13" text-anchor="middle" fill="#1a1a2e">DNS Attack</text>
+<line x1="62" y1="445.5" x2="370" y2="445.5" stroke="#333333" stroke-width="1.5"/>
+<path d="M361 441 L372 445.5 M361 450 L372 445.5" stroke="#333333" stroke-width="1.6" fill="none"/>
+<text x="217" y="428.3" font-size="13" text-anchor="middle" fill="#1a1a2e">Log attack end</text>
+<line x1="236" y1="529.8" x2="64" y2="529.8" stroke="#333333" stroke-width="1.5"/>
+<path d="M73 525.3 L62 529.8 M73 534.3 L62 529.8" stroke="#333333" stroke-width="1.6" fill="none"/>
+<text x="149" y="512.5" font-size="13" text-anchor="middle" fill="#1a1a2e">Please repeat</text>
+<rect x="26" y="14" width="72" height="40" rx="4" fill="#e8eef7" stroke="#5b7fa6" stroke-width="1.4"/><text x="62" y="38.6" font-size="13" text-anchor="middle" fill="#1a1a2e" font-weight="bold">Alice</text>
+<rect x="26" y="567.8" width="72" height="40" rx="4" fill="#e8eef7" stroke="#5b7fa6" stroke-width="1.4"/><text x="62" y="592.3" font-size="13" text-anchor="middle" fill="#1a1a2e" font-weight="bold">Alice</text>
+<rect x="200" y="14" width="72" height="40" rx="4" fill="#e8eef7" stroke="#5b7fa6" stroke-width="1.4"/><text x="236" y="38.6" font-size="13" text-anchor="middle" fill="#1a1a2e" font-weight="bold">Bob</text>
+<rect x="200" y="567.8" width="72" height="40" rx="4" fill="#e8eef7" stroke="#5b7fa6" stroke-width="1.4"/><text x="236" y="592.3" font-size="13" text-anchor="middle" fill="#1a1a2e" font-weight="bold">Bob</text>
+<rect x="336" y="14" width="72" height="40" rx="4" fill="#e8eef7" stroke="#5b7fa6" stroke-width="1.4"/><text x="372" y="38.6" font-size="13" text-anchor="middle" fill="#1a1a2e" font-weight="bold">Log</text>
+<rect x="336" y="567.8" width="72" height="40" rx="4" fill="#e8eef7" stroke="#5b7fa6" stroke-width="1.4"/><text x="372" y="592.3" font-size="13" text-anchor="middle" fill="#1a1a2e" font-weight="bold">Log</text>
+</g>
+<text x="726" y="1272" font-size="13" text-anchor="middle" fill="#445">Nested alt / group / loop</text>
+</svg>

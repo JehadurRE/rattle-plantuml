@@ -1,0 +1,11 @@
+@startuml
+box "Backend" #LightBlue
+participant API
+participant Worker
+end box
+database DB
+API -> Worker ++: job
+Worker -> DB: write
+DB --> Worker: ok
+Worker --> API --: done
+@enduml

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="396" height="228.5" viewBox="0 0 396 228.5" font-family="'Noto Sans','Noto Sans Bengali',sans-serif">
+<rect x="0" y="0" width="396" height="228.5" fill="#ffffff"/>
+<line x1="62" y1="54" x2="62" y2="166.5" stroke="#8a9bb0" stroke-dasharray="5 4"/>
+<line x1="198" y1="54" x2="198" y2="166.5" stroke="#8a9bb0" stroke-dasharray="5 4"/>
+<line x1="334" y1="54" x2="334" y2="166.5" stroke="#8a9bb0" stroke-dasharray="5 4"/>
+<line x1="62" y1="102.3" x2="196" y2="102.3" stroke="#333333" stroke-width="1.5"/>
+<path d="M187 97.8 L198 102.3 M187 106.8 L198 102.3" stroke="#333333" stroke-width="1.6" fill="none"/>
+<text x="130" y="85" font-size="13" text-anchor="middle" fill="#1a1a2e">msg 1</text>
+<line x1="198" y1="144.5" x2="332" y2="144.5" stroke="#333333" stroke-width="1.5"/>
+<path d="M323 140 L334 144.5 M323 149 L334 144.5" stroke="#333333" stroke-width="1.6" fill="none"/>
+<text x="266" y="127.3" font-size="13" text-anchor="middle" fill="#1a1a2e">msg 2</text>
+<rect x="26" y="14" width="72" height="40" rx="4" fill="#e8eef7" stroke="#5b7fa6" stroke-width="1.4"/><text x="62" y="38.6" font-size="13" text-anchor="middle" fill="#1a1a2e" font-weight="bold">First</text>
+<rect x="26" y="166.5" width="72" height="40" rx="4" fill="#e8eef7" stroke="#5b7fa6" stroke-width="1.4"/><text x="62" y="191.1" font-size="13" text-anchor="middle" fill="#1a1a2e" font-weight="bold">First</text>
+<rect x="162" y="14" width="72" height="40" rx="4" fill="#e8eef7" stroke="#5b7fa6" stroke-width="1.4"/><text x="198" y="38.6" font-size="13" text-anchor="middle" fill="#1a1a2e" font-weight="bold">Middle</text>
+<rect x="162" y="166.5" width="72" height="40" rx="4" fill="#e8eef7" stroke="#5b7fa6" stroke-width="1.4"/><text x="198" y="191.1" font-size="13" text-anchor="middle" fill="#1a1a2e" font-weight="bold">Middle</text>
+<rect x="298" y="14" width="72" height="40" rx="4" fill="#e8eef7" stroke="#5b7fa6" stroke-width="1.4"/><text x="334" y="38.6" font-size="13" text-anchor="middle" fill="#1a1a2e" font-weight="bold">Last</text>
+<rect x="298" y="166.5" width="72" height="40" rx="4" fill="#e8eef7" stroke="#5b7fa6" stroke-width="1.4"/><text x="334" y="191.1" font-size="13" text-anchor="middle" fill="#1a1a2e" font-weight="bold">Last</text>
+</svg>

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="396" height="414.8" viewBox="0 0 396 414.8" font-family="'Noto Sans','Noto Sans Bengali',sans-serif">
+<rect x="0" y="0" width="396" height="414.8" fill="#ffffff"/>
+<text x="198" y="32" font-size="17" text-anchor="middle" fill="#1a1a2e" font-weight="bold">Notes + autonumber</text>
+<line x1="62" y1="87.3" x2="62" y2="352.8" stroke="#8a9bb0" stroke-dasharray="5 4"/>
+<line x1="198" y1="87.3" x2="198" y2="352.8" stroke="#8a9bb0" stroke-dasharray="5 4"/>
+<line x1="334" y1="87.3" x2="334" y2="352.8" stroke="#8a9bb0" stroke-dasharray="5 4"/>
+<line x1="62" y1="135.5" x2="196" y2="135.5" stroke="#333333" stroke-width="1.5"/>
+<path d="M187 131 L198 135.5 M187 140 L198 135.5" stroke="#333333" stroke-width="1.6" fill="none"/>
+<text x="130" y="118.3" font-size="13" text-anchor="middle" fill="#1a1a2e">1. request</text>
+<path d="M212 149.5 L379.1 149.5 L390.1 160.5 L390.1 179.8 L212 179.8 Z" fill="#fff8d6" stroke="#c9b458" stroke-width="1.2"/><path d="M379.1 149.5 L379.1 160.5 L390.1 160.5" fill="none" stroke="#c9b458"/>
+<text x="301.1" y="169.2" font-size="13" text-anchor="middle" fill="#1a1a2e">processing happens here</text>
+<line x1="198" y1="212" x2="332" y2="212" stroke="#333333" stroke-width="1.5"/>
+<path d="M323 207.5 L334 212 M323 216.5 L334 212" stroke="#333333" stroke-width="1.6" fill="none"/>
+<text x="266" y="194.8" font-size="13" text-anchor="middle" fill="#1a1a2e">2. delegate</text>
+<path d="M178 226 L343 226 L354 237 L354 256.3 L178 256.3 Z" fill="#fff8d6" stroke="#c9b458" stroke-width="1.2"/><path d="M343 226 L343 237 L354 237" fill="none" stroke="#c9b458"/>
+<text x="266" y="245.7" font-size="13" text-anchor="middle" fill="#1a1a2e">shared context</text>
+<line x1="334" y1="288.5" x2="200" y2="288.5" stroke="#333333" stroke-width="1.5" stroke-dasharray="6 4"/>
+<path d="M209 284 L198 288.5 M209 293 L198 288.5" stroke="#333333" stroke-width="1.6" fill="none"/>
+<text x="266" y="271.3" font-size="13" text-anchor="middle" fill="#1a1a2e">3. result</text>
+<line x1="198" y1="330.8" x2="64" y2="330.8" stroke="#333333" stroke-width="1.5" stroke-dasharray="6 4"/>
+<path d="M73 326.3 L62 330.8 M73 335.3 L62 330.8" stroke="#333333" stroke-width="1.6" fill="none"/>
+<text x="130" y="313.5" font-size="13" text-anchor="middle" fill="#1a1a2e">4. response</text>
+<rect x="26" y="47.3" width="72" height="40" rx="4" fill="#e8eef7" stroke="#5b7fa6" stroke-width="1.4"/><text x="62" y="71.8" font-size="13" text-anchor="middle" fill="#1a1a2e" font-weight="bold">Alice</text>
+<rect x="26" y="352.8" width="72" height="40" rx="4" fill="#e8eef7" stroke="#5b7fa6" stroke-width="1.4"/><text x="62" y="377.3" font-size="13" text-anchor="middle" fill="#1a1a2e" font-weight="bold">Alice</text>
+<rect x="162" y="47.3" width="72" height="40" rx="4" fill="#e8eef7" stroke="#5b7fa6" stroke-width="1.4"/><text x="198" y="71.8" font-size="13" text-anchor="middle" fill="#1a1a2e" font-weight="bold">Bob</text>
+<rect x="162" y="352.8" width="72" height="40" rx="4" fill="#e8eef7" stroke="#5b7fa6" stroke-width="1.4"/><text x="198" y="377.3" font-size="13" text-anchor="middle" fill="#1a1a2e" font-weight="bold">Bob</text>
+<rect x="298" y="47.3" width="72" height="40" rx="4" fill="#e8eef7" stroke="#5b7fa6" stroke-width="1.4"/><text x="334" y="71.8" font-size="13" text-anchor="middle" fill="#1a1a2e" font-weight="bold">Carol</text>
+<rect x="298" y="352.8" width="72" height="40" rx="4" fill="#e8eef7" stroke="#5b7fa6" stroke-width="1.4"/><text x="334" y="377.3" font-size="13" text-anchor="middle" fill="#1a1a2e" font-weight="bold">Carol</text>
+</svg>

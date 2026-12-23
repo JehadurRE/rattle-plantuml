@@ -1,0 +1,11 @@
+@startuml
+!theme cyborg
+title Dark theme
+actor User
+participant API
+database DB
+User -> API: GET /profile
+API -> DB: SELECT
+DB --> API: row
+API --> User: 200 OK
+@enduml

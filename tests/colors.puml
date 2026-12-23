@@ -1,0 +1,7 @@
+@startuml
+participant Alice #FFBBBB
+participant Bob #99FF99
+Alice -> Bob: hello
+Bob -[#red]> Alice: colored reply
+Alice -[#blue,dashed]-> Bob: dashed blue
+@enduml

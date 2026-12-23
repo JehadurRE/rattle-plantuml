@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="696.1" height="496.3" viewBox="0 0 696.1 496.3" font-family="'Noto Sans','Noto Sans Bengali',sans-serif">
+<rect x="0" y="0" width="696.1" height="496.3" fill="#ffffff"/>
+<line x1="62" y1="82.3" x2="62" y2="406" stroke="#8a9bb0" stroke-dasharray="5 4"/>
+<line x1="198" y1="82.3" x2="198" y2="406" stroke="#8a9bb0" stroke-dasharray="5 4"/>
+<line x1="334.4" y1="82.3" x2="334.4" y2="406" stroke="#8a9bb0" stroke-dasharray="5 4"/>
+<line x1="484.5" y1="82.3" x2="484.5" y2="406" stroke="#8a9bb0" stroke-dasharray="5 4"/>
+<line x1="634.1" y1="82.3" x2="634.1" y2="406" stroke="#8a9bb0" stroke-dasharray="5 4"/>
+<line x1="62" y1="130.5" x2="196" y2="130.5" stroke="#333333" stroke-width="1.5"/>
+<path d="M187 126 L198 130.5 M187 135 L198 130.5" stroke="#333333" stroke-width="1.6" fill="none"/>
+<text x="130" y="113.3" font-size="13" text-anchor="middle" fill="#1a1a2e">POST /orders</text>
+<line x1="198" y1="172.8" x2="332.4" y2="172.8" stroke="#333333" stroke-width="1.5"/>
+<path d="M323.4 168.3 L334.4 172.8 M323.4 177.3 L334.4 172.8" stroke="#333333" stroke-width="1.6" fill="none"/>
+<text x="266.2" y="155.5" font-size="13" text-anchor="middle" fill="#1a1a2e">createOrder()</text>
+<line x1="334.4" y1="215" x2="482.5" y2="215" stroke="#333333" stroke-width="1.5"/>
+<path d="M473.5 210.5 L484.5 215 M473.5 219.5 L484.5 215" stroke="#333333" stroke-width="1.6" fill="none"/>
+<text x="409.4" y="197.8" font-size="13" text-anchor="middle" fill="#1a1a2e">INSERT order</text>
+<line x1="484.5" y1="257.3" x2="336.4" y2="257.3" stroke="#333333" stroke-width="1.5" stroke-dasharray="6 4"/>
+<path d="M345.4 252.8 L334.4 257.3 M345.4 261.8 L334.4 257.3" stroke="#333333" stroke-width="1.6" fill="none"/>
+<text x="409.4" y="240" font-size="13" text-anchor="middle" fill="#1a1a2e">order id</text>
+<line x1="334.4" y1="299.5" x2="632.1" y2="299.5" stroke="#333333" stroke-width="1.5"/>
+<path d="M623.1 295 L634.1 299.5 M623.1 304 L634.1 299.5" stroke="#333333" stroke-width="1.6" fill="none"/>
+<text x="484.3" y="282.3" font-size="13" text-anchor="middle" fill="#1a1a2e">enqueue email</text>
+<line x1="334.4" y1="341.8" x2="200" y2="341.8" stroke="#333333" stroke-width="1.5" stroke-dasharray="6 4"/>
+<path d="M209 337.3 L198 341.8 M209 346.3 L198 341.8" stroke="#333333" stroke-width="1.6" fill="none"/>
+<text x="266.2" y="324.5" font-size="13" text-anchor="middle" fill="#1a1a2e">201 Created</text>
+<line x1="198" y1="384" x2="64" y2="384" stroke="#333333" stroke-width="1.5" stroke-dasharray="6 4"/>
+<path d="M73 379.5 L62 384 M73 388.5 L62 384" stroke="#333333" stroke-width="1.6" fill="none"/>
+<text x="130" y="366.8" font-size="13" text-anchor="middle" fill="#1a1a2e">order confirmed</text>
+<g stroke="#5b7fa6" stroke-width="1.6" fill="none"><circle cx="62" cy="23" r="7" fill="#e8eef7"/><path d="M62 30 L62 47 M51 37 L73 37 M62 47 L52 61 M62 47 L72 61"/></g><text x="62" y="74" font-size="13" text-anchor="middle" fill="#1a1a2e" font-weight="bold">User</text>
+<g stroke="#5b7fa6" stroke-width="1.6" fill="none"><circle cx="62" cy="415" r="7" fill="#e8eef7"/><path d="M62 422 L62 439 M51 429 L73 429 M62 439 L52 453 M62 439 L72 453"/></g><text x="62" y="466" font-size="13" text-anchor="middle" fill="#1a1a2e" font-weight="bold">User</text>
+<rect x="162" y="14" width="72" height="68.3" rx="4" fill="#e8eef7" stroke="#5b7fa6" stroke-width="1.4"/><text x="198" y="52.7" font-size="13" text-anchor="middle" fill="#1a1a2e" font-weight="bold">API</text>
+<rect x="162" y="406" width="72" height="68.3" rx="4" fill="#e8eef7" stroke="#5b7fa6" stroke-width="1.4"/><text x="198" y="444.7" font-size="13" text-anchor="middle" fill="#1a1a2e" font-weight="bold">API</text>
+<rect x="298" y="14" width="72.8" height="68.3" rx="4" fill="#e8eef7" stroke="#5b7fa6" stroke-width="1.4"/><text x="334.4" y="52.7" font-size="13" text-anchor="middle" fill="#1a1a2e" font-weight="bold">Service</text>
+<rect x="298" y="406" width="72.8" height="68.3" rx="4" fill="#e8eef7" stroke="#5b7fa6" stroke-width="1.4"/><text x="334.4" y="444.7" font-size="13" text-anchor="middle" fill="#1a1a2e" font-weight="bold">Service</text>
+<path d="M434.8 21 L434.8 75.3 A49.7 7 0 0 0 534.1 75.3 L534.1 21 A49.7 7 0 0 0 434.8 21" fill="#e8eef7" stroke="#5b7fa6" stroke-width="1.4"/><path d="M434.8 21 A49.7 7 0 0 0 534.1 21" fill="none" stroke="#5b7fa6" stroke-width="1.4"/><text x="484.5" y="56.7" font-size="13" text-anchor="middle" fill="#1a1a2e" font-weight="bold">PostgreSQL</text>
+<path d="M434.8 413 L434.8 467.3 A49.7 7 0 0 0 534.1 467.3 L534.1 413 A49.7 7 0 0 0 434.8 413" fill="#e8eef7" stroke="#5b7fa6" stroke-width="1.4"/><path d="M434.8 413 A49.7 7 0 0 0 534.1 413" fill="none" stroke="#5b7fa6" stroke-width="1.4"/><text x="484.5" y="448.7" font-size="13" text-anchor="middle" fill="#1a1a2e" font-weight="bold">PostgreSQL</text>
+<path d="M606.1 14 L662.1 14 A8 34.1 0 0 1 662.1 82.3 L606.1 82.3 A8 34.1 0 0 1 606.1 14 Z" fill="#e8eef7" stroke="#5b7fa6" stroke-width="1.4"/><text x="634.1" y="52.7" font-size="13" text-anchor="middle" fill="#1a1a2e" font-weight="bold">Jobs</text>
+<path d="M606.1 406 L662.1 406 A8 34.1 0 0 1 662.1 474.3 L606.1 474.3 A8 34.1 0 0 1 606.1 406 Z" fill="#e8eef7" stroke="#5b7fa6" stroke-width="1.4"/><text x="634.1" y="444.7" font-size="13" text-anchor="middle" fill="#1a1a2e" font-weight="bold">Jobs</text>
+</svg>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="228.5" viewBox="0 0 320 228.5" font-family="'Noto Sans','Noto Sans Bengali',sans-serif">
+<rect x="0" y="0" width="320" height="228.5" fill="#ffffff"/>
+<line x1="82.4" y1="54" x2="82.4" y2="166.5" stroke="#8a9bb0" stroke-dasharray="5 4"/>
+<line x1="241.1" y1="54" x2="241.1" y2="166.5" stroke="#8a9bb0" stroke-dasharray="5 4"/>
+<line x1="82.4" y1="102.3" x2="239.1" y2="102.3" stroke="#333333" stroke-width="1.5"/>
+<path d="M230.1 97.8 L241.1 102.3 M230.1 106.8 L241.1 102.3" stroke="#333333" stroke-width="1.6" fill="none"/>
+<text x="161.8" y="85" font-size="13" text-anchor="middle" fill="#1a1a2e">hello there</text>
+<line x1="241.1" y1="144.5" x2="84.4" y2="144.5" stroke="#333333" stroke-width="1.5" stroke-dasharray="6 4"/>
+<path d="M93.4 140 L82.4 144.5 M93.4 149 L82.4 144.5" stroke="#333333" stroke-width="1.6" fill="none"/>
+<text x="161.8" y="127.3" font-size="13" text-anchor="middle" fill="#1a1a2e">hi Alice</text>
+<rect x="33.2" y="14" width="98.3" height="40" rx="4" fill="#e8eef7" stroke="#5b7fa6" stroke-width="1.4"/><text x="82.4" y="38.6" font-size="13" text-anchor="middle" fill="#1a1a2e" font-weight="bold">Alice Smith</text>
+<rect x="33.2" y="166.5" width="98.3" height="40" rx="4" fill="#e8eef7" stroke="#5b7fa6" stroke-width="1.4"/><text x="82.4" y="191.1" font-size="13" text-anchor="middle" fill="#1a1a2e" font-weight="bold">Alice Smith</text>
+<rect x="195.5" y="14" width="91.3" height="40" rx="4" fill="#e8eef7" stroke="#5b7fa6" stroke-width="1.4"/><text x="241.1" y="38.6" font-size="13" text-anchor="middle" fill="#1a1a2e" font-weight="bold">Bob Jones</text>
+<rect x="195.5" y="166.5" width="91.3" height="40" rx="4" fill="#e8eef7" stroke="#5b7fa6" stroke-width="1.4"/><text x="241.1" y="191.1" font-size="13" text-anchor="middle" fill="#1a1a2e" font-weight="bold">Bob Jones</text>
+</svg>

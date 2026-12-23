@@ -1,0 +1,17 @@
+@startuml
+participant Participant
+actor Actor
+boundary Boundary
+control Control
+entity Entity
+database Database
+collections Collections
+queue Queue
+Participant -> Actor: To actor
+Actor -> Boundary: To boundary
+Boundary -> Control: To control
+Control -> Entity: To entity
+Entity -> Database: To database
+Database -> Collections: To collections
+Collections -> Queue: To queue
+@enduml

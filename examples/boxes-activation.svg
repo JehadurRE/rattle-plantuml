@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="396" height="349" viewBox="0 0 396 349" font-family="'Noto Sans','Noto Sans Bengali',sans-serif">
+<rect x="0" y="0" width="396" height="349" fill="#ffffff"/>
+<rect x="16" y="16" width="228" height="68" rx="6" fill="lightblue" fill-opacity="0.55" stroke="#8a9bb0" stroke-dasharray="5 4"/>
+<text x="130" y="28" font-size="12" text-anchor="middle" fill="#1a1a2e" font-weight="bold">Backend</text>
+<line x1="62" y1="74" x2="62" y2="287" stroke="#8a9bb0" stroke-dasharray="5 4"/>
+<line x1="198" y1="74" x2="198" y2="287" stroke="#8a9bb0" stroke-dasharray="5 4"/>
+<line x1="334" y1="74" x2="334" y2="287" stroke="#8a9bb0" stroke-dasharray="5 4"/>
+<rect x="193" y="136.3" width="10" height="146.8" fill="#e8eef7" stroke="#5b7fa6" stroke-width="1.1"/>
+<line x1="62" y1="122.3" x2="196" y2="122.3" stroke="#333333" stroke-width="1.5"/>
+<path d="M187 117.8 L198 122.3 M187 126.8 L198 122.3" stroke="#333333" stroke-width="1.6" fill="none"/>
+<text x="130" y="105" font-size="13" text-anchor="middle" fill="#1a1a2e">job</text>
+<line x1="198" y1="172.5" x2="332" y2="172.5" stroke="#333333" stroke-width="1.5"/>
+<path d="M323 168 L334 172.5 M323 177 L334 172.5" stroke="#333333" stroke-width="1.6" fill="none"/>
+<text x="266" y="155.3" font-size="13" text-anchor="middle" fill="#1a1a2e">write</text>
+<line x1="334" y1="214.8" x2="200" y2="214.8" stroke="#333333" stroke-width="1.5" stroke-dasharray="6 4"/>
+<path d="M209 210.3 L198 214.8 M209 219.3 L198 214.8" stroke="#333333" stroke-width="1.6" fill="none"/>
+<text x="266" y="197.5" font-size="13" text-anchor="middle" fill="#1a1a2e">ok</text>
+<line x1="198" y1="257" x2="64" y2="257" stroke="#333333" stroke-width="1.5" stroke-dasharray="6 4"/>
+<path d="M73 252.5 L62 257 M73 261.5 L62 257" stroke="#333333" stroke-width="1.6" fill="none"/>
+<text x="130" y="239.8" font-size="13" text-anchor="middle" fill="#1a1a2e">done</text>
+<rect x="26" y="34" width="72" height="40" rx="4" fill="#e8eef7" stroke="#5b7fa6" stroke-width="1.4"/><text x="62" y="58.6" font-size="13" text-anchor="middle" fill="#1a1a2e" font-weight="bold">API</text>
+<rect x="26" y="287" width="72" height="40" rx="4" fill="#e8eef7" stroke="#5b7fa6" stroke-width="1.4"/><text x="62" y="311.6" font-size="13" text-anchor="middle" fill="#1a1a2e" font-weight="bold">API</text>
+<rect x="162" y="34" width="72" height="40" rx="4" fill="#e8eef7" stroke="#5b7fa6" stroke-width="1.4"/><text x="198" y="58.6" font-size="13" text-anchor="middle" fill="#1a1a2e" font-weight="bold">Worker</text>
+<rect x="162" y="287" width="72" height="40" rx="4" fill="#e8eef7" stroke="#5b7fa6" stroke-width="1.4"/><text x="198" y="311.6" font-size="13" text-anchor="middle" fill="#1a1a2e" font-weight="bold">Worker</text>
+<path d="M298 41 L298 67 A36 7 0 0 0 370 67 L370 41 A36 7 0 0 0 298 41" fill="#e8eef7" stroke="#5b7fa6" stroke-width="1.4"/><path d="M298 41 A36 7 0 0 0 370 41" fill="none" stroke="#5b7fa6" stroke-width="1.4"/><text x="334" y="62.6" font-size="13" text-anchor="middle" fill="#1a1a2e" font-weight="bold">DB</text>
+<path d="M298 294 L298 320 A36 7 0 0 0 370 320 L370 294 A36 7 0 0 0 298 294" fill="#e8eef7" stroke="#5b7fa6" stroke-width="1.4"/><path d="M298 294 A36 7 0 0 0 370 294" fill="none" stroke="#5b7fa6" stroke-width="1.4"/><text x="334" y="315.6" font-size="13" text-anchor="middle" fill="#1a1a2e" font-weight="bold">DB</text>
+</svg>

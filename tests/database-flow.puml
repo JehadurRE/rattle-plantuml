@@ -1,0 +1,14 @@
+@startuml
+actor User
+participant API
+participant Service
+database PostgreSQL as DB
+queue Jobs
+User -> API: POST /orders
+API -> Service: createOrder()
+Service -> DB: INSERT order
+DB --> Service: order id
+Service -> Jobs: enqueue email
+Service --> API: 201 Created
+API --> User: order confirmed
+@enduml

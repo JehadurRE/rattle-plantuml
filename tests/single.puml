@@ -1,0 +1,4 @@
+@startuml
+participant Solo
+Solo -> Solo: talking to myself
+@enduml

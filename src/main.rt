@@ -1,0 +1,2668 @@
+//! rattle-plantuml: PlantUML sequence diagrams -> SVG, in 100% Rattle.
+//! Zero dependencies. No Java, Graphviz or Docker.
+//! Re-implemented from the public PlantUML language documentation;
+//! no PlantUML source code was used. MIT license.
+
+#![dialect(Rust)]
+
+use std::io::{Read, Write};
+
+const VERSION: &str = "0.1.0";
+const USAGE: &str = "rattle-plantuml 0.1.0 — PlantUML sequence diagrams to SVG, in 100% Rattle
+
+USAGE:
+    rattle-plantuml [-tsvg] [-o <outdir>] <files...>
+    rattle-plantuml -pipe [-tsvg] < diagram.puml > diagram.svg
+
+ARGS:
+    <files...>        PlantUML files (.puml, .plantuml, .pu); '-' = stdin.
+                      Without -o, each input writes <name>.svg beside it.
+                      Multiple @startuml blocks in one file produce
+                      numbered/named outputs (name.svg, or <base>_001.svg).
+
+OPTIONS:
+    -tsvg             SVG output (default)
+    -tpng             PNG output (not in v0.1.0; planned for v0.2.0)
+    -o <outdir>       Output directory (created if needed).
+                      If the value ends in .svg it is the output file
+                      (single diagram only).
+    -pipe             Read stdin, write SVG to stdout
+        --check       Parse only: exit 0 if valid, diagnostics otherwise
+    -h, --help        Print this help
+    -v, --version     Print version
+
+EXAMPLES:
+    rattle-plantuml diagram.puml
+    rattle-plantuml -o out/ a.puml b.puml
+    cat diagram.puml | rattle-plantuml -pipe > diagram.svg
+    rattle-plantuml --check diagram.puml
+";
+
+// ---------- data model ----------
+
+#[derive(Clone)]
+struct Participant {
+    id: String,
+    label: String,
+    kind: String, // participant actor boundary control entity database collections queue
+    color: String,
+    order: i64,
+    seq: usize,
+    box_idx: i64,
+    created: bool, // declared via `create`: header appears at creation row
+}
+
+#[derive(Clone)]
+struct Event {
+    kind: String, // msg note group else end separator delay ref create destroy
+    a: i64,       // participant index or -1 (found/lost/none)
+    b: i64,
+    label: String,
+    extra: String, // arrow style / group kind / note side / color
+    color: String,
+    number: String, // autonumber prefix for messages
+    line: usize,
+}
+
+#[derive(Clone)]
+struct BoxDef {
+    label: String,
+    color: String,
+}
+
+#[derive(Clone)]
+struct Diagram {
+    name: String,
+    participants: Vec<Participant>,
+    events: Vec<Event>,
+    boxes: Vec<BoxDef>,
+    title: String,
+    header: String,
+    footer: String,
+    caption: String,
+    hide_footbox: bool,
+    bg: String,
+    arrow_color: String,
+    participant_bg: String,
+    participant_border: String,
+    lifeline_color: String,
+    note_bg: String,
+    note_border: String,
+    group_bg: String,
+    font_size: f64,
+    warnings: Vec<String>,
+}
+
+impl Diagram {
+    fn new() -> Diagram {
+        Diagram {
+            name: String::new(),
+            participants: Vec::new(),
+            events: Vec::new(),
+            boxes: Vec::new(),
+            title: String::new(),
+            header: String::new(),
+            footer: String::new(),
+            caption: String::new(),
+            hide_footbox: false,
+            bg: "#ffffff".to_string(),
+            arrow_color: "#333333".to_string(),
+            participant_bg: "#e8eef7".to_string(),
+            participant_border: "#5b7fa6".to_string(),
+            lifeline_color: "#8a9bb0".to_string(),
+            note_bg: "#fff8d6".to_string(),
+            note_border: "#c9b458".to_string(),
+            group_bg: "#f4f6f9".to_string(),
+            font_size: 13.0,
+            warnings: Vec::new(),
+        }
+    }
+    fn find(&self, id: &str) -> i64 {
+        for (i, p) in self.participants.iter().enumerate() {
+            if p.id == id {
+                return i as i64;
+            }
+        }
+        -1
+    }
+    fn ensure(&mut self, id: &str, label: &str, kind: &str, box_idx: i64) -> i64 {
+        let i = self.find(id);
+        if i >= 0 {
+            return i;
+        }
+        let seq = self.participants.len();
+        self.participants.push(Participant {
+            id: id.to_string(),
+            label: if label.is_empty() { id.to_string() } else { label.to_string() },
+            kind: kind.to_string(),
+            color: String::new(),
+            order: 0,
+            seq,
+            box_idx,
+            created: false,
+        });
+        (self.participants.len() - 1) as i64
+    }
+}
+
+struct PErr {
+    line: usize,
+    col: usize,
+    msg: String,
+}
+fn err(line: usize, col: usize, msg: String) -> PErr {
+    PErr { line, col, msg }
+}
+
+// ---------- text helpers ----------
+
+fn esc(s: &str) -> String {
+    let mut o = String::new();
+    for c in s.chars() {
+        match c {
+            '&' => o.push_str("&amp;"),
+            '<' => o.push_str("&lt;"),
+            '>' => o.push_str("&gt;"),
+            '"' => o.push_str("&quot;"),
+            _ => o.push(c),
+        }
+    }
+    o
+}
+
+fn fmt(x: f64) -> String {
+    let r = (x * 10.0).round() / 10.0;
+    if r == r.trunc() {
+        format!("{}", r as i64)
+    } else {
+        format!("{:.1}", r)
+    }
+}
+
+/// Rough advance width of one char at font size 1.0.
+fn char_w(c: char) -> f64 {
+    let u = c as u32;
+    if u < 0x20 {
+        return 0.0;
+    }
+    // combining marks (incl. Bengali vowel signs / virama) add no width
+    if (0x300..=0x36f).contains(&u)
+        || u == 0x9bc
+        || (0x9be..=0x9c4).contains(&u)
+        || (0x9c7..=0x9c8).contains(&u)
+        || (0x9cb..=0x9cd).contains(&u)
+        || u == 0x9d7
+        || (0x200b..=0x200f).contains(&u)
+        || u == 0xfe0f
+    {
+        return 0.0;
+    }
+    match c {
+        ' ' => 0.30,
+        'i' | 'l' | 'j' | '|' | '!' | '.' | ',' | ':' | ';' | '\'' | 'f' | 't' | 'r' | '('
+        | ')' | '[' | ']' => 0.34,
+        'm' | 'w' | 'M' | 'W' => 0.86,
+        'A'..='Z' => 0.68,
+        '0'..='9' => 0.56,
+        _ => {
+            if (0x980..=0x9ff).contains(&u) {
+                0.66 // Bengali
+            } else if (0x4e00..=0x9fff).contains(&u)
+                || (0x3040..=0x30ff).contains(&u)
+                || (0xac00..=0xd7af).contains(&u)
+            {
+                1.0 // CJK
+            } else if u >= 0x1f300 {
+                1.0 // emoji
+            } else {
+                0.56
+            }
+        }
+    }
+}
+
+/// Strip creole/HTML markup for width measurement.
+fn plain(s: &str) -> String {
+    let mut o = String::new();
+    let ch: Vec<char> = s.chars().collect();
+    let mut i = 0;
+    while i < ch.len() {
+        if ch[i] == '<' {
+            // skip <...> tag
+            let mut j = i + 1;
+            while j < ch.len() && ch[j] != '>' {
+                j += 1;
+            }
+            if j < ch.len() {
+                i = j + 1;
+                continue;
+            }
+        }
+        if i + 1 < ch.len()
+            && ((ch[i] == '*' && ch[i + 1] == '*')
+                || (ch[i] == '/' && ch[i + 1] == '/')
+                || (ch[i] == '_' && ch[i + 1] == '_')
+                || (ch[i] == '-' && ch[i + 1] == '-'))
+        {
+            i += 2;
+            continue;
+        }
+        if ch[i] == '[' && i + 1 < ch.len() && ch[i + 1] == '[' {
+            // [[url label]] -> label (or url)
+            let mut j = i + 2;
+            let mut inner = String::new();
+            while j + 1 < ch.len() && !(ch[j] == ']' && ch[j + 1] == ']') {
+                inner.push(ch[j]);
+                j += 1;
+            }
+            let label = match inner.find(' ') {
+                Some(p) => inner[p + 1..].to_string(),
+                None => inner,
+            };
+            o.push_str(&label);
+            i = if j + 1 < ch.len() { j + 2 } else { ch.len() };
+            continue;
+        }
+        o.push(ch[i]);
+        i += 1;
+    }
+    o
+}
+
+fn text_w(s: &str, fs: f64) -> f64 {
+    plain(s).chars().map(char_w).sum::<f64>() * fs
+}
+
+fn label_lines(s: &str) -> Vec<String> {
+    s.replace("\\n", "\n")
+        .split('\n')
+        .map(|l| l.trim().to_string())
+        .collect()
+}
+
+fn max_line_w(s: &str, fs: f64) -> f64 {
+    label_lines(s)
+        .iter()
+        .map(|l| text_w(l, fs))
+        .fold(0.0f64, |a, b| if b > a { b } else { a })
+}
+
+/// Render one line of creole-lite markup as SVG tspans.
+/// Supports **bold**, //italic//, __underline__, --strike--,
+/// <b>/<i>/<u>/<color:x>/<size:n> tags and [[url label]] links.
+fn rich_line(s: &str) -> String {
+    let ch: Vec<char> = s.chars().collect();
+    let mut o = String::new();
+    let mut i = 0;
+    let mut bold = false;
+    let mut italic = false;
+    let mut underline = false;
+    let mut strike = false;
+    let mut color = String::new();
+    let mut size = String::new();
+    let mut buf = String::new();
+    // flush buffered plain text with current style
+    macro_rules! flush {
+        () => {
+            if !buf.is_empty() {
+                let mut attrs = String::new();
+                if bold {
+                    attrs.push_str(" font-weight=\"bold\"");
+                }
+                if italic {
+                    attrs.push_str(" font-style=\"italic\"");
+                }
+                if underline || strike {
+                    let mut d = String::new();
+                    if underline {
+                        d.push_str("underline");
+                    }
+                    if strike {
+                        if !d.is_empty() {
+                            d.push(' ');
+                        }
+                        d.push_str("line-through");
+                    }
+                    attrs.push_str(&format!(" text-decoration=\"{}\"", d));
+                }
+                if !color.is_empty() {
+                    attrs.push_str(&format!(" fill=\"{}\"", esc(&color)));
+                }
+                if !size.is_empty() {
+                    attrs.push_str(&format!(" font-size=\"{}\"", esc(&size)));
+                }
+                if attrs.is_empty() {
+                    o.push_str(&esc(&buf));
+                } else {
+                    o.push_str(&format!("<tspan{}>{}</tspan>", attrs, esc(&buf)));
+                }
+                buf.clear();
+            }
+        };
+    }
+    while i < ch.len() {
+        if i + 1 < ch.len() && ch[i] == '*' && ch[i + 1] == '*' {
+            flush!();
+            bold = !bold;
+            i += 2;
+        } else if i + 1 < ch.len() && ch[i] == '/' && ch[i + 1] == '/' {
+            flush!();
+            italic = !italic;
+            i += 2;
+        } else if i + 1 < ch.len() && ch[i] == '_' && ch[i + 1] == '_' {
+            flush!();
+            underline = !underline;
+            i += 2;
+        } else if i + 1 < ch.len() && ch[i] == '-' && ch[i + 1] == '-' {
+            flush!();
+            strike = !strike;
+            i += 2;
+        } else if ch[i] == '<' {
+            let mut j = i + 1;
+            while j < ch.len() && ch[j] != '>' {
+                j += 1;
+            }
+            if j >= ch.len() {
+                buf.push(ch[i]);
+                i += 1;
+                continue;
+            }
+            let tag: String = ch[i + 1..j].iter().collect();
+            let tag = tag.trim().to_lowercase();
+            flush!();
+            if tag == "b" || tag == "strong" {
+                bold = true;
+            } else if tag == "/b" || tag == "/strong" {
+                bold = false;
+            } else if tag == "i" || tag == "em" {
+                italic = true;
+            } else if tag == "/i" || tag == "/em" {
+                italic = false;
+            } else if tag == "u" {
+                underline = true;
+            } else if tag == "/u" {
+                underline = false;
+            } else if tag == "s" || tag == "del" || tag == "strike" {
+                strike = true;
+            } else if tag == "/s" || tag == "/del" || tag == "/strike" {
+                strike = false;
+            } else if let Some(c) = tag.strip_prefix("color:") {
+                color = c.trim().to_string();
+            } else if tag == "/color" {
+                color.clear();
+            } else if let Some(n) = tag.strip_prefix("size:") {
+                size = n.trim().to_string();
+            } else if tag == "/size" {
+                size.clear();
+            }
+            // unknown tags (img, back, font...) are dropped, text stays
+            i = j + 1;
+        } else if ch[i] == '[' && i + 1 < ch.len() && ch[i + 1] == '[' {
+            let mut j = i + 2;
+            let mut inner = String::new();
+            while j + 1 < ch.len() && !(ch[j] == ']' && ch[j + 1] == ']') {
+                inner.push(ch[j]);
+                j += 1;
+            }
+            flush!();
+            let (url, label) = match inner.find(' ') {
+                Some(p) => (inner[..p].to_string(), inner[p + 1..].to_string()),
+                None => (inner.clone(), inner),
+            };
+            if url.starts_with("http://") || url.starts_with("https://") {
+                o.push_str(&format!(
+                    "<a href=\"{}\"><tspan fill=\"#1a5fb4\" text-decoration=\"underline\">{}</tspan></a>",
+                    esc(&url),
+                    esc(&label)
+                ));
+            } else {
+                o.push_str(&esc(&label));
+            }
+            i = if j + 1 < ch.len() { j + 2 } else { ch.len() };
+        } else {
+            buf.push(ch[i]);
+            i += 1;
+        }
+    }
+    flush!();
+    o
+}
+
+fn svg_text(x: f64, y: f64, s: &str, fs: f64, anchor: &str, fill: &str, weight: &str) -> String {
+    let lines = label_lines(s);
+    let lh = fs * 1.25;
+    let mut o = format!(
+        "<text x=\"{}\" y=\"{}\" font-size=\"{}\" text-anchor=\"{}\" fill=\"{}\"{}>",
+        fmt(x),
+        fmt(y),
+        fmt(fs),
+        anchor,
+        esc(fill),
+        if weight.is_empty() {
+            String::new()
+        } else {
+            format!(" font-weight=\"{}\"", weight)
+        }
+    );
+    for (i, l) in lines.iter().enumerate() {
+        if i == 0 {
+            o.push_str(&rich_line(l));
+        } else {
+            o.push_str(&format!(
+                "<tspan x=\"{}\" dy=\"{}\">{}</tspan>",
+                fmt(x),
+                fmt(lh),
+                rich_line(l)
+            ));
+        }
+    }
+    o.push_str("</text>");
+    o
+}
+
+fn valid_color(c: &str) -> bool {
+    let c = c.trim();
+    if c.starts_with('#') {
+        return c.len() >= 4
+            && c.len() <= 9
+            && c[1..].chars().all(|x| x.is_ascii_hexdigit());
+    }
+    !c.is_empty()
+        && c.len() <= 24
+        && c.chars().all(|x| x.is_ascii_alphabetic())
+}
+
+fn norm_color(c: &str) -> String {
+    let c = c.trim().trim_start_matches('#');
+    // PlantUML colors are written #red / #FF0000; SVG wants red / #ff0000
+    if c.len() == 3 || c.len() == 6 || c.len() == 8 {
+        if c.chars().all(|x| x.is_ascii_hexdigit()) {
+            return format!("#{}", c.to_lowercase());
+        }
+    }
+    c.to_lowercase()
+}
+
+// ---------- parsing ----------
+
+const PARTICIPANT_KINDS: [&str; 8] = [
+    "participant",
+    "actor",
+    "boundary",
+    "control",
+    "entity",
+    "database",
+    "collections",
+    "queue",
+];
+
+fn first_word(s: &str) -> String {
+    let mut w = String::new();
+    for c in s.chars() {
+        if c.is_alphanumeric() || c == '_' || c == '-' {
+            w.push(c.to_ascii_lowercase());
+        } else {
+            break;
+        }
+    }
+    w
+}
+
+/// Split a source into @startuml blocks. Returns (name, lines with
+/// 1-based line numbers). A file without @startuml is one block.
+fn split_blocks(src: &str) -> Result<Vec<(String, Vec<(usize, String)>)>, PErr> {
+    let mut blocks: Vec<(String, Vec<(usize, String)>)> = Vec::new();
+    let mut cur: Option<(String, Vec<(usize, String)>)> = None;
+    let mut saw_start = false;
+    for (idx, raw) in src.lines().enumerate() {
+        let ln = idx + 1;
+        let t = raw.trim();
+        let low = t.to_lowercase();
+        if low.starts_with("@start") {
+            let kind = first_word(&low[1..]);
+            if kind != "startuml" {
+                let name = kind.trim_start_matches("start").to_string();
+                return Err(err(
+                    ln,
+                    1,
+                    format!("unsupported diagram type: {}", name),
+                ));
+            }
+            saw_start = true;
+            let rest = t["@startuml".len()..].trim();
+            let name = rest
+                .trim_matches('"')
+                .split_whitespace()
+                .next()
+                .unwrap_or("")
+                .to_string();
+            cur = Some((name, Vec::new()));
+            continue;
+        }
+        if low.starts_with("@end") {
+            if let Some(b) = cur.take() {
+                blocks.push(b);
+            }
+            continue;
+        }
+        if let Some((_, lines)) = cur.as_mut() {
+            lines.push((ln, raw.to_string()));
+        } else if !saw_start && !t.is_empty() {
+            // bare source without @startuml: collect everything
+            if blocks.is_empty() {
+                blocks.push((String::new(), Vec::new()));
+            }
+            if let Some((_, lines)) = blocks.last_mut() {
+                lines.push((ln, raw.to_string()));
+            }
+        }
+    }
+    if let Some(b) = cur.take() {
+        blocks.push(b);
+    }
+    if blocks.is_empty() {
+        blocks.push((String::new(), Vec::new()));
+    }
+    Ok(blocks)
+}
+
+/// Remove ' line comments (outside quotes) from one line.
+fn strip_comment(s: &str) -> String {
+    let ch: Vec<char> = s.chars().collect();
+    let mut o = String::new();
+    let mut in_q = false;
+    let mut i = 0;
+    while i < ch.len() {
+        if ch[i] == '"' {
+            in_q = !in_q;
+            o.push(ch[i]);
+            i += 1;
+        } else if ch[i] == '\'' && !in_q {
+            break;
+        } else {
+            o.push(ch[i]);
+            i += 1;
+        }
+    }
+    o
+}
+
+/// Tokenize respecting "quoted strings". Quotes are kept on tokens.
+fn tokenize(s: &str) -> Vec<String> {
+    let mut toks = Vec::new();
+    let ch: Vec<char> = s.chars().collect();
+    let mut i = 0;
+    while i < ch.len() {
+        while i < ch.len() && ch[i].is_whitespace() {
+            i += 1;
+        }
+        if i >= ch.len() {
+            break;
+        }
+        let mut tok = String::new();
+        if ch[i] == '"' {
+            tok.push(ch[i]);
+            i += 1;
+            while i < ch.len() && ch[i] != '"' {
+                tok.push(ch[i]);
+                i += 1;
+            }
+            if i < ch.len() {
+                tok.push(ch[i]);
+                i += 1;
+            }
+        } else {
+            while i < ch.len() && !ch[i].is_whitespace() {
+                tok.push(ch[i]);
+                i += 1;
+            }
+        }
+        toks.push(tok);
+    }
+    toks
+}
+
+fn unquote(s: &str) -> String {
+    let s = s.trim();
+    if s.len() >= 2 && s.starts_with('"') && s.ends_with('"') {
+        s[1..s.len() - 1].to_string()
+    } else {
+        s.to_string()
+    }
+}
+
+fn apply_theme(d: &mut Diagram, name: &str) {
+    // Approximation of the common PlantUML themes (palette only).
+    match name {
+        "plain" | "mono" | "mimeograph" => {
+            d.bg = "#ffffff".into();
+            d.participant_bg = "#ffffff".into();
+            d.participant_border = "#000000".into();
+            d.arrow_color = "#000000".into();
+            d.lifeline_color = "#666666".into();
+            d.note_bg = "#ffffff".into();
+            d.note_border = "#000000".into();
+            d.group_bg = "#ffffff".into();
+        }
+        "cerulean" | "cerulean-outline" | "spacelab" | "spacelab-outline" | "materia"
+        | "materia-outline" | "blueprint" | "bluegray" => {
+            d.bg = "#ffffff".into();
+            d.participant_bg = "#d9e8f5".into();
+            d.participant_border = "#2a7ab0".into();
+            d.arrow_color = "#1a4a6b".into();
+            d.lifeline_color = "#7fb2d9".into();
+            d.note_bg = "#eaf4fb".into();
+            d.note_border = "#2a7ab0".into();
+            d.group_bg = "#f2f8fc".into();
+        }
+        "dark" | "cyborg" | "cyborg-outline" | "hacker" | "black-knight" | "superhero"
+        | "superhero-outline" | "crt-amber" | "crt-green" => {
+            d.bg = "#1e1e2e".into();
+            d.participant_bg = "#313244".into();
+            d.participant_border = "#89b4fa".into();
+            d.arrow_color = "#cdd6f4".into();
+            d.lifeline_color = "#6c7086".into();
+            d.note_bg = "#45475a".into();
+            d.note_border = "#f9e2af".into();
+            d.group_bg = "#26263a".into();
+        }
+        "minty" | "sandstone" | "united" | "vibrant" | "toy" | "sketchy" | "sketchy-outline"
+        | "mars" | "reddisch" | "reddish" | "silver" | "lightgray" | "metal" | "amiga"
+        | "aws-orange" | "cloudscape-design" => {
+            d.bg = "#fdfdf8".into();
+            d.participant_bg = "#fdeeda".into();
+            d.participant_border = "#d98a3d".into();
+            d.arrow_color = "#5a3a1a".into();
+            d.lifeline_color = "#d9b48a".into();
+            d.note_bg = "#fff3d6".into();
+            d.note_border = "#d98a3d".into();
+            d.group_bg = "#fdf6ec".into();
+        }
+        _ => {
+            d.warnings
+                .push(format!("warning: unknown theme '{}', using default palette", name));
+        }
+    }
+}
+
+fn apply_skinparam(d: &mut Diagram, key: &str, val: &str, ln: usize) {
+    let k = key.to_lowercase();
+    let v = val.trim().trim_matches('"');
+    let color = |d: &mut Diagram, slot: &str| {
+        if valid_color(&format!("#{}", v.trim_start_matches('#'))) || valid_color(v) {
+            let c = norm_color(v);
+            match slot {
+                "bg" => d.bg = c,
+                "arrow" => d.arrow_color = c,
+                "pbg" => d.participant_bg = c,
+                "pborder" => d.participant_border = c,
+                "lifeline" => d.lifeline_color = c,
+                "nbg" => d.note_bg = c,
+                "nborder" => d.note_border = c,
+                "gbg" => d.group_bg = c,
+                _ => {}
+            }
+        } else {
+            d.warnings
+                .push(format!("warning: {}: ignoring bad color '{}'", ln, v));
+        }
+    };
+    match k.as_str() {
+        "backgroundcolor" => color(d, "bg"),
+        "sequencearrowcolor" | "arrowcolor" => color(d, "arrow"),
+        "participantbackgroundcolor" => color(d, "pbg"),
+        "participantbordercolor" => color(d, "pborder"),
+        "sequencelifelinebordercolor" | "lifelinebordercolor" => color(d, "lifeline"),
+        "notebackgroundcolor" => color(d, "nbg"),
+        "notebordercolor" => color(d, "nborder"),
+        "groupbackgroundcolor" => color(d, "gbg"),
+        "defaultfontsize" | "sequenceparticipantfontsize" | "fontsize" => {
+            if let Ok(n) = v.parse::<f64>() {
+                if n >= 6.0 && n <= 48.0 {
+                    d.font_size = n;
+                }
+            }
+        }
+        "shadowing" | "handwritten" | "monochrome" | "defaultfontname"
+        | "sequenceparticipantfontname" | "sequencearrowthickness"
+        | "sequencelifelinethickness" | "participantpadding" | "boxpadding"
+        | "sequenceboxbackgroundcolor" | "sequenceboxbordercolor" | "actorstyle"
+        | "roundcorner" | "linetype" | "nodesep" | "ranksep" | "padding"
+        | "defaulttextalignment" | "wrapwidth" | "maxmessagesize" | "sequencegroupbordercolor"
+        | "sequencegroupheaderfontcolor" | "sequencegroupbodybackgroundcolor"
+        | "sequencegroupfontcolor" | "sequencegroupfontname" | "sequencegroupfontsize"
+        | "sequencedividerbackgroundcolor" | "sequencedividerbordercolor"
+        | "sequencereferencebackgroundcolor" | "sequencereferencebordercolor"
+        | "sequencereferenceheaderbackgroundcolor" | "actorbackgroundcolor"
+        | "actorbordercolor" | "databasebackgroundcolor" | "databasebordercolor"
+        | "entitybackgroundcolor" | "entitybordercolor" | "controlbackgroundcolor"
+        | "controlbordercolor" | "boundarybackgroundcolor" | "boundarybordercolor"
+        | "collectionsbackgroundcolor" | "collectionsbordercolor" | "queuebackgroundcolor"
+        | "queuebordercolor" | "titlefontcolor" | "titlefontsize" | "titlefontname"
+        | "headerfontcolor" | "footerfontcolor" | "captionfontcolor" | "notefontcolor"
+        | "notefontname" | "notefontsize" | "participantfontcolor" | "participantfontname"
+        | "participantfontsize" | "actorfontcolor" | "actorfontsize" | "style" => {
+            // recognized, no visual effect in v0.1.0
+        }
+        _ => {
+            d.warnings
+                .push(format!("warning: {}: ignoring unknown skinparam '{}'", ln, key));
+        }
+    }
+}
+
+struct Arrow {
+    start: usize, // byte index where arrow starts
+    end: usize,   // byte index after arrow (+ activation suffixes handled outside)
+    dashed: bool,
+    head: String, // open filled cross circle none
+    tail: String, // none cross circle
+    color: String,
+    reverse: bool,
+}
+
+/// Find a message arrow in a line. Handles ->, -->, ->>, ->x, ->o,
+/// x->, o->, <->, -[#red]>, -[dashed]->, ->/ (slanted, drawn flat).
+fn find_arrow(s: &str) -> Option<Arrow> {
+    let b: Vec<char> = s.chars().collect();
+    let byte_of = |ci: usize| -> usize {
+        s.char_indices()
+            .nth(ci)
+            .map(|(p, _)| p)
+            .unwrap_or(s.len())
+    };
+    let mut i = 0;
+    let mut in_q = false;
+    while i < b.len() {
+        if b[i] == '"' {
+            in_q = !in_q;
+            i += 1;
+            continue;
+        }
+        if in_q {
+            i += 1;
+            continue;
+        }
+        // arrow core starts at '-' or '<' followed by '-'
+        let rev = b[i] == '<' && i + 1 < b.len() && b[i + 1] == '-';
+        if b[i] == '-' || rev {
+            let start = i;
+            let mut j = if rev { i + 1 } else { i };
+            let mut dashes = 0;
+            let mut color = String::new();
+            let mut dashed = false;
+            // consume dashes and optional [style] groups
+            loop {
+                while j < b.len() && b[j] == '-' {
+                    dashes += 1;
+                    j += 1;
+                }
+                if j < b.len() && b[j] == '[' {
+                    let mut k = j + 1;
+                    let mut inner = String::new();
+                    while k < b.len() && b[k] != ']' {
+                        inner.push(b[k]);
+                        k += 1;
+                    }
+                    if k >= b.len() {
+                        break;
+                    }
+                    for part in inner.split(',') {
+                        let p = part.trim();
+                        if p.starts_with('#') {
+                            color = norm_color(p);
+                        } else if p == "dashed" || p == "dotted" {
+                            dashed = true;
+                        }
+                    }
+                    j = k + 1;
+                    continue;
+                }
+                break;
+            }
+            if dashes >= 2 {
+                dashed = true;
+            }
+            if dashes == 0 {
+                i += 1;
+                continue;
+            }
+            // head
+            let mut head = "none".to_string();
+            let mut ok = false;
+            if j < b.len() && b[j] == '>' {
+                head = "open".into();
+                j += 1;
+                if j < b.len() && b[j] == '>' {
+                    head = "filled".into();
+                    j += 1;
+                }
+                ok = true;
+            } else if j < b.len() && (b[j] == 'x' || b[j] == 'o') {
+                // ->x / ->o only when preceded by '>'-less single dash form
+                // handled below via lookahead of the whole token
+                head = if b[j] == 'x' { "cross".into() } else { "circle".into() };
+                j += 1;
+                ok = true;
+            } else if j < b.len() && (b[j] == '/' || b[j] == '\\') {
+                j += 1;
+                if j < b.len() && b[j] == '>' {
+                    head = "open".into();
+                    j += 1;
+                    ok = true;
+                }
+            }
+            if !ok && rev {
+                // reverse arrow: Bob <- Alice / Bob <-- Alice
+                head = "open".into();
+                ok = true;
+            }
+            if !ok {
+                i += 1;
+                continue;
+            }
+            // tail marker immediately before arrow: x-> o->
+            let mut tail = "none".to_string();
+            let mut astart = start;
+            if start > 0 && (b[start - 1] == 'x' || b[start - 1] == 'o') {
+                // only if char before that is space or start (not part of a name)
+                if start < 2 || b[start - 2].is_whitespace() {
+                    tail = if b[start - 1] == 'x' {
+                        "cross".into()
+                    } else {
+                        "circle".into()
+                    };
+                    astart = start - 1;
+                }
+            }
+            return Some(Arrow {
+                start: byte_of(astart),
+                end: byte_of(j),
+                dashed,
+                head,
+                tail,
+                color,
+                reverse: rev,
+            });
+        }
+        i += 1;
+    }
+    None
+}
+
+fn parse_participant_decl(
+    d: &mut Diagram,
+    kind: &str,
+    rest: &str,
+    box_idx: i64,
+    ln: usize,
+) -> Result<i64, PErr> {
+    // forms: Name | "Long Name" as Alias | Name as "Long" | :Actor: |
+    //        Name #color | Name order N | "Long" as A #color order 2
+    let toks = tokenize(rest);
+    if toks.is_empty() {
+        return Err(err(ln, 1, format!("{} declaration needs a name", kind)));
+    }
+    let mut label = String::new();
+    let mut alias = String::new();
+    let mut color = String::new();
+    let mut order: i64 = 0;
+    let mut i = 0;
+    // first token(s): quoted label or bare name (may contain spaces if
+    // followed by 'as'; bare multi-word without as is taken whole)
+    if toks[0].starts_with('"') {
+        label = unquote(&toks[0]);
+        i = 1;
+    } else if toks[0].starts_with(':') && toks[0].ends_with(':') && toks[0].len() > 2 {
+        label = toks[0][1..toks[0].len() - 1].to_string();
+        alias = label.clone();
+        i = 1;
+    } else {
+        // collect bare words until as/#color/order
+        let mut words: Vec<String> = Vec::new();
+        while i < toks.len() {
+            let t = &toks[i];
+            if t == "as" || t.starts_with('#') || t == "order" || t.starts_with("<<") {
+                break;
+            }
+            words.push(t.clone());
+            i += 1;
+        }
+        label = words.join(" ");
+        alias = label.clone();
+    }
+    while i < toks.len() {
+        let t = toks[i].clone();
+        if t == "as" && i + 1 < toks.len() {
+            // PlantUML: <label> as <alias> in all forms
+            alias = unquote(&toks[i + 1]);
+            i += 2;
+        } else if t.starts_with('#') {
+            color = norm_color(&t);
+            i += 1;
+        } else if t == "order" && i + 1 < toks.len() {
+            order = toks[i + 1].parse::<i64>().unwrap_or(0);
+            i += 2;
+        } else if t.starts_with("<<") {
+            i += 1; // stereotype, ignored visually
+        } else {
+            i += 1;
+        }
+    }
+    if alias.is_empty() {
+        alias = label.clone();
+    }
+    if label.is_empty() {
+        label = alias.clone();
+    }
+    let idx = d.ensure(&alias, &label, kind, box_idx);
+    let p = &mut d.participants[idx as usize];
+    p.label = label;
+    p.kind = kind.to_string();
+    if !color.is_empty() {
+        p.color = color;
+    }
+    if order != 0 {
+        p.order = order;
+    }
+    if box_idx >= 0 && p.box_idx < 0 {
+        p.box_idx = box_idx;
+    }
+    Ok(idx)
+}
+
+fn parse_diagram(name: &str, lines: &[(usize, String)]) -> Result<Diagram, PErr> {
+    let mut d = Diagram::new();
+    d.name = name.to_string();
+    let mut group_stack: Vec<String> = Vec::new();
+    let mut box_stack: Vec<i64> = Vec::new();
+    let mut autonum_on = false;
+    let mut autonum: i64 = 1;
+    let mut autonum_step: i64 = 1;
+    let mut last_from: i64 = -1;
+    let mut last_to: i64 = -1;
+    let mut in_block_comment = false;
+    let mut skin_block = false;
+    let mut i = 0usize;
+    while i < lines.len() {
+        let (ln, raw) = &lines[i];
+        let ln = *ln;
+        i += 1;
+        let mut line = raw.clone();
+        // block comments /' ... '/
+        if in_block_comment {
+            if let Some(p) = line.find("'/") {
+                line = line[p + 2..].to_string();
+                in_block_comment = false;
+            } else {
+                continue;
+            }
+        }
+        if let Some(p) = line.find("/'") {
+            if let Some(q) = line[p + 2..].find("'/") {
+                let mut nl = line[..p].to_string();
+                nl.push_str(&line[p + 2 + q + 2..]);
+                line = nl;
+            } else {
+                line = line[..p].to_string();
+                in_block_comment = true;
+            }
+        }
+        let line = strip_comment(&line);
+        let t = line.trim().to_string();
+        if t.is_empty() {
+            continue;
+        }
+        if skin_block {
+            if t == "}" {
+                skin_block = false;
+                continue;
+            }
+            let toks = tokenize(&t);
+            if toks.len() >= 2 {
+                apply_skinparam(&mut d, &toks[0], &toks[1..].join(" "), ln);
+            }
+            continue;
+        }
+        let low = t.to_lowercase();
+        let word = first_word(&t);
+
+        // preprocessor
+        if t.starts_with('!') {
+            if low.starts_with("!theme") {
+                let theme = t[6..].trim().split_whitespace().next().unwrap_or("");
+                apply_theme(&mut d, &theme.to_lowercase());
+            } else if low.starts_with("!include") || low.starts_with("!import") {
+                return Err(err(
+                    ln,
+                    1,
+                    "unsupported: !include of external files (inline the content instead)"
+                        .to_string(),
+                ));
+            } else if low.starts_with("!define") || low.starts_with("!undef")
+                || low.starts_with("!procedure") || low.starts_with("!function")
+                || low.starts_with("!if") || low.starts_with("!else")
+                || low.starts_with("!endif") || low.starts_with("!foreach")
+                || low.starts_with("!end") || low.starts_with("!return")
+                || low.starts_with("!log") || low.starts_with("!assert")
+            {
+                d.warnings
+                    .push(format!("warning: {}: ignoring preprocessor directive", ln));
+            } else {
+                d.warnings
+                    .push(format!("warning: {}: ignoring directive '{}'", ln, word));
+            }
+            continue;
+        }
+        if low.starts_with("skinparam") {
+            let rest = t["skinparam".len()..].trim();
+            if rest.ends_with('{') {
+                skin_block = true;
+                continue;
+            }
+            let toks = tokenize(rest);
+            if toks.len() >= 2 {
+                // skinparam sequenceArrowColor red / skinparam sequence {..}
+                if toks.len() >= 3 && toks[1].to_lowercase() != "{" {
+                    // e.g. skinparam participant BackgroundColor X (rare)
+                    apply_skinparam(&mut d, &format!("{}{}", toks[0], toks[1]), &toks[2..].join(" "), ln);
+                } else {
+                    apply_skinparam(&mut d, &toks[0], &toks[1..].join(" "), ln);
+                }
+            }
+            continue;
+        }
+        if low.starts_with("hide ") || low == "hide footbox" {
+            if low.contains("footbox") {
+                d.hide_footbox = true;
+            } else {
+                d.warnings
+                    .push(format!("warning: {}: ignoring '{}'", ln, t));
+            }
+            continue;
+        }
+        if low.starts_with("show ") {
+            if low.contains("footbox") {
+                d.hide_footbox = false;
+            }
+            continue;
+        }
+        // title / header / footer / caption (single or multi-line)
+        let mut handled_meta = false;
+        for kw in ["title", "header", "footer", "caption"] {
+            if word == kw {
+                let rest = t[kw.len()..].trim().to_string();
+                let val = if rest.is_empty() {
+                    // multi-line until `end <kw>`
+                    let mut parts: Vec<String> = Vec::new();
+                    while i < lines.len() {
+                        let (_, r2) = &lines[i];
+                        i += 1;
+                        let t2 = strip_comment(r2).trim().to_string();
+                        if t2.to_lowercase() == format!("end {}", kw) {
+                            break;
+                        }
+                        parts.push(t2);
+                    }
+                    parts.join("\\n")
+                } else {
+                    rest
+                };
+                match kw {
+                    "title" => d.title = val,
+                    "header" => d.header = val,
+                    "footer" => d.footer = val,
+                    _ => d.caption = val,
+                }
+                handled_meta = true;
+                break;
+            }
+        }
+        if handled_meta {
+            continue;
+        }
+        if word == "autonumber" {
+            let toks = tokenize(&t);
+            if toks.len() >= 2 && toks[1].to_lowercase() == "stop" {
+                autonum_on = false;
+            } else if toks.len() >= 2 && toks[1].to_lowercase() == "resume" {
+                autonum_on = true;
+                if toks.len() >= 3 {
+                    if let Ok(n) = toks[2].parse::<i64>() {
+                        autonum = n;
+                    }
+                }
+            } else {
+                autonum_on = true;
+                autonum = 1;
+                autonum_step = 1;
+                let mut nums: Vec<i64> = Vec::new();
+                for tok in toks.iter().skip(1) {
+                    if let Ok(n) = tok.parse::<i64>() {
+                        nums.push(n);
+                    }
+                }
+                if !nums.is_empty() {
+                    autonum = nums[0];
+                }
+                if nums.len() >= 2 {
+                    autonum_step = nums[1];
+                }
+            }
+            continue;
+        }
+        if word == "box" {
+            let rest = t[3..].trim();
+            let toks = tokenize(rest);
+            let mut label = String::new();
+            let mut color = String::new();
+            for tok in &toks {
+                if tok.starts_with('#') {
+                    color = norm_color(tok);
+                } else if label.is_empty() {
+                    label = unquote(tok);
+                }
+            }
+            d.boxes.push(BoxDef { label, color });
+            box_stack.push((d.boxes.len() - 1) as i64);
+            continue;
+        }
+        if low == "end box" {
+            if box_stack.pop().is_none() {
+                return Err(err(ln, 1, "'end box' without matching 'box'".into()));
+            }
+            continue;
+        }
+        if PARTICIPANT_KINDS.contains(&word.as_str()) && find_arrow(&t).is_none() {
+            let rest = t[word.len()..].trim();
+            let bx = box_stack.last().copied().unwrap_or(-1);
+            parse_participant_decl(&mut d, &word, rest, bx, ln)?;
+            continue;
+        }
+        if word == "create" {
+            // create [kind] Name  /  create Name
+            let rest = t["create".len()..].trim();
+            let w2 = first_word(rest);
+            let bx = box_stack.last().copied().unwrap_or(-1);
+            let idx = if PARTICIPANT_KINDS.contains(&w2.as_str()) {
+                parse_participant_decl(&mut d, &w2, rest[w2.len()..].trim(), bx, ln)?
+            } else {
+                parse_participant_decl(&mut d, "participant", rest, bx, ln)?
+            };
+            d.participants[idx as usize].created = true;
+            d.events.push(Event {
+                kind: "create".into(),
+                a: idx,
+                b: -1,
+                label: String::new(),
+                extra: String::new(),
+                color: String::new(),
+                number: String::new(),
+                line: ln,
+            });
+            continue;
+        }
+        if word == "activate" || word == "deactivate" || word == "destroy" {
+            let rest = t[word.len()..].trim();
+            let toks = tokenize(rest);
+            if toks.is_empty() {
+                return Err(err(ln, 1, format!("'{}' needs a participant", word)));
+            }
+            let id = unquote(&toks[0]);
+            let mut color = String::new();
+            for tok in toks.iter().skip(1) {
+                if tok.starts_with('#') {
+                    color = norm_color(tok);
+                }
+            }
+            let idx = d.ensure(&id, &id, "participant", -1);
+            d.events.push(Event {
+                kind: word.clone(),
+                a: idx,
+                b: -1,
+                label: String::new(),
+                extra: String::new(),
+                color,
+                number: String::new(),
+                line: ln,
+            });
+            continue;
+        }
+        if ["alt", "opt", "loop", "par", "break", "critical", "group"].contains(&word.as_str())
+        {
+            let label = t[word.len()..].trim().to_string();
+            group_stack.push(word.clone());
+            d.events.push(Event {
+                kind: "group".into(),
+                a: -1,
+                b: -1,
+                label,
+                extra: word.clone(),
+                color: String::new(),
+                number: String::new(),
+                line: ln,
+            });
+            continue;
+        }
+        if word == "else" {
+            match group_stack.last().map(|s| s.as_str()) {
+                Some("alt") | Some("par") | Some("critical") => {}
+                _ => {
+                    return Err(err(
+                        ln,
+                        1,
+                        "'else' outside alt/par/critical group".into(),
+                    ))
+                }
+            }
+            d.events.push(Event {
+                kind: "else".into(),
+                a: -1,
+                b: -1,
+                label: t["else".len()..].trim().to_string(),
+                extra: String::new(),
+                color: String::new(),
+                number: String::new(),
+                line: ln,
+            });
+            continue;
+        }
+        if low == "end" {
+            if group_stack.pop().is_none() {
+                return Err(err(ln, 1, "'end' without matching group".into()));
+            }
+            d.events.push(Event {
+                kind: "end".into(),
+                a: -1,
+                b: -1,
+                label: String::new(),
+                extra: String::new(),
+                color: String::new(),
+                number: String::new(),
+                line: ln,
+            });
+            continue;
+        }
+        if t.starts_with("==") && t.ends_with("==") && t.len() > 4 {
+            d.events.push(Event {
+                kind: "separator".into(),
+                a: -1,
+                b: -1,
+                label: t[2..t.len() - 2].trim().to_string(),
+                extra: String::new(),
+                color: String::new(),
+                number: String::new(),
+                line: ln,
+            });
+            continue;
+        }
+        if t.starts_with("...") {
+            let label = t.trim_matches('.').trim().to_string();
+            d.events.push(Event {
+                kind: "delay".into(),
+                a: -1,
+                b: -1,
+                label,
+                extra: String::new(),
+                color: String::new(),
+                number: String::new(),
+                line: ln,
+            });
+            continue;
+        }
+        if t.starts_with("|||") || t.starts_with("||") && t.ends_with("||") {
+            d.events.push(Event {
+                kind: "delay".into(),
+                a: -1,
+                b: -1,
+                label: String::new(),
+                extra: "space".into(),
+                color: String::new(),
+                number: String::new(),
+                line: ln,
+            });
+            continue;
+        }
+        if word == "note" || word == "hnote" || word == "rnote" {
+            // note left|right|over A[, B] [#color] [: text]  (or multi-line)
+            let rest = t[word.len()..].trim().to_string();
+            let (head, inline) = match rest.find(':') {
+                Some(p) => (rest[..p].trim().to_string(), Some(rest[p + 1..].trim().to_string())),
+                None => (rest.clone(), None),
+            };
+            let toks = tokenize(&head.replace(',', " , "));
+            let mut side = "right".to_string();
+            let mut ids: Vec<String> = Vec::new();
+            let mut color = String::new();
+            let mut k = 0;
+            while k < toks.len() {
+                let tok = toks[k].to_lowercase();
+                if tok == "left" || tok == "right" || tok == "over" {
+                    side = tok;
+                } else if tok == "of" || tok == "," {
+                    // skip
+                } else if toks[k].starts_with('#') {
+                    color = norm_color(&toks[k]);
+                } else {
+                    ids.push(unquote(&toks[k]));
+                }
+                k += 1;
+            }
+            let text = match inline {
+                Some(s) => s,
+                None => {
+                    let mut parts: Vec<String> = Vec::new();
+                    let mut closed = false;
+                    while i < lines.len() {
+                        let (_, r2) = &lines[i];
+                        i += 1;
+                        let t2 = r2.trim().to_string();
+                        if t2.to_lowercase() == "end note"
+                            || t2.to_lowercase() == "end hnote"
+                            || t2.to_lowercase() == "end rnote"
+                        {
+                            closed = true;
+                            break;
+                        }
+                        parts.push(t2);
+                    }
+                    if !closed {
+                        return Err(err(ln, 1, "note without 'end note'".into()));
+                    }
+                    parts.join("\\n")
+                }
+            };
+            let a = if ids.is_empty() {
+                if last_to >= 0 { last_to } else { last_from }
+            } else {
+                d.ensure(&ids[0], &ids[0], "participant", -1)
+            };
+            let b = if ids.len() >= 2 {
+                d.ensure(&ids[1], &ids[1], "participant", -1)
+            } else {
+                -1
+            };
+            d.events.push(Event {
+                kind: "note".into(),
+                a,
+                b,
+                label: text,
+                extra: side,
+                color,
+                number: String::new(),
+                line: ln,
+            });
+            continue;
+        }
+        if word == "ref" {
+            // ref over A[, B] [: text] or multi-line end ref
+            let rest = t["ref".len()..].trim().to_string();
+            let (head, inline) = match rest.find(':') {
+                Some(p) => (rest[..p].trim().to_string(), Some(rest[p + 1..].trim().to_string())),
+                None => (rest.clone(), None),
+            };
+            let toks = tokenize(&head.replace(',', " , "));
+            let mut ids: Vec<String> = Vec::new();
+            for tok in &toks {
+                let l = tok.to_lowercase();
+                if l != "over" && l != "," {
+                    ids.push(unquote(tok));
+                }
+            }
+            let text = match inline {
+                Some(s) => s,
+                None => {
+                    let mut parts: Vec<String> = Vec::new();
+                    while i < lines.len() {
+                        let (_, r2) = &lines[i];
+                        i += 1;
+                        let t2 = r2.trim().to_string();
+                        if t2.to_lowercase() == "end ref" {
+                            break;
+                        }
+                        parts.push(t2);
+                    }
+                    parts.join("\\n")
+                }
+            };
+            let a = if ids.is_empty() {
+                -1
+            } else {
+                d.ensure(&ids[0], &ids[0], "participant", -1)
+            };
+            let b = if ids.len() >= 2 {
+                d.ensure(&ids[1], &ids[1], "participant", -1)
+            } else {
+                -1
+            };
+            d.events.push(Event {
+                kind: "ref".into(),
+                a,
+                b,
+                label: text,
+                extra: String::new(),
+                color: String::new(),
+                number: String::new(),
+                line: ln,
+            });
+            continue;
+        }
+        if word == "return" {
+            if last_from < 0 || last_to < 0 {
+                return Err(err(ln, 1, "'return' without a previous message".into()));
+            }
+            let label = t["return".len()..].trim().to_string();
+            let number = if autonum_on {
+                let n = autonum;
+                autonum += autonum_step;
+                format!("{}. ", n)
+            } else {
+                String::new()
+            };
+            d.events.push(Event {
+                kind: "msg".into(),
+                a: last_to,
+                b: last_from,
+                label,
+                extra: "dashed|open|none".into(),
+                color: String::new(),
+                number,
+                line: ln,
+            });
+            continue;
+        }
+        // non-sequence diagram keywords -> loud rejection
+        let nonseq: &[(&str, &str)] = &[
+            ("class", "class"),
+            ("interface", "class"),
+            ("abstract", "class"),
+            ("enum", "class"),
+            ("usecase", "use case"),
+            ("component", "component"),
+            ("node", "deployment"),
+            ("state", "state"),
+            ("object", "object"),
+            ("map", "map"),
+            ("fork", "activity"),
+            ("rectangle", "component"),
+            ("package", "package"),
+            ("namespace", "class"),
+            ("diamond", "activity"),
+            ("archimate", "archimate"),
+        ];
+        let mut rejected = false;
+        for (kw, kind) in nonseq {
+            if word == *kw {
+                return Err(err(
+                    ln,
+                    1,
+                    format!("unsupported diagram type: {}", kind),
+                ));
+            }
+        }
+        if t.starts_with("[*]") || t.starts_with("(*)") || (t.starts_with(':') && t.ends_with(';')) {
+            return Err(err(
+                ln,
+                1,
+                "unsupported diagram type: activity/state".into(),
+            ));
+        }
+        let _ = rejected;
+        // message?
+        if let Some(ar) = find_arrow(&t) {
+            let left = t[..ar.start].trim().to_string();
+            let right_full = t[ar.end..].trim().to_string();
+            // right side: [++] [--] [**] [!!] [#color] Target [: label]
+            // also: Target ++ : label
+            let (right, label) = match right_full.find(':') {
+                Some(p) => (
+                    right_full[..p].trim().to_string(),
+                    right_full[p + 1..].trim().to_string(),
+                ),
+                None => (right_full.clone(), String::new()),
+            };
+            let mut suffix = String::new();
+            let mut target = String::new();
+            for tok in tokenize(&right) {
+                if ["++", "--", "**", "!!"].contains(&tok.as_str()) {
+                    suffix = tok;
+                } else if tok.starts_with('#') {
+                    // activation color, ignore
+                } else if target.is_empty() {
+                    target = unquote(&tok);
+                } else {
+                    target.push(' ');
+                    target.push_str(&unquote(&tok));
+                }
+            }
+            if left.is_empty() || target.is_empty() {
+                return Err(err(ln, 1, format!("malformed message: '{}'", t)));
+            }
+            let bx = box_stack.last().copied().unwrap_or(-1);
+            let (from_id, to_id) = if ar.reverse {
+                (target.clone(), left.clone())
+            } else {
+                (left.clone(), target.clone())
+            };
+            let from = if from_id == "[" || from_id == "]" {
+                -1
+            } else {
+                d.ensure(&unquote(&from_id), &unquote(&from_id), "participant", bx)
+            };
+            let to = if to_id == "[" || to_id == "]" {
+                -1
+            } else {
+                d.ensure(&unquote(&to_id), &unquote(&to_id), "participant", bx)
+            };
+            let number = if autonum_on {
+                let n = autonum;
+                autonum += autonum_step;
+                format!("{}. ", n)
+            } else {
+                String::new()
+            };
+            d.events.push(Event {
+                kind: "msg".into(),
+                a: from,
+                b: to,
+                label,
+                extra: format!(
+                    "{}|{}|{}",
+                    if ar.dashed { "dashed" } else { "solid" },
+                    ar.head,
+                    ar.tail
+                ),
+                color: ar.color.clone(),
+                number,
+                line: ln,
+            });
+            if from >= 0 {
+                last_from = from;
+            }
+            if to >= 0 {
+                last_to = to;
+            }
+            // activation suffixes act on the target
+            if to >= 0 && !suffix.is_empty() {
+                let kind = match suffix.as_str() {
+                    "++" => "activate",
+                    "--" => "deactivate",
+                    "**" => "create",
+                    _ => "destroy",
+                };
+                if kind == "create" {
+                    d.participants[to as usize].created = true;
+                }
+                d.events.push(Event {
+                    kind: kind.into(),
+                    a: to,
+                    b: -1,
+                    label: String::new(),
+                    extra: String::new(),
+                    color: String::new(),
+                    number: String::new(),
+                    line: ln,
+                });
+            }
+            continue;
+        }
+        return Err(err(
+            ln,
+            1,
+            format!("unsupported syntax: '{}'", t),
+        ));
+    }
+    if !group_stack.is_empty() {
+        return Err(err(
+            lines.last().map(|l| l.0).unwrap_or(1),
+            1,
+            format!("unclosed group '{}' (missing 'end')", group_stack[0]),
+        ));
+    }
+    if !box_stack.is_empty() {
+        return Err(err(
+            lines.last().map(|l| l.0).unwrap_or(1),
+            1,
+            "unclosed 'box' (missing 'end box')".into(),
+        ));
+    }
+    // order participants: explicit `order` first (ascending), then seq
+    let mut idx: Vec<usize> = (0..d.participants.len()).collect();
+    idx.sort_by(|&x, &y| {
+        let (px, py) = (&d.participants[x], &d.participants[y]);
+        let ox = if px.order == 0 { i64::MAX } else { px.order };
+        let oy = if py.order == 0 { i64::MAX } else { py.order };
+        ox.cmp(&oy).then(px.seq.cmp(&py.seq))
+    });
+    let mut remap = vec![-1i64; d.participants.len()];
+    let mut sorted: Vec<Participant> = Vec::new();
+    for (new_i, old_i) in idx.iter().enumerate() {
+        remap[*old_i] = new_i as i64;
+        sorted.push(d.participants[*old_i].clone());
+    }
+    d.participants = sorted;
+    for e in d.events.iter_mut() {
+        if e.a >= 0 {
+            e.a = remap[e.a as usize];
+        }
+        if e.b >= 0 {
+            e.b = remap[e.b as usize];
+        }
+    }
+    Ok(d)
+}
+
+// ---------- rendering ----------
+
+fn luminance(c: &str) -> f64 {
+    let h = c.trim_start_matches('#');
+    if h.len() == 6 {
+        let r = u32::from_str_radix(&h[0..2], 16).unwrap_or(255) as f64;
+        let g = u32::from_str_radix(&h[2..4], 16).unwrap_or(255) as f64;
+        let b = u32::from_str_radix(&h[4..6], 16).unwrap_or(255) as f64;
+        (0.299 * r + 0.587 * g + 0.114 * b) / 255.0
+    } else {
+        1.0
+    }
+}
+
+fn participant_shape(
+    p: &Participant,
+    cx: f64,
+    top: f64,
+    w: f64,
+    h: f64,
+    fs: f64,
+    fill: &str,
+    border: &str,
+    fg: &str,
+) -> String {
+    let x = cx - w / 2.0;
+    let mut o = String::new();
+    let label_y = |lines: usize| -> f64 {
+        top + h / 2.0 - ((lines - 1) as f64) * fs * 1.25 / 2.0 + fs * 0.35
+    };
+    let lines = label_lines(&p.label).len();
+    match p.kind.as_str() {
+        "actor" => {
+            let hy = top + 9.0;
+            o.push_str(&format!(
+                "<g stroke=\"{}\" stroke-width=\"1.6\" fill=\"none\"><circle cx=\"{}\" cy=\"{}\" r=\"7\" fill=\"{}\"/><path d=\"M{} {} L{} {} M{} {} L{} {} M{} {} L{} {} M{} {} L{} {}\"/></g>",
+                esc(border), fmt(cx), fmt(hy), esc(fill),
+                fmt(cx), fmt(hy + 7.0), fmt(cx), fmt(hy + 24.0),
+                fmt(cx - 11.0), fmt(hy + 14.0), fmt(cx + 11.0), fmt(hy + 14.0),
+                fmt(cx), fmt(hy + 24.0), fmt(cx - 10.0), fmt(hy + 38.0),
+                fmt(cx), fmt(hy + 24.0), fmt(cx + 10.0), fmt(hy + 38.0)
+            ));
+            o.push_str(&svg_text(cx, top + 60.0, &p.label, fs, "middle", fg, "bold"));
+        }
+        "database" => {
+            let ry = 7.0;
+            o.push_str(&format!(
+                "<path d=\"M{} {} L{} {} A{} {} 0 0 0 {} {} L{} {} A{} {} 0 0 0 {} {}\" fill=\"{}\" stroke=\"{}\" stroke-width=\"1.4\"/><path d=\"M{} {} A{} {} 0 0 0 {} {}\" fill=\"none\" stroke=\"{}\" stroke-width=\"1.4\"/>",
+                fmt(x), fmt(top + ry), fmt(x), fmt(top + h - ry),
+                fmt(w / 2.0), fmt(ry), fmt(x + w), fmt(top + h - ry),
+                fmt(x + w), fmt(top + ry),
+                fmt(w / 2.0), fmt(ry), fmt(x), fmt(top + ry),
+                esc(fill), esc(border),
+                fmt(x), fmt(top + ry), fmt(w / 2.0), fmt(ry), fmt(x + w), fmt(top + ry),
+                esc(border)
+            ));
+            o.push_str(&svg_text(cx, label_y(lines) + 4.0, &p.label, fs, "middle", fg, "bold"));
+        }
+        "collections" => {
+            o.push_str(&format!(
+                "<rect x=\"{}\" y=\"{}\" width=\"{}\" height=\"{}\" fill=\"{}\" stroke=\"{}\" stroke-width=\"1.4\"/><rect x=\"{}\" y=\"{}\" width=\"{}\" height=\"{}\" fill=\"{}\" stroke=\"{}\" stroke-width=\"1.4\"/>",
+                fmt(x + 5.0), fmt(top), fmt(w - 5.0), fmt(h - 5.0), esc(fill), esc(border),
+                fmt(x), fmt(top + 5.0), fmt(w - 5.0), fmt(h - 5.0), esc(fill), esc(border)
+            ));
+            o.push_str(&svg_text(cx, label_y(lines) + 2.0, &p.label, fs, "middle", fg, "bold"));
+        }
+        "queue" => {
+            o.push_str(&format!(
+                "<path d=\"M{} {} L{} {} A8 {} 0 0 1 {} {} L{} {} A8 {} 0 0 1 {} {} Z\" fill=\"{}\" stroke=\"{}\" stroke-width=\"1.4\"/>",
+                fmt(x + 8.0), fmt(top), fmt(x + w - 8.0), fmt(top),
+                fmt(h / 2.0), fmt(x + w - 8.0), fmt(top + h),
+                fmt(x + 8.0), fmt(top + h),
+                fmt(h / 2.0), fmt(x + 8.0), fmt(top),
+                esc(fill), esc(border)
+            ));
+            o.push_str(&svg_text(cx, label_y(lines), &p.label, fs, "middle", fg, "bold"));
+        }
+        "boundary" | "control" | "entity" => {
+            let cy = top + 16.0;
+            o.push_str(&format!(
+                "<circle cx=\"{}\" cy=\"{}\" r=\"13\" fill=\"{}\" stroke=\"{}\" stroke-width=\"1.4\"/>",
+                fmt(cx), fmt(cy), esc(fill), esc(border)
+            ));
+            if p.kind == "boundary" {
+                o.push_str(&format!(
+                    "<path d=\"M{} {} L{} {} M{} {} L{} {}\" stroke=\"{}\" stroke-width=\"1.6\"/>",
+                    fmt(cx - 22.0), fmt(cy - 13.0), fmt(cx - 22.0), fmt(cy + 13.0),
+                    fmt(cx - 22.0), fmt(cy), fmt(cx - 13.0), fmt(cy),
+                    esc(border)
+                ));
+            } else if p.kind == "control" {
+                o.push_str(&format!(
+                    "<path d=\"M{} {} L{} {} L{} {}\" fill=\"none\" stroke=\"{}\" stroke-width=\"1.6\"/>",
+                    fmt(cx - 4.0), fmt(cy - 16.0), fmt(cx + 2.0), fmt(cy - 10.0),
+                    fmt(cx - 7.0), fmt(cy - 9.0), esc(border)
+                ));
+            } else {
+                o.push_str(&format!(
+                    "<path d=\"M{} {} L{} {}\" stroke=\"{}\" stroke-width=\"1.6\"/>",
+                    fmt(cx - 14.0), fmt(cy + 15.0), fmt(cx + 14.0), fmt(cy + 15.0),
+                    esc(border)
+                ));
+            }
+            o.push_str(&svg_text(cx, top + 34.0 + fs * 0.35, &p.label, fs, "middle", fg, "bold"));
+        }
+        _ => {
+            o.push_str(&format!(
+                "<rect x=\"{}\" y=\"{}\" width=\"{}\" height=\"{}\" rx=\"4\" fill=\"{}\" stroke=\"{}\" stroke-width=\"1.4\"/>",
+                fmt(x), fmt(top), fmt(w), fmt(h), esc(fill), esc(border)
+            ));
+            o.push_str(&svg_text(cx, label_y(lines), &p.label, fs, "middle", fg, "bold"));
+        }
+    }
+    o
+}
+
+fn arrow_head(x: f64, y: f64, dir: f64, head: &str, color: &str) -> String {
+    match head {
+        "filled" => format!(
+            "<path d=\"M{} {} L{} {} L{} {} Z\" fill=\"{}\"/>",
+            fmt(x),
+            fmt(y),
+            fmt(x - dir * 11.0),
+            fmt(y - 4.5),
+            fmt(x - dir * 11.0),
+            fmt(y + 4.5),
+            esc(color)
+        ),
+        "cross" => format!(
+            "<path d=\"M{} {} L{} {} M{} {} L{} {}\" stroke=\"{}\" stroke-width=\"1.8\"/>",
+            fmt(x - 5.0),
+            fmt(y - 5.0),
+            fmt(x + 5.0),
+            fmt(y + 5.0),
+            fmt(x - 5.0),
+            fmt(y + 5.0),
+            fmt(x + 5.0),
+            fmt(y - 5.0),
+            esc(color)
+        ),
+        "circle" => format!(
+            "<circle cx=\"{}\" cy=\"{}\" r=\"4\" fill=\"none\" stroke=\"{}\" stroke-width=\"1.6\"/>",
+            fmt(x - dir * 4.0),
+            fmt(y),
+            esc(color)
+        ),
+        "none" => String::new(),
+        _ => format!(
+            "<path d=\"M{} {} L{} {} M{} {} L{} {}\" stroke=\"{}\" stroke-width=\"1.6\" fill=\"none\"/>",
+            fmt(x - dir * 11.0),
+            fmt(y - 4.5),
+            fmt(x),
+            fmt(y),
+            fmt(x - dir * 11.0),
+            fmt(y + 4.5),
+            fmt(x),
+            fmt(y),
+            esc(color)
+        ),
+    }
+}
+
+fn render(d: &Diagram) -> String {
+    let fs = d.font_size;
+    let lh = fs * 1.25;
+    let fg = if luminance(&d.bg) < 0.4 { "#e6e9f0" } else { "#1a1a2e" };
+    let n = d.participants.len();
+    // participant widths / header height
+    let mut pw: Vec<f64> = Vec::new();
+    let mut header_h = 40.0f64;
+    for p in &d.participants {
+        let w = (max_line_w(&p.label, fs) + 26.0).max(72.0);
+        pw.push(w);
+        let lines = label_lines(&p.label).len() as f64;
+        let need = match p.kind.as_str() {
+            "actor" => 52.0 + lines * lh,
+            "boundary" | "control" | "entity" => 36.0 + lines * lh,
+            _ => (lines * lh + 18.0).max(40.0),
+        };
+        if need > header_h {
+            header_h = need;
+        }
+    }
+    // gaps between centers
+    let mut gap: Vec<f64> = Vec::new();
+    for i in 0..n.saturating_sub(1) {
+        gap.push((pw[i] + pw[i + 1]) / 2.0 + 64.0);
+    }
+    let mut left_extra = 26.0f64;
+    let mut right_extra = 26.0f64;
+    for _ in 0..3 {
+        for e in &d.events {
+            match e.kind.as_str() {
+                "msg" => {
+                    let lw = max_line_w(&format!("{}{}", e.number, e.label), fs) + 24.0;
+                    if e.a >= 0 && e.b >= 0 && e.a != e.b {
+                        let (lo, hi) = if e.a < e.b {
+                            (e.a as usize, e.b as usize)
+                        } else {
+                            (e.b as usize, e.a as usize)
+                        };
+                        let cur: f64 = gap[lo..hi].iter().sum();
+                        if cur < lw && hi > lo {
+                            let add = (lw - cur) / (hi - lo) as f64;
+                            for g in gap.iter_mut().take(hi).skip(lo) {
+                                *g += add;
+                            }
+                        }
+                    } else if e.a >= 0 && e.a == e.b {
+                        // self message label extends right
+                        let need = lw + 60.0;
+                        if (e.a as usize) + 1 < n {
+                            let i = e.a as usize;
+                            if gap[i] < need {
+                                gap[i] = need;
+                            }
+                        } else if need > right_extra + pw[e.a as usize] / 2.0 {
+                            right_extra = need - pw[e.a as usize] / 2.0;
+                        }
+                    } else if e.a < 0 && e.b >= 0 {
+                        // found message from the left
+                        let need = lw + 30.0;
+                        if e.b == 0 && need > left_extra + pw[0] / 2.0 {
+                            left_extra = need - pw[0] / 2.0;
+                        }
+                    } else if e.b < 0 && e.a >= 0 {
+                        let need = lw + 30.0;
+                        if e.a as usize == n - 1 && need > right_extra + pw[n - 1] / 2.0 {
+                            right_extra = need - pw[n - 1] / 2.0;
+                        }
+                    }
+                }
+                "note" | "ref" => {
+                    let nw = max_line_w(&e.label, fs) + 28.0;
+                    if e.kind == "note" && e.extra == "left" && e.a == 0 {
+                        if nw + 14.0 > left_extra + pw[0] / 2.0 {
+                            left_extra = nw + 14.0 - pw[0] / 2.0;
+                        }
+                    }
+                    if e.kind == "note" && e.extra == "right" && e.a >= 0 && e.a as usize == n - 1 {
+                        if nw + 14.0 > right_extra + pw[n - 1] / 2.0 {
+                            right_extra = nw + 14.0 - pw[n - 1] / 2.0;
+                        }
+                    }
+                    if e.a >= 0 && e.b >= 0 && e.a != e.b {
+                        let (lo, hi) = if e.a < e.b {
+                            (e.a as usize, e.b as usize)
+                        } else {
+                            (e.b as usize, e.a as usize)
+                        };
+                        let cur: f64 = gap[lo..hi].iter().sum::<f64>()
+                            + (pw[lo] + pw[hi]) / 2.0;
+                        if cur < nw && hi > lo {
+                            let add = (nw - cur) / (hi - lo) as f64;
+                            for g in gap.iter_mut().take(hi).skip(lo) {
+                                *g += add;
+                            }
+                        }
+                    }
+                }
+                _ => {}
+            }
+        }
+    }
+    let mut cx: Vec<f64> = Vec::new();
+    if n > 0 {
+        let mut x = left_extra + pw[0] / 2.0;
+        cx.push(x);
+        for i in 0..gap.len() {
+            x += gap[i];
+            cx.push(x);
+        }
+    }
+    let content_w = if n > 0 {
+        cx[n - 1] + pw[n - 1] / 2.0 + right_extra
+    } else {
+        320.0
+    };
+    let title_w = max_line_w(&d.title, fs + 4.0) + 40.0;
+    let width = content_w.max(title_w).max(320.0);
+    let xoff = (width - content_w) / 2.0;
+    for v in cx.iter_mut() {
+        *v += xoff;
+    }
+    // vertical layout
+    let mut y = 14.0;
+    let header_text_y = if d.header.is_empty() {
+        0.0
+    } else {
+        let yy = y + fs;
+        y += label_lines(&d.header).len() as f64 * lh + 6.0;
+        yy
+    };
+    let title_y = if d.title.is_empty() {
+        0.0
+    } else {
+        let yy = y + fs + 5.0;
+        y += label_lines(&d.title).len() as f64 * (fs + 4.0) * 1.25 + 12.0;
+        yy
+    };
+    let box_label_h = if d.boxes.is_empty() { 0.0 } else { 20.0 };
+    let head_top = y + box_label_h;
+    let head_bottom = head_top + header_h;
+    let mut cursor = head_bottom + 18.0;
+    let mut row_y: Vec<f64> = Vec::new();
+    let mut row_h: Vec<f64> = Vec::new();
+    for e in &d.events {
+        let h = match e.kind.as_str() {
+            "msg" => {
+                let lines = if e.label.is_empty() && e.number.is_empty() {
+                    0.0
+                } else {
+                    label_lines(&e.label).len() as f64
+                };
+                lines * lh + if e.a == e.b && e.a >= 0 { 44.0 } else { 26.0 }
+            }
+            "note" | "ref" => label_lines(&e.label).len() as f64 * lh + 18.0,
+            "group" => 30.0,
+            "else" => 26.0,
+            "end" => 16.0,
+            "separator" => 34.0,
+            "delay" => {
+                if e.extra == "space" {
+                    20.0
+                } else {
+                    34.0
+                }
+            }
+            "create" => header_h + 14.0,
+            "destroy" => 22.0,
+            _ => 8.0, // activate / deactivate
+        };
+        row_y.push(cursor);
+        row_h.push(h);
+        cursor += h;
+    }
+    let events_bottom = cursor + 10.0;
+    let foot_top = events_bottom;
+    let foot_bottom = if d.hide_footbox || n == 0 {
+        foot_top
+    } else {
+        foot_top + header_h
+    };
+    let mut bottom = foot_bottom + 14.0;
+    let caption_y = if d.caption.is_empty() {
+        0.0
+    } else {
+        let yy = bottom + fs;
+        bottom += label_lines(&d.caption).len() as f64 * lh + 4.0;
+        yy
+    };
+    let footer_y = if d.footer.is_empty() {
+        0.0
+    } else {
+        let yy = bottom + fs;
+        bottom += label_lines(&d.footer).len() as f64 * lh + 4.0;
+        yy
+    };
+    let height = bottom + 8.0;
+
+    // activation intervals + create/destroy points
+    let mut activations: Vec<(usize, f64, f64, usize, String)> = Vec::new();
+    let mut act_stack: Vec<Vec<(f64, String)>> = vec![Vec::new(); n];
+    let mut create_y: Vec<f64> = vec![-1.0; n];
+    let mut destroy_y: Vec<f64> = vec![-1.0; n];
+    for (i, e) in d.events.iter().enumerate() {
+        match e.kind.as_str() {
+            "activate" if e.a >= 0 => {
+                act_stack[e.a as usize].push((row_y[i] + 2.0, e.color.clone()));
+            }
+            "deactivate" if e.a >= 0 => {
+                if let Some((sy, col)) = act_stack[e.a as usize].pop() {
+                    let depth = act_stack[e.a as usize].len();
+                    activations.push((e.a as usize, sy, row_y[i] + 4.0, depth, col));
+                }
+            }
+            "create" if e.a >= 0 => {
+                create_y[e.a as usize] = row_y[i];
+            }
+            "destroy" if e.a >= 0 => {
+                destroy_y[e.a as usize] = row_y[i] + 10.0;
+                while let Some((sy, col)) = act_stack[e.a as usize].pop() {
+                    let depth = act_stack[e.a as usize].len();
+                    activations.push((e.a as usize, sy, row_y[i] + 10.0, depth, col));
+                }
+            }
+            _ => {}
+        }
+    }
+    for (pi, stack) in act_stack.iter().enumerate() {
+        for (depth, (sy, col)) in stack.iter().enumerate() {
+            activations.push((pi, *sy, events_bottom - 4.0, depth, col.clone()));
+        }
+    }
+
+    // group frames
+    struct Frame {
+        kind: String,
+        label: String,
+        y0: f64,
+        y1: f64,
+        depth: usize,
+        elses: Vec<(f64, String)>,
+    }
+    let mut frames: Vec<Frame> = Vec::new();
+    let mut stack: Vec<Frame> = Vec::new();
+    for (i, e) in d.events.iter().enumerate() {
+        match e.kind.as_str() {
+            "group" => stack.push(Frame {
+                kind: e.extra.clone(),
+                label: e.label.clone(),
+                y0: row_y[i],
+                y1: 0.0,
+                depth: stack.len(),
+                elses: Vec::new(),
+            }),
+            "else" => {
+                if let Some(f) = stack.last_mut() {
+                    f.elses.push((row_y[i] + 4.0, e.label.clone()));
+                }
+            }
+            "end" => {
+                if let Some(mut f) = stack.pop() {
+                    f.y1 = row_y[i] + row_h[i];
+                    frames.push(f);
+                }
+            }
+            _ => {}
+        }
+    }
+    while let Some(mut f) = stack.pop() {
+        f.y1 = events_bottom;
+        frames.push(f);
+    }
+
+    let mut o = String::new();
+    o.push_str(&format!(
+        "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"{}\" height=\"{}\" viewBox=\"0 0 {} {}\" font-family=\"'Noto Sans','Noto Sans Bengali',sans-serif\">\n",
+        fmt(width), fmt(height), fmt(width), fmt(height)
+    ));
+    o.push_str(&format!(
+        "<rect x=\"0\" y=\"0\" width=\"{}\" height=\"{}\" fill=\"{}\"/>\n",
+        fmt(width),
+        fmt(height),
+        esc(&d.bg)
+    ));
+    if !d.header.is_empty() {
+        o.push_str(&svg_text(width / 2.0, header_text_y, &d.header, fs - 1.0, "middle", fg, ""));
+        o.push('\n');
+    }
+    if !d.title.is_empty() {
+        o.push_str(&svg_text(width / 2.0, title_y, &d.title, fs + 4.0, "middle", fg, "bold"));
+        o.push('\n');
+    }
+    // participant boxes (grouping) behind headers
+    for (bi, b) in d.boxes.iter().enumerate() {
+        let members: Vec<usize> = d
+            .participants
+            .iter()
+            .enumerate()
+            .filter(|(_, p)| p.box_idx == bi as i64)
+            .map(|(i, _)| i)
+            .collect();
+        if members.is_empty() {
+            continue;
+        }
+        let x0 = members.iter().map(|&i| cx[i] - pw[i] / 2.0).fold(f64::MAX, f64::min) - 10.0;
+        let x1 = members.iter().map(|&i| cx[i] + pw[i] / 2.0).fold(f64::MIN, f64::max) + 10.0;
+        let fill = if b.color.is_empty() {
+            d.group_bg.clone()
+        } else {
+            b.color.clone()
+        };
+        o.push_str(&format!(
+            "<rect x=\"{}\" y=\"{}\" width=\"{}\" height=\"{}\" rx=\"6\" fill=\"{}\" fill-opacity=\"0.55\" stroke=\"{}\" stroke-dasharray=\"5 4\"/>\n",
+            fmt(x0), fmt(head_top - box_label_h + 2.0), fmt(x1 - x0),
+            fmt(header_h + box_label_h + 8.0), esc(&fill), esc(&d.lifeline_color)
+        ));
+        if !b.label.is_empty() {
+            o.push_str(&svg_text((x0 + x1) / 2.0, head_top - 6.0, &b.label, fs - 1.0, "middle", fg, "bold"));
+            o.push('\n');
+        }
+    }
+    // group frames (outer first so inner tabs stay readable)
+    let mut frames = frames;
+    frames.sort_by_key(|f| f.depth);
+    for f in &frames {
+        let inset = 10.0 + f.depth as f64 * 10.0;
+        let x0 = xoff + inset;
+        let x1 = width - xoff - inset;
+        o.push_str(&format!(
+            "<rect x=\"{}\" y=\"{}\" width=\"{}\" height=\"{}\" fill=\"{}\" fill-opacity=\"0.6\" stroke=\"{}\" stroke-width=\"1.2\"/>\n",
+            fmt(x0), fmt(f.y0), fmt(x1 - x0), fmt(f.y1 - f.y0),
+            esc(&d.group_bg), esc(&d.participant_border)
+        ));
+        let tab_w = text_w(&f.kind, fs - 1.0) + 18.0;
+        o.push_str(&format!(
+            "<path d=\"M{} {} L{} {} L{} {} L{} {} L{} {} Z\" fill=\"{}\" stroke=\"{}\" stroke-width=\"1.2\"/>\n",
+            fmt(x0), fmt(f.y0), fmt(x0 + tab_w), fmt(f.y0),
+            fmt(x0 + tab_w - 8.0), fmt(f.y0 + 19.0), fmt(x0), fmt(f.y0 + 19.0),
+            fmt(x0), fmt(f.y0), esc(&d.participant_bg), esc(&d.participant_border)
+        ));
+        o.push_str(&svg_text(x0 + tab_w / 2.0 - 3.0, f.y0 + fs + 1.0, &f.kind, fs - 1.0, "middle", fg, "bold"));
+        o.push('\n');
+        if !f.label.is_empty() {
+            o.push_str(&svg_text(
+                x0 + tab_w + 8.0,
+                f.y0 + fs + 1.0,
+                &format!("[{}]", f.label),
+                fs - 1.0,
+                "start",
+                fg,
+                "",
+            ));
+            o.push('\n');
+        }
+        for (ey, elabel) in &f.elses {
+            o.push_str(&format!(
+                "<line x1=\"{}\" y1=\"{}\" x2=\"{}\" y2=\"{}\" stroke=\"{}\" stroke-dasharray=\"6 4\"/>\n",
+                fmt(x0), fmt(*ey), fmt(x1), fmt(*ey), esc(&d.participant_border)
+            ));
+            if !elabel.is_empty() {
+                o.push_str(&svg_text(
+                    x0 + 10.0,
+                    ey + fs + 2.0,
+                    &format!("[{}]", elabel),
+                    fs - 1.0,
+                    "start",
+                    fg,
+                    "",
+                ));
+                o.push('\n');
+            }
+        }
+    }
+    // lifelines
+    for i in 0..n {
+        let y0 = if create_y[i] >= 0.0 {
+            create_y[i] + header_h
+        } else {
+            head_bottom
+        };
+        let y1 = if destroy_y[i] >= 0.0 {
+            destroy_y[i]
+        } else if d.hide_footbox {
+            events_bottom
+        } else {
+            foot_top
+        };
+        if y1 > y0 {
+            o.push_str(&format!(
+                "<line x1=\"{}\" y1=\"{}\" x2=\"{}\" y2=\"{}\" stroke=\"{}\" stroke-dasharray=\"5 4\"/>\n",
+                fmt(cx[i]), fmt(y0), fmt(cx[i]), fmt(y1), esc(&d.lifeline_color)
+            ));
+        }
+    }
+    // activation bars
+    for (pi, sy, ey, depth, col) in &activations {
+        let fill = if col.is_empty() {
+            d.participant_bg.clone()
+        } else {
+            col.clone()
+        };
+        o.push_str(&format!(
+            "<rect x=\"{}\" y=\"{}\" width=\"10\" height=\"{}\" fill=\"{}\" stroke=\"{}\" stroke-width=\"1.1\"/>\n",
+            fmt(cx[*pi] - 5.0 + *depth as f64 * 5.0),
+            fmt(*sy),
+            fmt((ey - sy).max(4.0)),
+            esc(&fill),
+            esc(&d.participant_border)
+        ));
+    }
+    // events
+    for (i, e) in d.events.iter().enumerate() {
+        let ry = row_y[i];
+        match e.kind.as_str() {
+            "msg" => {
+                let parts: Vec<&str> = e.extra.split('|').collect();
+                let dashed = parts.get(0).map(|s| *s == "dashed").unwrap_or(false);
+                let head = parts.get(1).copied().unwrap_or("open");
+                let tail = parts.get(2).copied().unwrap_or("none");
+                let color = if e.color.is_empty() {
+                    d.arrow_color.clone()
+                } else {
+                    e.color.clone()
+                };
+                let label = format!("{}{}", e.number, e.label);
+                let lines = if label.is_empty() {
+                    0.0
+                } else {
+                    label_lines(&label).len() as f64
+                };
+                let ay = ry + lines * lh + 14.0;
+                let dash = if dashed { " stroke-dasharray=\"6 4\"" } else { "" };
+                if e.a >= 0 && e.a == e.b {
+                    let x = cx[e.a as usize];
+                    o.push_str(&format!(
+                        "<path d=\"M{} {} L{} {} L{} {} L{} {}\" fill=\"none\" stroke=\"{}\" stroke-width=\"1.5\"{}/>\n",
+                        fmt(x + 5.0), fmt(ay - 8.0), fmt(x + 52.0), fmt(ay - 8.0),
+                        fmt(x + 52.0), fmt(ay + 12.0), fmt(x + 6.0), fmt(ay + 12.0),
+                        esc(&color), dash
+                    ));
+                    o.push_str(&arrow_head(x + 5.0, ay + 12.0, -1.0, head, &color));
+                    o.push('\n');
+                    if !label.is_empty() {
+                        o.push_str(&svg_text(x + 60.0, ry + fs, &label, fs, "start", fg, ""));
+                        o.push('\n');
+                    }
+                } else {
+                    let x1 = if e.a >= 0 {
+                        cx[e.a as usize]
+                    } else if e.b >= 0 {
+                        (cx[e.b as usize] - 110.0).max(xoff + 18.0)
+                    } else {
+                        xoff + 18.0
+                    };
+                    let x2 = if e.b >= 0 {
+                        cx[e.b as usize]
+                    } else if e.a >= 0 {
+                        (cx[e.a as usize] + 110.0).min(width - xoff - 18.0)
+                    } else {
+                        width - xoff - 18.0
+                    };
+                    let dir = if x2 >= x1 { 1.0 } else { -1.0 };
+                    o.push_str(&format!(
+                        "<line x1=\"{}\" y1=\"{}\" x2=\"{}\" y2=\"{}\" stroke=\"{}\" stroke-width=\"1.5\"{}/>\n",
+                        fmt(x1), fmt(ay), fmt(x2 - dir * 2.0), fmt(ay), esc(&color), dash
+                    ));
+                    o.push_str(&arrow_head(x2, ay, dir, head, &color));
+                    o.push('\n');
+                    if tail != "none" {
+                        o.push_str(&arrow_head(x1, ay, -dir, tail, &color));
+                        o.push('\n');
+                    }
+                    if e.a < 0 {
+                        o.push_str(&format!(
+                            "<circle cx=\"{}\" cy=\"{}\" r=\"4\" fill=\"{}\"/>\n",
+                            fmt(x1), fmt(ay), esc(&color)
+                        ));
+                    }
+                    if !label.is_empty() {
+                        o.push_str(&svg_text(
+                            (x1 + x2) / 2.0,
+                            ry + fs,
+                            &label,
+                            fs,
+                            "middle",
+                            fg,
+                            "",
+                        ));
+                        o.push('\n');
+                    }
+                }
+            }
+            "note" | "ref" => {
+                let lines = label_lines(&e.label).len() as f64;
+                let nh = lines * lh + 14.0;
+                let nw = (max_line_w(&e.label, fs) + 26.0).max(70.0);
+                let (nx, nwid) = if e.kind == "ref" {
+                    if e.a >= 0 && e.b >= 0 && e.a != e.b {
+                        let x0 = cx[e.a as usize].min(cx[e.b as usize]) - 34.0;
+                        let x1 = cx[e.a as usize].max(cx[e.b as usize]) + 34.0;
+                        (x0, (x1 - x0).max(nw))
+                    } else if e.a >= 0 {
+                        (cx[e.a as usize] - nw / 2.0, nw)
+                    } else {
+                        ((width - nw) / 2.0, nw)
+                    }
+                } else if e.extra == "over" {
+                    if e.a >= 0 && e.b >= 0 && e.a != e.b {
+                        let x0 = cx[e.a as usize].min(cx[e.b as usize]) - 20.0;
+                        let x1 = cx[e.a as usize].max(cx[e.b as usize]) + 20.0;
+                        (x0, (x1 - x0).max(nw))
+                    } else if e.a >= 0 {
+                        (cx[e.a as usize] - nw / 2.0, nw)
+                    } else {
+                        ((width - nw) / 2.0, nw)
+                    }
+                } else if e.extra == "left" && e.a >= 0 {
+                    (cx[e.a as usize] - 14.0 - nw, nw)
+                } else if e.a >= 0 {
+                    (cx[e.a as usize] + 14.0, nw)
+                } else {
+                    ((width - nw) / 2.0, nw)
+                };
+                let fill = if e.kind == "ref" {
+                    d.bg.clone()
+                } else if e.color.is_empty() {
+                    d.note_bg.clone()
+                } else {
+                    e.color.clone()
+                };
+                let border = if e.kind == "ref" {
+                    d.participant_border.clone()
+                } else {
+                    d.note_border.clone()
+                };
+                if e.kind == "note" {
+                    let fold = 11.0;
+                    o.push_str(&format!(
+                        "<path d=\"M{} {} L{} {} L{} {} L{} {} L{} {} Z\" fill=\"{}\" stroke=\"{}\" stroke-width=\"1.2\"/><path d=\"M{} {} L{} {} L{} {}\" fill=\"none\" stroke=\"{}\"/>\n",
+                        fmt(nx), fmt(ry + 2.0), fmt(nx + nwid - fold), fmt(ry + 2.0),
+                        fmt(nx + nwid), fmt(ry + 2.0 + fold), fmt(nx + nwid), fmt(ry + 2.0 + nh),
+                        fmt(nx), fmt(ry + 2.0 + nh), esc(&fill), esc(&border),
+                        fmt(nx + nwid - fold), fmt(ry + 2.0), fmt(nx + nwid - fold),
+                        fmt(ry + 2.0 + fold), fmt(nx + nwid), fmt(ry + 2.0 + fold), esc(&border)
+                    ));
+                } else {
+                    o.push_str(&format!(
+                        "<rect x=\"{}\" y=\"{}\" width=\"{}\" height=\"{}\" fill=\"{}\" stroke=\"{}\" stroke-width=\"1.2\"/><path d=\"M{} {} L{} {} L{} {} L{} {} L{} {} Z\" fill=\"{}\" stroke=\"{}\"/>\n",
+                        fmt(nx), fmt(ry + 2.0), fmt(nwid), fmt(nh), esc(&fill), esc(&border),
+                        fmt(nx), fmt(ry + 2.0), fmt(nx + 36.0), fmt(ry + 2.0),
+                        fmt(nx + 30.0), fmt(ry + 19.0), fmt(nx), fmt(ry + 19.0),
+                        fmt(nx), fmt(ry + 2.0), esc(&d.participant_bg), esc(&border)
+                    ));
+                    o.push_str(&svg_text(nx + 16.0, ry + fs + 2.0, "ref", fs - 1.0, "middle", fg, "bold"));
+                    o.push('\n');
+                }
+                o.push_str(&svg_text(
+                    nx + nwid / 2.0,
+                    ry + 2.0 + nh / 2.0 - ((lines - 1.0) * lh) / 2.0 + fs * 0.35
+                        + if e.kind == "ref" { 6.0 } else { 0.0 },
+                    &e.label,
+                    fs,
+                    "middle",
+                    fg,
+                    "",
+                ));
+                o.push('\n');
+            }
+            "separator" => {
+                let yy = ry + row_h[i] / 2.0;
+                o.push_str(&format!(
+                    "<line x1=\"{}\" y1=\"{}\" x2=\"{}\" y2=\"{}\" stroke=\"{}\" stroke-width=\"1.4\"/><line x1=\"{}\" y1=\"{}\" x2=\"{}\" y2=\"{}\" stroke=\"{}\" stroke-width=\"1.4\"/>\n",
+                    fmt(xoff + 10.0), fmt(yy - 3.0), fmt(width - xoff - 10.0), fmt(yy - 3.0), esc(&d.participant_border),
+                    fmt(xoff + 10.0), fmt(yy + 3.0), fmt(width - xoff - 10.0), fmt(yy + 3.0), esc(&d.participant_border)
+                ));
+                if !e.label.is_empty() {
+                    let tw = text_w(&e.label, fs) + 22.0;
+                    o.push_str(&format!(
+                        "<rect x=\"{}\" y=\"{}\" width=\"{}\" height=\"{}\" fill=\"{}\" stroke=\"{}\"/>\n",
+                        fmt(width / 2.0 - tw / 2.0), fmt(yy - lh / 2.0 - 3.0), fmt(tw),
+                        fmt(lh + 6.0), esc(&d.participant_bg), esc(&d.participant_border)
+                    ));
+                    o.push_str(&svg_text(width / 2.0, yy + fs * 0.35, &e.label, fs, "middle", fg, "bold"));
+                    o.push('\n');
+                }
+            }
+            "delay" => {
+                if e.extra != "space" {
+                    let yy = ry + row_h[i] / 2.0;
+                    let label = if e.label.is_empty() {
+                        "...".to_string()
+                    } else {
+                        e.label.clone()
+                    };
+                    o.push_str(&svg_text(width / 2.0, yy + fs * 0.35, &label, fs, "middle", fg, ""));
+                    o.push('\n');
+                }
+            }
+            "destroy" if e.a >= 0 => {
+                let x = cx[e.a as usize];
+                let yy = ry + 10.0;
+                o.push_str(&format!(
+                    "<path d=\"M{} {} L{} {} M{} {} L{} {}\" stroke=\"#c0392b\" stroke-width=\"2.4\"/>\n",
+                    fmt(x - 9.0), fmt(yy - 9.0), fmt(x + 9.0), fmt(yy + 9.0),
+                    fmt(x - 9.0), fmt(yy + 9.0), fmt(x + 9.0), fmt(yy - 9.0)
+                ));
+            }
+            _ => {}
+        }
+    }
+    // participant headers + footers
+    for i in 0..n {
+        let p = &d.participants[i];
+        let fill = if p.color.is_empty() {
+            d.participant_bg.clone()
+        } else {
+            p.color.clone()
+        };
+        if create_y[i] >= 0.0 {
+            o.push_str(&participant_shape(
+                p, cx[i], create_y[i] + 4.0, pw[i], header_h, fs, &fill,
+                &d.participant_border, fg,
+            ));
+            o.push('\n');
+        } else {
+            o.push_str(&participant_shape(
+                p, cx[i], head_top, pw[i], header_h, fs, &fill,
+                &d.participant_border, fg,
+            ));
+            o.push('\n');
+        }
+        if !d.hide_footbox && destroy_y[i] < 0.0 {
+            o.push_str(&participant_shape(
+                p, cx[i], foot_top, pw[i], header_h, fs, &fill,
+                &d.participant_border, fg,
+            ));
+            o.push('\n');
+        }
+    }
+    if !d.caption.is_empty() {
+        o.push_str(&svg_text(width / 2.0, caption_y, &d.caption, fs - 1.0, "middle", fg, ""));
+        o.push('\n');
+    }
+    if !d.footer.is_empty() {
+        o.push_str(&svg_text(width / 2.0, footer_y, &d.footer, fs - 1.0, "middle", fg, ""));
+        o.push('\n');
+    }
+    o.push_str("</svg>\n");
+    o
+}
+
+// ---------- CLI ----------
+
+fn process_source(src: &str) -> Result<Vec<(String, Diagram)>, PErr> {
+    let blocks = split_blocks(src)?;
+    let mut out = Vec::new();
+    for (name, lines) in &blocks {
+        let d = parse_diagram(name, lines)?;
+        out.push((name.clone(), d));
+    }
+    Ok(out)
+}
+
+fn read_input(path: &str) -> Result<String, String> {
+    let bytes = if path == "-" {
+        let mut buf = Vec::new();
+        std::io::stdin()
+            .read_to_end(&mut buf)
+            .map_err(|e| format!("error: cannot read stdin: {}", e))?;
+        buf
+    } else {
+        std::fs::read(path).map_err(|e| format!("error: cannot read {}: {}", path, e))?
+    };
+    if bytes.len() > 16 * 1024 * 1024 {
+        return Err("error: input too large (16 MiB limit)".to_string());
+    }
+    Ok(String::from_utf8_lossy(&bytes).into_owned())
+}
+
+fn base_name(path: &str) -> String {
+    let file = path.rsplit('/').next().unwrap_or(path);
+    for ext in [".puml", ".plantuml", ".pu", ".txt"] {
+        if let Some(b) = file.strip_suffix(ext) {
+            return b.to_string();
+        }
+    }
+    match file.rfind('.') {
+        Some(p) if p > 0 => file[..p].to_string(),
+        _ => file.to_string(),
+    }
+}
+
+fn dir_name(path: &str) -> String {
+    match path.rfind('/') {
+        Some(p) => path[..p].to_string(),
+        None => ".".to_string(),
+    }
+}
+
+fn main() {
+    let args: Vec<String> = std::env::args().skip(1).collect();
+    let mut files: Vec<String> = Vec::new();
+    let mut outdir = String::new();
+    let mut pipe = false;
+    let mut check = false;
+    let mut i = 0;
+    while i < args.len() {
+        let a = &args[i];
+        match a.as_str() {
+            "-h" | "--help" | "-help" => {
+                print!("{}", USAGE);
+                return;
+            }
+            "-v" | "--version" | "-version" | "--v" => {
+                println!("rattle-plantuml {}", VERSION);
+                return;
+            }
+            "-pipe" | "--pipe" => pipe = true,
+            "--check" | "-check" => check = true,
+            "-tsvg" | "--svg" => {}
+            "-tpng" | "--png" => {
+                eprintln!("error: PNG output is not in v0.1.0 (planned for v0.2.0); use -tsvg");
+                std::process::exit(2);
+            }
+            "-o" | "--output" => {
+                i += 1;
+                if i >= args.len() {
+                    eprintln!("error: -o needs an output directory");
+                    std::process::exit(2);
+                }
+                outdir = args[i].clone();
+            }
+            _ => {
+                if a.starts_with("-o") && a.len() > 2 {
+                    outdir = a[2..].to_string();
+                } else if a.starts_with("-t") && a.len() > 2 {
+                    eprintln!(
+                        "error: unsupported output type '{}' (only -tsvg in v0.1.0)",
+                        a
+                    );
+                    std::process::exit(2);
+                } else if a.starts_with('-') && a != "-" {
+                    eprintln!("error: unknown option '{}' (try --help)", a);
+                    std::process::exit(2);
+                } else {
+                    files.push(a.clone());
+                }
+            }
+        }
+        i += 1;
+    }
+    if pipe && files.is_empty() {
+        files.push("-".to_string());
+    }
+    if files.is_empty() {
+        eprint!("{}", USAGE);
+        std::process::exit(2);
+    }
+    let to_stdout = pipe || (files.len() == 1 && files[0] == "-" && outdir.is_empty() && !check);
+    let mut exit = 0;
+    for file in &files {
+        let src = match read_input(file) {
+            Ok(s) => s,
+            Err(e) => {
+                eprintln!("{}", e);
+                exit = 1;
+                continue;
+            }
+        };
+        let diagrams = match process_source(&src) {
+            Ok(v) => v,
+            Err(e) => {
+                if file == "-" {
+                    eprintln!("error: {}:{}: {}", e.line, e.col, e.msg);
+                } else {
+                    eprintln!("error: {}:{}:{}: {}", file, e.line, e.col, e.msg);
+                }
+                exit = 1;
+                continue;
+            }
+        };
+        for (_, d) in &diagrams {
+            for w in &d.warnings {
+                eprintln!("{}", w);
+            }
+        }
+        if check {
+            continue;
+        }
+        if to_stdout {
+            if diagrams.len() > 1 {
+                eprintln!(
+                    "error: {} diagrams in input; -pipe writes one diagram (split the file or use -o)",
+                    diagrams.len()
+                );
+                exit = 1;
+                continue;
+            }
+            let svg = render(&diagrams[0].1);
+            let _ = std::io::stdout().write_all(svg.as_bytes());
+            continue;
+        }
+        // file outputs
+        let single_file_out = outdir.ends_with(".svg");
+        if single_file_out && (diagrams.len() > 1 || files.len() > 1) {
+            eprintln!("error: -o <file>.svg works with a single diagram only");
+            exit = 1;
+            continue;
+        }
+        let out_dir = if single_file_out {
+            dir_name(&outdir)
+        } else if !outdir.is_empty() {
+            outdir.clone()
+        } else if file == "-" {
+            ".".to_string()
+        } else {
+            dir_name(file)
+        };
+        if let Err(e) = std::fs::create_dir_all(&out_dir) {
+            eprintln!("error: cannot create {}: {}", out_dir, e);
+            exit = 1;
+            continue;
+        }
+        let base = if file == "-" {
+            "diagram".to_string()
+        } else {
+            base_name(file)
+        };
+        for (idx, (name, d)) in diagrams.iter().enumerate() {
+            let out_path = if single_file_out {
+                outdir.clone()
+            } else if !name.is_empty() {
+                format!("{}/{}.svg", out_dir, name)
+            } else if diagrams.len() == 1 {
+                format!("{}/{}.svg", out_dir, base)
+            } else {
+                format!("{}/{}_{:03}.svg", out_dir, base, idx + 1)
+            };
+            let svg = render(d);
+            match std::fs::write(&out_path, &svg) {
+                Ok(()) => {}
+                Err(e) => {
+                    eprintln!("error: cannot write {}: {}", out_path, e);
+                    exit = 1;
+                }
+            }
+        }
+    }
+    if exit != 0 {
+        std::process::exit(exit);
+    }
+}

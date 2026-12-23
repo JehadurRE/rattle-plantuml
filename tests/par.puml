@@ -1,0 +1,9 @@
+@startuml
+Alice -> Bob: start
+par parallel task 1
+    Bob -> Carol: task A
+else parallel task 2
+    Bob -> Dave: task B
+end
+Bob --> Alice: all done
+@enduml

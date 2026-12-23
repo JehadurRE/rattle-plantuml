@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="358.3" height="365.5" viewBox="0 0 358.3 365.5" font-family="'Noto Sans','Noto Sans Bengali',sans-serif">
+<rect x="0" y="0" width="358.3" height="365.5" fill="#ffffff"/>
+<line x1="62" y1="54" x2="62" y2="303.5" stroke="#8a9bb0" stroke-dasharray="5 4"/>
+<line x1="198" y1="54" x2="198" y2="303.5" stroke="#8a9bb0" stroke-dasharray="5 4"/>
+<line x1="62" y1="102.3" x2="196" y2="102.3" stroke="#333333" stroke-width="1.5"/>
+<path d="M187 97.8 L198 102.3 M187 106.8 L198 102.3" stroke="#333333" stroke-width="1.6" fill="none"/>
+<text x="130" y="85" font-size="13" text-anchor="middle" fill="#1a1a2e">hello</text>
+<path d="M48.8 116.3 L173 116.3 L184 127.3 L184 146.5 L48.8 146.5 Z" fill="#fff8d6" stroke="#c9b458" stroke-width="1.2"/><path d="M173 116.3 L173 127.3 L184 127.3" fill="none" stroke="#c9b458"/>
+<text x="116.4" y="135.9" font-size="13" text-anchor="middle" fill="#1a1a2e">this is a first note</text>
+<path d="M212 150.5 L345.3 150.5 L356.3 161.5 L356.3 180.8 L212 180.8 Z" fill="#fff8d6" stroke="#c9b458" stroke-width="1.2"/><path d="M345.3 150.5 L345.3 161.5 L356.3 161.5" fill="none" stroke="#c9b458"/>
+<text x="284.2" y="170.2" font-size="13" text-anchor="middle" fill="#1a1a2e">this is another note</text>
+<line x1="198" y1="213" x2="64" y2="213" stroke="#333333" stroke-width="1.5"/>
+<path d="M73 208.5 L62 213 M73 217.5 L62 213" stroke="#333333" stroke-width="1.6" fill="none"/>
+<text x="130" y="195.8" font-size="13" text-anchor="middle" fill="#1a1a2e">ok</text>
+<path d="M2.7 227 L110.3 227 L121.3 238 L121.3 257.3 L2.7 257.3 Z" fill="#fff8d6" stroke="#c9b458" stroke-width="1.2"/><path d="M110.3 227 L110.3 238 L121.3 238" fill="none" stroke="#c9b458"/>
+<text x="62" y="246.7" font-size="13" text-anchor="middle" fill="#1a1a2e">note over Alice</text>
+<path d="M42 261.3 L207 261.3 L218 272.3 L218 291.5 L42 291.5 Z" fill="#fff8d6" stroke="#c9b458" stroke-width="1.2"/><path d="M207 261.3 L207 272.3 L218 272.3" fill="none" stroke="#c9b458"/>
+<text x="130" y="280.9" font-size="13" text-anchor="middle" fill="#1a1a2e">note over both</text>
+<rect x="26" y="14" width="72" height="40" rx="4" fill="#e8eef7" stroke="#5b7fa6" stroke-width="1.4"/><text x="62" y="38.6" font-size="13" text-anchor="middle" fill="#1a1a2e" font-weight="bold">Alice</text>
+<rect x="26" y="303.5" width="72" height="40" rx="4" fill="#e8eef7" stroke="#5b7fa6" stroke-width="1.4"/><text x="62" y="328.1" font-size="13" text-anchor="middle" fill="#1a1a2e" font-weight="bold">Alice</text>
+<rect x="162" y="14" width="72" height="40" rx="4" fill="#e8eef7" stroke="#5b7fa6" stroke-width="1.4"/><text x="198" y="38.6" font-size="13" text-anchor="middle" fill="#1a1a2e" font-weight="bold">Bob</text>
+<rect x="162" y="303.5" width="72" height="40" rx="4" fill="#e8eef7" stroke="#5b7fa6" stroke-width="1.4"/><text x="198" y="328.1" font-size="13" text-anchor="middle" fill="#1a1a2e" font-weight="bold">Bob</text>
+</svg>

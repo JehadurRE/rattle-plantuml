@@ -1,0 +1,7 @@
+@startuml
+' this is a comment
+Alice -> Bob: hello ' trailing comment
+/' block
+comment '/
+Bob --> Alice: ok
+@enduml

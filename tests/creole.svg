@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="330" height="270.8" viewBox="0 0 330 270.8" font-family="'Noto Sans','Noto Sans Bengali',sans-serif">
+<rect x="0" y="0" width="330" height="270.8" fill="#ffffff"/>
+<line x1="62" y1="54" x2="62" y2="208.8" stroke="#8a9bb0" stroke-dasharray="5 4"/>
+<line x1="268" y1="54" x2="268" y2="208.8" stroke="#8a9bb0" stroke-dasharray="5 4"/>
+<line x1="62" y1="102.3" x2="266" y2="102.3" stroke="#333333" stroke-width="1.5"/>
+<path d="M257 97.8 L268 102.3 M257 106.8 L268 102.3" stroke="#333333" stroke-width="1.6" fill="none"/>
+<text x="165" y="85" font-size="13" text-anchor="middle" fill="#1a1a2e"><tspan font-weight="bold">bold</tspan> and <tspan font-style="italic">italic</tspan> and <tspan text-decoration="underline">underlined</tspan></text>
+<line x1="268" y1="144.5" x2="64" y2="144.5" stroke="#333333" stroke-width="1.5" stroke-dasharray="6 4"/>
+<path d="M73 140 L62 144.5 M73 149 L62 144.5" stroke="#333333" stroke-width="1.6" fill="none"/>
+<text x="165" y="127.3" font-size="13" text-anchor="middle" fill="#1a1a2e"><tspan fill="red">red text</tspan> normal</text>
+<line x1="62" y1="186.8" x2="266" y2="186.8" stroke="#333333" stroke-width="1.5"/>
+<path d="M257 182.3 L268 186.8 M257 191.3 L268 186.8" stroke="#333333" stroke-width="1.6" fill="none"/>
+<text x="165" y="169.5" font-size="13" text-anchor="middle" fill="#1a1a2e"><a href="https://plantuml.com"><tspan fill="#1a5fb4" text-decoration="underline">PlantUML site</tspan></a> link</text>
+<rect x="26" y="14" width="72" height="40" rx="4" fill="#e8eef7" stroke="#5b7fa6" stroke-width="1.4"/><text x="62" y="38.6" font-size="13" text-anchor="middle" fill="#1a1a2e" font-weight="bold">Alice</text>
+<rect x="26" y="208.8" width="72" height="40" rx="4" fill="#e8eef7" stroke="#5b7fa6" stroke-width="1.4"/><text x="62" y="233.3" font-size="13" text-anchor="middle" fill="#1a1a2e" font-weight="bold">Alice</text>
+<rect x="232" y="14" width="72" height="40" rx="4" fill="#e8eef7" stroke="#5b7fa6" stroke-width="1.4"/><text x="268" y="38.6" font-size="13" text-anchor="middle" fill="#1a1a2e" font-weight="bold">Bob</text>
+<rect x="232" y="208.8" width="72" height="40" rx="4" fill="#e8eef7" stroke="#5b7fa6" stroke-width="1.4"/><text x="268" y="233.3" font-size="13" text-anchor="middle" fill="#1a1a2e" font-weight="bold">Bob</text>
+</svg>

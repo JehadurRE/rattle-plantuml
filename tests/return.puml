@@ -1,0 +1,6 @@
+@startuml
+Alice -> Bob: request
+Bob -> Carol: sub
+return sub result
+return final result
+@enduml

@@ -1,0 +1,5 @@
+@startuml
+Alice -> Bob: **bold** and //italic// and __underlined__
+Bob --> Alice: <color:red>red text</color> normal
+Alice -> Bob: [[https://plantuml.com PlantUML site]] link
+@enduml

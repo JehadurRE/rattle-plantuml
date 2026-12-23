@@ -1,0 +1,52 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build-test-proved:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Cache Rattle toolchain
+        id: toolchain-cache
+        uses: actions/cache@v4
+        with:
+          path: ~/rattle-toolchain
+          key: rattleup-rattle-3237c1496
+
+      - name: Download Rattle toolchain (rattleup prebuilt)
+        if: steps.toolchain-cache.outputs.cache-hit != 'true'
+        run: |
+          set -euo pipefail
+          mkdir -p ~/rattle-toolchain
+          cd ~/rattle-toolchain
+          curl -fsSL -o rattle-x86_64-linux.tar.gz \
+            https://github.com/mikamika06/rattleup/releases/download/rattle-3237c1496/rattle-x86_64-linux.tar.gz
+          echo "fd8940895869c128ae6f43b01366ef292168f139a247633582601b729179fcca  rattle-x86_64-linux.tar.gz" | sha256sum -c -
+          tar xzf rattle-x86_64-linux.tar.gz
+          rm rattle-x86_64-linux.tar.gz
+
+      - name: Build and test
+        env:
+          RATTLE_RUN: /home/runner/rattle-toolchain/rattle-x86_64-linux/bin/rattle-run
+        run: ./tests/run.sh
+
+      - name: Check every fixture parses
+        run: ./build/rattle-plantuml --check tests/*.puml examples/*.puml
+
+      - name: Verify --proved build
+        env:
+          RATTLE_RUN: /home/runner/rattle-toolchain/rattle-x86_64-linux/bin/rattle-run
+        run: |
+          set -euo pipefail
+          "$RATTLE_RUN" --proved --release --build-only -o build/rattle-plantuml-proved src/main.rt
+          ./build/rattle-plantuml-proved --version
+          printf '@startuml\nAlice -> Bob: proved\n@enduml\n' | ./build/rattle-plantuml-proved -pipe | grep -q '<svg'
+          ls -la build/

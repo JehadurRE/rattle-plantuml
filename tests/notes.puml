@@ -1,0 +1,8 @@
+@startuml
+Alice -> Bob: hello
+note left: this is a first note
+note right: this is another note
+Bob -> Alice: ok
+note over Alice: note over Alice
+note over Alice, Bob: note over both
+@enduml

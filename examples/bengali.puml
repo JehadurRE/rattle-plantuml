@@ -1,0 +1,10 @@
+@startuml
+title বাংলা সিকোয়েন্স
+actor ব্যবহারকারী
+participant "ওয়েব অ্যাপ" as Web
+database ডাটাবেস as DB
+ব্যবহারকারী -> Web: লগইন অনুরোধ
+Web -> DB: তথ্য যাচাই
+DB --> Web: সফল
+Web --> ব্যবহারকারী: স্বাগতম!
+@enduml

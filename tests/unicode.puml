@@ -1,0 +1,6 @@
+@startuml
+participant Café
+participant 東京
+Café -> 東京: こんにちは
+東京 --> Café: مرحبا بالعالم
+@enduml

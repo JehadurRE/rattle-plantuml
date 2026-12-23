@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="434" height="629.8" viewBox="0 0 434 629.8" font-family="'Noto Sans','Noto Sans Bengali',sans-serif">
+<rect x="0" y="0" width="434" height="629.8" fill="#ffffff"/>
+<rect x="10" y="114.3" width="414" height="443.5" fill="#f4f6f9" fill-opacity="0.6" stroke="#5b7fa6" stroke-width="1.2"/>
+<path d="M10 114.3 L42.9 114.3 L34.9 133.3 L10 133.3 L10 114.3 Z" fill="#e8eef7" stroke="#5b7fa6" stroke-width="1.2"/>
+<text x="23.4" y="128.3" font-size="12" text-anchor="middle" fill="#1a1a2e" font-weight="bold">alt</text>
+<text x="50.9" y="128.3" font-size="12" text-anchor="start" fill="#1a1a2e">[successful case]</text>
+<line x1="10" y1="190.5" x2="424" y2="190.5" stroke="#5b7fa6" stroke-dasharray="6 4"/>
+<text x="20" y="205.5" font-size="12" text-anchor="start" fill="#1a1a2e">[some kind of failure]</text>
+<line x1="10" y1="477.5" x2="424" y2="477.5" stroke="#5b7fa6" stroke-dasharray="6 4"/>
+<text x="20" y="492.5" font-size="12" text-anchor="start" fill="#1a1a2e">[Another type of failure]</text>
+<rect x="20" y="254.8" width="394" height="218.8" fill="#f4f6f9" fill-opacity="0.6" stroke="#5b7fa6" stroke-width="1.2"/>
+<path d="M20 254.8 L69 254.8 L61 273.8 L20 273.8 L20 254.8 Z" fill="#e8eef7" stroke="#5b7fa6" stroke-width="1.2"/>
+<text x="41.5" y="268.8" font-size="12" text-anchor="middle" fill="#1a1a2e" font-weight="bold">group</text>
+<text x="77" y="268.8" font-size="12" text-anchor="start" fill="#1a1a2e">[My own label]</text>
+<rect x="30" y="327" width="374" height="88.3" fill="#f4f6f9" fill-opacity="0.6" stroke="#5b7fa6" stroke-width="1.2"/>
+<path d="M30 327 L72.2 327 L64.2 346 L30 346 L30 327 Z" fill="#e8eef7" stroke="#5b7fa6" stroke-width="1.2"/>
+<text x="48.1" y="341" font-size="12" text-anchor="middle" fill="#1a1a2e" font-weight="bold">loop</text>
+<text x="80.2" y="341" font-size="12" text-anchor="start" fill="#1a1a2e">[1000 times]</text>
+<line x1="62" y1="54" x2="62" y2="567.8" stroke="#8a9bb0" stroke-dasharray="5 4"/>
+<line x1="236" y1="54" x2="236" y2="567.8" stroke="#8a9bb0" stroke-dasharray="5 4"/>
+<line x1="372" y1="54" x2="372" y2="567.8" stroke="#8a9bb0" stroke-dasharray="5 4"/>
+<line x1="62" y1="102.3" x2="234" y2="102.3" stroke="#333333" stroke-width="1.5"/>
+<path d="M225 97.8 L236 102.3 M225 106.8 L236 102.3" stroke="#333333" stroke-width="1.6" fill="none"/>
+<text x="149" y="85" font-size="13" text-anchor="middle" fill="#1a1a2e">Authentication Request</text>
+<line x1="236" y1="174.5" x2="64" y2="174.5" stroke="#333333" stroke-width="1.5"/>
+<path d="M73 170 L62 174.5 M73 179 L62 174.5" stroke="#333333" stroke-width="1.6" fill="none"/>
+<text x="149" y="157.3" font-size="13" text-anchor="middle" fill="#1a1a2e">Authentication Accepted</text>
+<line x1="236" y1="242.8" x2="64" y2="242.8" stroke="#333333" stroke-width="1.5"/>
+<path d="M73 238.3 L62 242.8 M73 247.3 L62 242.8" stroke="#333333" stroke-width="1.6" fill="none"/>
+<text x="149" y="225.5" font-size="13" text-anchor="middle" fill="#1a1a2e">Authentication Failure</text>
+<line x1="62" y1="315" x2="370" y2="315" stroke="#333333" stroke-width="1.5"/>
+<path d="M361 310.5 L372 315 M361 319.5 L372 315" stroke="#333333" stroke-width="1.6" fill="none"/>
+<text x="217" y="297.8" font-size="13" text-anchor="middle" fill="#1a1a2e">Log attack start</text>
+<line x1="62" y1="387.3" x2="234" y2="387.3" stroke="#333333" stroke-width="1.5"/>
+<path d="M225 382.8 L236 387.3 M225 391.8 L236 387.3" stroke="#333333" stroke-width="1.6" fill="none"/>
+<text x="149" y="370" font-size="13" text-anchor="middle" fill="#1a1a2e">DNS Attack</text>
+<line x1="62" y1="445.5" x2="370" y2="445.5" stroke="#333333" stroke-width="1.5"/>
+<path d="M361 441 L372 445.5 M361 450 L372 445.5" stroke="#333333" stroke-width="1.6" fill="none"/>
+<text x="217" y="428.3" font-size="13" text-anchor="middle" fill="#1a1a2e">Log attack end</text>
+<line x1="236" y1="529.8" x2="64" y2="529.8" stroke="#333333" stroke-width="1.5"/>
+<path d="M73 525.3 L62 529.8 M73 534.3 L62 529.8" stroke="#333333" stroke-width="1.6" fill="none"/>
+<text x="149" y="512.5" font-size="13" text-anchor="middle" fill="#1a1a2e">Please repeat</text>
+<rect x="26" y="14" width="72" height="40" rx="4" fill="#e8eef7" stroke="#5b7fa6" stroke-width="1.4"/><text x="62" y="38.6" font-size="13" text-anchor="middle" fill="#1a1a2e" font-weight="bold">Alice</text>
+<rect x="26" y="567.8" width="72" height="40" rx="4" fill="#e8eef7" stroke="#5b7fa6" stroke-width="1.4"/><text x="62" y="592.3" font-size="13" text-anchor="middle" fill="#1a1a2e" font-weight="bold">Alice</text>
+<rect x="200" y="14" width="72" height="40" rx="4" fill="#e8eef7" stroke="#5b7fa6" stroke-width="1.4"/><text x="236" y="38.6" font-size="13" text-anchor="middle" fill="#1a1a2e" font-weight="bold">Bob</text>
+<rect x="200" y="567.8" width="72" height="40" rx="4" fill="#e8eef7" stroke="#5b7fa6" stroke-width="1.4"/><text x="236" y="592.3" font-size="13" text-anchor="middle" fill="#1a1a2e" font-weight="bold">Bob</text>
+<rect x="336" y="14" width="72" height="40" rx="4" fill="#e8eef7" stroke="#5b7fa6" stroke-width="1.4"/><text x="372" y="38.6" font-size="13" text-anchor="middle" fill="#1a1a2e" font-weight="bold">Log</text>
+<rect x="336" y="567.8" width="72" height="40" rx="4" fill="#e8eef7" stroke="#5b7fa6" stroke-width="1.4"/><text x="372" y="592.3" font-size="13" text-anchor="middle" fill="#1a1a2e" font-weight="bold">Log</text>
+</svg>

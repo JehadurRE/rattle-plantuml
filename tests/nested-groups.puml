@@ -1,0 +1,13 @@
+@startuml
+Alice -> Bob: start
+alt outer
+    loop inner loop
+        Bob -> Carol: ping
+        opt maybe
+            Carol --> Bob: pong
+        end
+    end
+else other
+    Bob --> Alice: other path
+end
+@enduml

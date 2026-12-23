@@ -1,0 +1,10 @@
+@startuml
+Alice -> Bob: message 1
+Bob --> Alice: ok
+== Initialization ==
+Alice -> Bob: message 2
+Bob --> Alice: ok
+... 5 minutes later ...
+Alice -> Bob: message 3
+Bob --> Alice: ok
+@enduml

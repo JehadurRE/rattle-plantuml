@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="532" height="385" viewBox="0 0 532 385" font-family="'Noto Sans','Noto Sans Bengali',sans-serif">
+<rect x="0" y="0" width="532" height="385" fill="#ffffff"/>
+<rect x="10" y="114.3" width="512" height="156.5" fill="#f4f6f9" fill-opacity="0.6" stroke="#5b7fa6" stroke-width="1.2"/>
+<path d="M10 114.3 L45.5 114.3 L37.5 133.3 L10 133.3 L10 114.3 Z" fill="#e8eef7" stroke="#5b7fa6" stroke-width="1.2"/>
+<text x="24.8" y="128.3" font-size="12" text-anchor="middle" fill="#1a1a2e" font-weight="bold">par</text>
+<text x="53.5" y="128.3" font-size="12" text-anchor="start" fill="#1a1a2e">[parallel task 1]</text>
+<line x1="10" y1="190.5" x2="522" y2="190.5" stroke="#5b7fa6" stroke-dasharray="6 4"/>
+<text x="20" y="205.5" font-size="12" text-anchor="start" fill="#1a1a2e">[parallel task 2]</text>
+<line x1="62" y1="54" x2="62" y2="323" stroke="#8a9bb0" stroke-dasharray="5 4"/>
+<line x1="198" y1="54" x2="198" y2="323" stroke="#8a9bb0" stroke-dasharray="5 4"/>
+<line x1="334" y1="54" x2="334" y2="323" stroke="#8a9bb0" stroke-dasharray="5 4"/>
+<line x1="470" y1="54" x2="470" y2="323" stroke="#8a9bb0" stroke-dasharray="5 4"/>
+<line x1="62" y1="102.3" x2="196" y2="102.3" stroke="#333333" stroke-width="1.5"/>
+<path d="M187 97.8 L198 102.3 M187 106.8 L198 102.3" stroke="#333333" stroke-width="1.6" fill="none"/>
+<text x="130" y="85" font-size="13" text-anchor="middle" fill="#1a1a2e">start</text>
+<line x1="198" y1="174.5" x2="332" y2="174.5" stroke="#333333" stroke-width="1.5"/>
+<path d="M323 170 L334 174.5 M323 179 L334 174.5" stroke="#333333" stroke-width="1.6" fill="none"/>
+<text x="266" y="157.3" font-size="13" text-anchor="middle" fill="#1a1a2e">task A</text>
+<line x1="198" y1="242.8" x2="468" y2="242.8" stroke="#333333" stroke-width="1.5"/>
+<path d="M459 238.3 L470 242.8 M459 247.3 L470 242.8" stroke="#333333" stroke-width="1.6" fill="none"/>
+<text x="334" y="225.5" font-size="13" text-anchor="middle" fill="#1a1a2e">task B</text>
+<line x1="198" y1="301" x2="64" y2="301" stroke="#333333" stroke-width="1.5" stroke-dasharray="6 4"/>
+<path d="M73 296.5 L62 301 M73 305.5 L62 301" stroke="#333333" stroke-width="1.6" fill="none"/>
+<text x="130" y="283.8" font-size="13" text-anchor="middle" fill="#1a1a2e">all done</text>
+<rect x="26" y="14" width="72" height="40" rx="4" fill="#e8eef7" stroke="#5b7fa6" stroke-width="1.4"/><text x="62" y="38.6" font-size="13" text-anchor="middle" fill="#1a1a2e" font-weight="bold">Alice</text>
+<rect x="26" y="323" width="72" height="40" rx="4" fill="#e8eef7" stroke="#5b7fa6" stroke-width="1.4"/><text x="62" y="347.6" font-size="13" text-anchor="middle" fill="#1a1a2e" font-weight="bold">Alice</text>
+<rect x="162" y="14" width="72" height="40" rx="4" fill="#e8eef7" stroke="#5b7fa6" stroke-width="1.4"/><text x="198" y="38.6" font-size="13" text-anchor="middle" fill="#1a1a2e" font-weight="bold">Bob</text>
+<rect x="162" y="323" width="72" height="40" rx="4" fill="#e8eef7" stroke="#5b7fa6" stroke-width="1.4"/><text x="198" y="347.6" font-size="13" text-anchor="middle" fill="#1a1a2e" font-weight="bold">Bob</text>
+<rect x="298" y="14" width="72" height="40" rx="4" fill="#e8eef7" stroke="#5b7fa6" stroke-width="1.4"/><text x="334" y="38.6" font-size="13" text-anchor="middle" fill="#1a1a2e" font-weight="bold">Carol</text>
+<rect x="298" y="323" width="72" height="40" rx="4" fill="#e8eef7" stroke="#5b7fa6" stroke-width="1.4"/><text x="334" y="347.6" font-size="13" text-anchor="middle" fill="#1a1a2e" font-weight="bold">Carol</text>
+<rect x="434" y="14" width="72" height="40" rx="4" fill="#e8eef7" stroke="#5b7fa6" stroke-width="1.4"/><text x="470" y="38.6" font-size="13" text-anchor="middle" fill="#1a1a2e" font-weight="bold">Dave</text>
+<rect x="434" y="323" width="72" height="40" rx="4" fill="#e8eef7" stroke="#5b7fa6" stroke-width="1.4"/><text x="470" y="347.6" font-size="13" text-anchor="middle" fill="#1a1a2e" font-weight="bold">Dave</text>
+</svg>

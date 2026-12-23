@@ -1,0 +1,10 @@
+@startuml
+Alice -> Bob: solid open
+Alice --> Bob: dashed open
+Alice ->> Bob: solid filled
+Alice -->> Bob: dashed filled
+Alice ->x Bob: lost cross
+Alice ->o Bob: circle head
+Bob x-> Alice: cross tail
+Bob o-> Alice: circle tail
+@enduml

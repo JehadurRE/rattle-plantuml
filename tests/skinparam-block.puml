@@ -1,0 +1,7 @@
+@startuml
+skinparam sequence {
+    ArrowColor DeepSkyBlue
+    ParticipantBackgroundColor #DCEBFF
+}
+Alice -> Bob: block skinparams
+@enduml

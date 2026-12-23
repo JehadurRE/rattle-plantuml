@@ -1,0 +1,10 @@
+@startuml
+Alice -> Bob: request
+opt cache hit
+    Bob --> Alice: cached result
+end
+loop until success
+    Alice -> Bob: retry
+    Bob --> Alice: status
+end
+@enduml

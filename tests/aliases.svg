@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="477.4" height="359" viewBox="0 0 477.4 359" font-family="'Noto Sans','Noto Sans Bengali',sans-serif">
+<rect x="0" y="0" width="477.4" height="359" fill="#ffffff"/>
+<line x1="73.2" y1="54" x2="73.2" y2="297" stroke="#8a9bb0" stroke-dasharray="5 4"/>
+<line x1="239.5" y1="54" x2="239.5" y2="297" stroke="#8a9bb0" stroke-dasharray="5 4"/>
+<line x1="405" y1="54" x2="405" y2="224.8" stroke="#8a9bb0" stroke-dasharray="5 4"/>
+<rect x="400" y="166.5" width="10" height="58.3" fill="#e8eef7" stroke="#5b7fa6" stroke-width="1.1"/>
+<rect x="234.5" y="116.3" width="10" height="166.8" fill="#e8eef7" stroke="#5b7fa6" stroke-width="1.1"/>
+<line x1="73.2" y1="102.3" x2="237.5" y2="102.3" stroke="#333333" stroke-width="1.5"/>
+<path d="M228.5 97.8 L239.5 102.3 M228.5 106.8 L239.5 102.3" stroke="#333333" stroke-width="1.6" fill="none"/>
+<text x="156.3" y="85" font-size="13" text-anchor="middle" fill="#1a1a2e">DoWork</text>
+<line x1="239.5" y1="152.5" x2="403" y2="152.5" stroke="#333333" stroke-width="1.5"/>
+<path d="M394 148 L405 152.5 M394 157 L405 152.5" stroke="#333333" stroke-width="1.6" fill="none"/>
+<text x="322.3" y="135.3" font-size="13" text-anchor="middle" fill="#1a1a2e">Create Request</text>
+<line x1="405" y1="202.8" x2="241.5" y2="202.8" stroke="#333333" stroke-width="1.5" stroke-dasharray="6 4"/>
+<path d="M250.5 198.3 L239.5 202.8 M250.5 207.3 L239.5 202.8" stroke="#333333" stroke-width="1.6" fill="none"/>
+<text x="322.3" y="185.5" font-size="13" text-anchor="middle" fill="#1a1a2e">WorkDone</text>
+<path d="M396 215.8 L414 233.8 M396 233.8 L414 215.8" stroke="#c0392b" stroke-width="2.4"/>
+<line x1="239.5" y1="267" x2="75.2" y2="267" stroke="#333333" stroke-width="1.5" stroke-dasharray="6 4"/>
+<path d="M84.2 262.5 L73.2 267 M84.2 271.5 L73.2 267" stroke="#333333" stroke-width="1.6" fill="none"/>
+<text x="156.3" y="249.8" font-size="13" text-anchor="middle" fill="#1a1a2e">Request Created</text>
+<rect x="26" y="14" width="94.4" height="40" rx="4" fill="#e8eef7" stroke="#5b7fa6" stroke-width="1.4"/><text x="73.2" y="38.6" font-size="13" text-anchor="middle" fill="#1a1a2e" font-weight="bold">First Class</text>
+<rect x="26" y="297" width="94.4" height="40" rx="4" fill="#e8eef7" stroke="#5b7fa6" stroke-width="1.4"/><text x="73.2" y="321.6" font-size="13" text-anchor="middle" fill="#1a1a2e" font-weight="bold">First Class</text>
+<rect x="184.4" y="14" width="110.2" height="40" rx="4" fill="#e8eef7" stroke="#5b7fa6" stroke-width="1.4"/><text x="239.5" y="38.6" font-size="13" text-anchor="middle" fill="#1a1a2e" font-weight="bold">Second Class</text>
+<rect x="184.4" y="297" width="110.2" height="40" rx="4" fill="#e8eef7" stroke="#5b7fa6" stroke-width="1.4"/><text x="239.5" y="321.6" font-size="13" text-anchor="middle" fill="#1a1a2e" font-weight="bold">Second Class</text>
+<rect x="358.6" y="14" width="92.8" height="40" rx="4" fill="#e8eef7" stroke="#5b7fa6" stroke-width="1.4"/><text x="405" y="38.6" font-size="13" text-anchor="middle" fill="#1a1a2e" font-weight="bold">Last Class</text>
+</svg>

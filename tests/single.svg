@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="204.3" viewBox="0 0 320 204.3" font-family="'Noto Sans','Noto Sans Bengali',sans-serif">
+<rect x="0" y="0" width="320" height="204.3" fill="#ffffff"/>
+<line x1="97.1" y1="54" x2="97.1" y2="142.3" stroke="#8a9bb0" stroke-dasharray="5 4"/>
+<path d="M102.1 94.3 L149.1 94.3 L149.1 114.3 L103.1 114.3" fill="none" stroke="#333333" stroke-width="1.5"/>
+<path d="M113.1 109.8 L102.1 114.3 M113.1 118.8 L102.1 114.3" stroke="#333333" stroke-width="1.6" fill="none"/>
+<text x="157.1" y="85" font-size="13" text-anchor="start" fill="#1a1a2e">talking to myself</text>
+<rect x="61.1" y="14" width="72" height="40" rx="4" fill="#e8eef7" stroke="#5b7fa6" stroke-width="1.4"/><text x="97.1" y="38.6" font-size="13" text-anchor="middle" fill="#1a1a2e" font-weight="bold">Solo</text>
+<rect x="61.1" y="142.3" width="72" height="40" rx="4" fill="#e8eef7" stroke="#5b7fa6" stroke-width="1.4"/><text x="97.1" y="166.8" font-size="13" text-anchor="middle" fill="#1a1a2e" font-weight="bold">Solo</text>
+</svg>

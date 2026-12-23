@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="578.3" height="659.8" viewBox="0 0 578.3 659.8" font-family="'Noto Sans','Noto Sans Bengali',sans-serif">
+<rect x="0" y="0" width="578.3" height="659.8" fill="#ffffff"/>
+<text x="289.1" y="32" font-size="17" text-anchor="middle" fill="#1a1a2e" font-weight="bold">Login flow</text>
+<rect x="10" y="310.5" width="558.3" height="241" fill="#f4f6f9" fill-opacity="0.6" stroke="#5b7fa6" stroke-width="1.2"/>
+<path d="M10 310.5 L42.9 310.5 L34.9 329.5 L10 329.5 L10 310.5 Z" fill="#e8eef7" stroke="#5b7fa6" stroke-width="1.2"/>
+<text x="23.4" y="324.5" font-size="12" text-anchor="middle" fill="#1a1a2e" font-weight="bold">alt</text>
+<text x="50.9" y="324.5" font-size="12" text-anchor="start" fill="#1a1a2e">[credentials valid]</text>
+<line x1="10" y1="429" x2="568.3" y2="429" stroke="#5b7fa6" stroke-dasharray="6 4"/>
+<text x="20" y="444" font-size="12" text-anchor="start" fill="#1a1a2e">[invalid]</text>
+<line x1="62" y1="115.5" x2="62" y2="569.5" stroke="#8a9bb0" stroke-dasharray="5 4"/>
+<line x1="204.8" y1="115.5" x2="204.8" y2="569.5" stroke="#8a9bb0" stroke-dasharray="5 4"/>
+<line x1="360.6" y1="115.5" x2="360.6" y2="569.5" stroke="#8a9bb0" stroke-dasharray="5 4"/>
+<line x1="514.6" y1="115.5" x2="514.6" y2="569.5" stroke="#8a9bb0" stroke-dasharray="5 4"/>
+<rect x="355.6" y="220" width="10" height="335.5" fill="#e8eef7" stroke="#5b7fa6" stroke-width="1.1"/>
+<line x1="62" y1="163.8" x2="202.8" y2="163.8" stroke="#333333" stroke-width="1.5"/>
+<path d="M193.8 159.3 L204.8 163.8 M193.8 168.3 L204.8 163.8" stroke="#333333" stroke-width="1.6" fill="none"/>
+<text x="133.4" y="146.5" font-size="13" text-anchor="middle" fill="#1a1a2e">1. enter credentials</text>
+<line x1="204.8" y1="206" x2="358.6" y2="206" stroke="#333333" stroke-width="1.5"/>
+<path d="M349.6 201.5 L360.6 206 M349.6 210.5 L360.6 206" stroke="#333333" stroke-width="1.6" fill="none"/>
+<text x="282.7" y="188.8" font-size="13" text-anchor="middle" fill="#1a1a2e">2. validate(token)</text>
+<line x1="360.6" y1="256.3" x2="512.6" y2="256.3" stroke="#333333" stroke-width="1.5"/>
+<path d="M503.6 251.8 L514.6 256.3 M503.6 260.8 L514.6 256.3" stroke="#333333" stroke-width="1.6" fill="none"/>
+<text x="437.6" y="239" font-size="13" text-anchor="middle" fill="#1a1a2e">3. SELECT user</text>
+<line x1="514.6" y1="298.5" x2="362.6" y2="298.5" stroke="#333333" stroke-width="1.5" stroke-dasharray="6 4"/>
+<path d="M371.6 294 L360.6 298.5 M371.6 303 L360.6 298.5" stroke="#333333" stroke-width="1.6" fill="none"/>
+<text x="437.6" y="281.3" font-size="13" text-anchor="middle" fill="#1a1a2e">4. user row</text>
+<line x1="360.6" y1="370.8" x2="206.8" y2="370.8" stroke="#333333" stroke-width="1.5" stroke-dasharray="6 4"/>
+<path d="M215.8 366.3 L204.8 370.8 M215.8 375.3 L204.8 370.8" stroke="#333333" stroke-width="1.6" fill="none"/>
+<text x="282.7" y="353.5" font-size="13" text-anchor="middle" fill="#1a1a2e">5. session token</text>
+<line x1="204.8" y1="413" x2="64" y2="413" stroke="#333333" stroke-width="1.5" stroke-dasharray="6 4"/>
+<path d="M73 408.5 L62 413 M73 417.5 L62 413" stroke="#333333" stroke-width="1.6" fill="none"/>
+<text x="133.4" y="395.8" font-size="13" text-anchor="middle" fill="#1a1a2e">6. welcome back</text>
+<line x1="360.6" y1="481.3" x2="206.8" y2="481.3" stroke="#333333" stroke-width="1.5" stroke-dasharray="6 4"/>
+<path d="M215.8 476.8 L204.8 481.3 M215.8 485.8 L204.8 481.3" stroke="#333333" stroke-width="1.6" fill="none"/>
+<text x="282.7" y="464" font-size="13" text-anchor="middle" fill="#1a1a2e">7. 401 Unauthorized</text>
+<line x1="204.8" y1="523.5" x2="64" y2="523.5" stroke="#333333" stroke-width="1.5" stroke-dasharray="6 4"/>
+<path d="M73 519 L62 523.5 M73 528 L62 523.5" stroke="#333333" stroke-width="1.6" fill="none"/>
+<text x="133.4" y="506.3" font-size="13" text-anchor="middle" fill="#1a1a2e">8. please retry</text>
+<g stroke="#5b7fa6" stroke-width="1.6" fill="none"><circle cx="62" cy="56.3" r="7" fill="#e8eef7"/><path d="M62 63.3 L62 80.3 M51 70.3 L73 70.3 M62 80.3 L52 94.3 M62 80.3 L72 94.3"/></g><text x="62" y="107.3" font-size="13" text-anchor="middle" fill="#1a1a2e" font-weight="bold">User</text>
+<g stroke="#5b7fa6" stroke-width="1.6" fill="none"><circle cx="62" cy="578.5" r="7" fill="#e8eef7"/><path d="M62 585.5 L62 602.5 M51 592.5 L73 592.5 M62 602.5 L52 616.5 M62 602.5 L72 616.5"/></g><text x="62" y="629.5" font-size="13" text-anchor="middle" fill="#1a1a2e" font-weight="bold">User</text>
+<rect x="165.3" y="47.3" width="79" height="68.3" rx="4" fill="#e8eef7" stroke="#5b7fa6" stroke-width="1.4"/><text x="204.8" y="85.9" font-size="13" text-anchor="middle" fill="#1a1a2e" font-weight="bold">Web App</text>
+<rect x="165.3" y="569.5" width="79" height="68.3" rx="4" fill="#e8eef7" stroke="#5b7fa6" stroke-width="1.4"/><text x="204.8" y="608.2" font-size="13" text-anchor="middle" fill="#1a1a2e" font-weight="bold">Web App</text>
+<rect x="308.3" y="47.3" width="104.5" height="68.3" rx="4" fill="#e8eef7" stroke="#5b7fa6" stroke-width="1.4"/><text x="360.6" y="85.9" font-size="13" text-anchor="middle" fill="#1a1a2e" font-weight="bold">Auth Service</text>
+<rect x="308.3" y="569.5" width="104.5" height="68.3" rx="4" fill="#e8eef7" stroke="#5b7fa6" stroke-width="1.4"/><text x="360.6" y="608.2" font-size="13" text-anchor="middle" fill="#1a1a2e" font-weight="bold">Auth Service</text>
+<path d="M476.9 54.3 L476.9 108.5 A37.7 7 0 0 0 552.3 108.5 L552.3 54.3 A37.7 7 0 0 0 476.9 54.3" fill="#e8eef7" stroke="#5b7fa6" stroke-width="1.4"/><path d="M476.9 54.3 A37.7 7 0 0 0 552.3 54.3" fill="none" stroke="#5b7fa6" stroke-width="1.4"/><text x="514.6" y="89.9" font-size="13" text-anchor="middle" fill="#1a1a2e" font-weight="bold">User DB</text>
+<path d="M476.9 576.5 L476.9 630.8 A37.7 7 0 0 0 552.3 630.8 L552.3 576.5 A37.7 7 0 0 0 476.9 576.5" fill="#e8eef7" stroke="#5b7fa6" stroke-width="1.4"/><path d="M476.9 576.5 A37.7 7 0 0 0 552.3 576.5" fill="none" stroke="#5b7fa6" stroke-width="1.4"/><text x="514.6" y="612.2" font-size="13" text-anchor="middle" fill="#1a1a2e" font-weight="bold">User DB</text>
+</svg>

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="396" height="402.8" viewBox="0 0 396 402.8" font-family="'Noto Sans','Noto Sans Bengali',sans-serif">
+<rect x="0" y="0" width="396" height="402.8" fill="#1e1e2e"/>
+<text x="198" y="32" font-size="17" text-anchor="middle" fill="#e6e9f0" font-weight="bold">Dark theme</text>
+<line x1="62" y1="115.5" x2="62" y2="312.5" stroke="#6c7086" stroke-dasharray="5 4"/>
+<line x1="198" y1="115.5" x2="198" y2="312.5" stroke="#6c7086" stroke-dasharray="5 4"/>
+<line x1="334" y1="115.5" x2="334" y2="312.5" stroke="#6c7086" stroke-dasharray="5 4"/>
+<line x1="62" y1="163.8" x2="196" y2="163.8" stroke="#cdd6f4" stroke-width="1.5"/>
+<path d="M187 159.3 L198 163.8 M187 168.3 L198 163.8" stroke="#cdd6f4" stroke-width="1.6" fill="none"/>
+<text x="130" y="146.5" font-size="13" text-anchor="middle" fill="#e6e9f0">GET /profile</text>
+<line x1="198" y1="206" x2="332" y2="206" stroke="#cdd6f4" stroke-width="1.5"/>
+<path d="M323 201.5 L334 206 M323 210.5 L334 206" stroke="#cdd6f4" stroke-width="1.6" fill="none"/>
+<text x="266" y="188.8" font-size="13" text-anchor="middle" fill="#e6e9f0">SELECT</text>
+<line x1="334" y1="248.3" x2="200" y2="248.3" stroke="#cdd6f4" stroke-width="1.5" stroke-dasharray="6 4"/>
+<path d="M209 243.8 L198 248.3 M209 252.8 L198 248.3" stroke="#cdd6f4" stroke-width="1.6" fill="none"/>
+<text x="266" y="231" font-size="13" text-anchor="middle" fill="#e6e9f0">row</text>
+<line x1="198" y1="290.5" x2="64" y2="290.5" stroke="#cdd6f4" stroke-width="1.5" stroke-dasharray="6 4"/>
+<path d="M73 286 L62 290.5 M73 295 L62 290.5" stroke="#cdd6f4" stroke-width="1.6" fill="none"/>
+<text x="130" y="273.3" font-size="13" text-anchor="middle" fill="#e6e9f0">200 OK</text>
+<g stroke="#89b4fa" stroke-width="1.6" fill="none"><circle cx="62" cy="56.3" r="7" fill="#313244"/><path d="M62 63.3 L62 80.3 M51 70.3 L73 70.3 M62 80.3 L52 94.3 M62 80.3 L72 94.3"/></g><text x="62" y="107.3" font-size="13" text-anchor="middle" fill="#e6e9f0" font-weight="bold">User</text>
+<g stroke="#89b4fa" stroke-width="1.6" fill="none"><circle cx="62" cy="321.5" r="7" fill="#313244"/><path d="M62 328.5 L62 345.5 M51 335.5 L73 335.5 M62 345.5 L52 359.5 M62 345.5 L72 359.5"/></g><text x="62" y="372.5" font-size="13" text-anchor="middle" fill="#e6e9f0" font-weight="bold">User</text>
+<rect x="162" y="47.3" width="72" height="68.3" rx="4" fill="#313244" stroke="#89b4fa" stroke-width="1.4"/><text x="198" y="85.9" font-size="13" text-anchor="middle" fill="#e6e9f0" font-weight="bold">API</text>
+<rect x="162" y="312.5" width="72" height="68.3" rx="4" fill="#313244" stroke="#89b4fa" stroke-width="1.4"/><text x="198" y="351.2" font-size="13" text-anchor="middle" fill="#e6e9f0" font-weight="bold">API</text>
+<path d="M298 54.3 L298 108.5 A36 7 0 0 0 370 108.5 L370 54.3 A36 7 0 0 0 298 54.3" fill="#313244" stroke="#89b4fa" stroke-width="1.4"/><path d="M298 54.3 A36 7 0 0 0 370 54.3" fill="none" stroke="#89b4fa" stroke-width="1.4"/><text x="334" y="89.9" font-size="13" text-anchor="middle" fill="#e6e9f0" font-weight="bold">DB</text>
+<path d="M298 319.5 L298 373.8 A36 7 0 0 0 370 373.8 L370 319.5 A36 7 0 0 0 298 319.5" fill="#313244" stroke="#89b4fa" stroke-width="1.4"/><path d="M298 319.5 A36 7 0 0 0 370 319.5" fill="none" stroke="#89b4fa" stroke-width="1.4"/><text x="334" y="355.2" font-size="13" text-anchor="middle" fill="#e6e9f0" font-weight="bold">DB</text>
+</svg>

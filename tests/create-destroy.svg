@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="792" height="526.3" viewBox="0 0 792 526.3" font-family="'Noto Sans','Noto Sans Bengali',sans-serif">
+<rect x="0" y="0" width="792" height="526.3" fill="#ffffff"/>
+<line x1="62" y1="66.3" x2="62" y2="452" stroke="#8a9bb0" stroke-dasharray="5 4"/>
+<line x1="198" y1="66.3" x2="198" y2="452" stroke="#8a9bb0" stroke-dasharray="5 4"/>
+<line x1="334" y1="178.8" x2="334" y2="430" stroke="#8a9bb0" stroke-dasharray="5 4"/>
+<line x1="470" y1="66.3" x2="470" y2="452" stroke="#8a9bb0" stroke-dasharray="5 4"/>
+<line x1="606" y1="287.3" x2="606" y2="452" stroke="#8a9bb0" stroke-dasharray="5 4"/>
+<line x1="62" y1="114.5" x2="196" y2="114.5" stroke="#333333" stroke-width="1.5"/>
+<path d="M187 110 L198 114.5 M187 119 L198 114.5" stroke="#333333" stroke-width="1.6" fill="none"/>
+<text x="130" y="97.3" font-size="13" text-anchor="middle" fill="#1a1a2e">hello</text>
+<line x1="470" y1="223" x2="336" y2="223" stroke="#333333" stroke-width="1.5"/>
+<path d="M345 218.5 L334 223 M345 227.5 L334 223" stroke="#333333" stroke-width="1.6" fill="none"/>
+<text x="402" y="205.8" font-size="13" text-anchor="middle" fill="#1a1a2e">new</text>
+<line x1="470" y1="331.5" x2="604" y2="331.5" stroke="#333333" stroke-width="1.5"/>
+<path d="M595 327 L606 331.5 M595 336 L606 331.5" stroke="#333333" stroke-width="1.6" fill="none"/>
+<text x="538" y="314.3" font-size="13" text-anchor="middle" fill="#1a1a2e">created control</text>
+<path d="M620 345.5 L779 345.5 L790 356.5 L790 375.8 L620 375.8 Z" fill="#fff8d6" stroke="#c9b458" stroke-width="1.2"/><path d="M779 345.5 L779 356.5 L790 356.5" fill="none" stroke="#c9b458"/>
+<text x="705" y="365.2" font-size="13" text-anchor="middle" fill="#1a1a2e">You can also put notes!</text>
+<line x1="470" y1="408" x2="64" y2="408" stroke="#333333" stroke-width="1.5" stroke-dasharray="6 4"/>
+<path d="M73 403.5 L62 408 M73 412.5 L62 408" stroke="#333333" stroke-width="1.6" fill="none"/>
+<text x="266" y="390.8" font-size="13" text-anchor="middle" fill="#1a1a2e">ok</text>
+<path d="M325 421 L343 439 M325 439 L343 421" stroke="#c0392b" stroke-width="2.4"/>
+<rect x="26" y="14" width="72" height="52.3" rx="4" fill="#e8eef7" stroke="#5b7fa6" stroke-width="1.4"/><text x="62" y="44.7" font-size="13" text-anchor="middle" fill="#1a1a2e" font-weight="bold">Bob</text>
+<rect x="26" y="452" width="72" height="52.3" rx="4" fill="#e8eef7" stroke="#5b7fa6" stroke-width="1.4"/><text x="62" y="482.7" font-size="13" text-anchor="middle" fill="#1a1a2e" font-weight="bold">Bob</text>
+<rect x="162" y="14" width="72" height="52.3" rx="4" fill="#e8eef7" stroke="#5b7fa6" stroke-width="1.4"/><text x="198" y="44.7" font-size="13" text-anchor="middle" fill="#1a1a2e" font-weight="bold">x Alice</text>
+<rect x="162" y="452" width="72" height="52.3" rx="4" fill="#e8eef7" stroke="#5b7fa6" stroke-width="1.4"/><text x="198" y="482.7" font-size="13" text-anchor="middle" fill="#1a1a2e" font-weight="bold">x Alice</text>
+<rect x="298" y="130.5" width="72" height="52.3" rx="4" fill="#e8eef7" stroke="#5b7fa6" stroke-width="1.4"/><text x="334" y="161.2" font-size="13" text-anchor="middle" fill="#1a1a2e" font-weight="bold">Other</text>
+<rect x="434" y="14" width="72" height="52.3" rx="4" fill="#e8eef7" stroke="#5b7fa6" stroke-width="1.4"/><text x="470" y="44.7" font-size="13" text-anchor="middle" fill="#1a1a2e" font-weight="bold">Alice</text>
+<rect x="434" y="452" width="72" height="52.3" rx="4" fill="#e8eef7" stroke="#5b7fa6" stroke-width="1.4"/><text x="470" y="482.7" font-size="13" text-anchor="middle" fill="#1a1a2e" font-weight="bold">Alice</text>
+<circle cx="606" cy="255" r="13" fill="#e8eef7" stroke="#5b7fa6" stroke-width="1.4"/><path d="M602 239 L608 245 L599 246" fill="none" stroke="#5b7fa6" stroke-width="1.6"/><text x="606" y="277.6" font-size="13" text-anchor="middle" fill="#1a1a2e" font-weight="bold">String</text>
+<circle cx="606" cy="468" r="13" fill="#e8eef7" stroke="#5b7fa6" stroke-width="1.4"/><path d="M602 452 L608 458 L599 459" fill="none" stroke="#5b7fa6" stroke-width="1.6"/><text x="606" y="490.6" font-size="13" text-anchor="middle" fill="#1a1a2e" font-weight="bold">String</text>
+</svg>

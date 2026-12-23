@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="228.5" viewBox="0 0 320 228.5" font-family="'Noto Sans','Noto Sans Bengali',sans-serif">
+<rect x="0" y="0" width="320" height="228.5" fill="#ffffff"/>
+<line x1="86.9" y1="54" x2="86.9" y2="166.5" stroke="#8a9bb0" stroke-dasharray="5 4"/>
+<line x1="233.1" y1="54" x2="233.1" y2="166.5" stroke="#8a9bb0" stroke-dasharray="5 4"/>
+<line x1="86.9" y1="102.3" x2="231.1" y2="102.3" stroke="#333333" stroke-width="1.5"/>
+<path d="M222.1 97.8 L233.1 102.3 M222.1 106.8 L233.1 102.3" stroke="#333333" stroke-width="1.6" fill="none"/>
+<text x="160" y="85" font-size="13" text-anchor="middle" fill="#1a1a2e">no startuml wrapper</text>
+<line x1="233.1" y1="144.5" x2="88.9" y2="144.5" stroke="#333333" stroke-width="1.5" stroke-dasharray="6 4"/>
+<path d="M97.9 140 L86.9 144.5 M97.9 149 L86.9 144.5" stroke="#333333" stroke-width="1.6" fill="none"/>
+<text x="160" y="127.3" font-size="13" text-anchor="middle" fill="#1a1a2e">still works</text>
+<rect x="50.9" y="14" width="72" height="40" rx="4" fill="#e8eef7" stroke="#5b7fa6" stroke-width="1.4"/><text x="86.9" y="38.6" font-size="13" text-anchor="middle" fill="#1a1a2e" font-weight="bold">Alice</text>
+<rect x="50.9" y="166.5" width="72" height="40" rx="4" fill="#e8eef7" stroke="#5b7fa6" stroke-width="1.4"/><text x="86.9" y="191.1" font-size="13" text-anchor="middle" fill="#1a1a2e" font-weight="bold">Alice</text>
+<rect x="197.1" y="14" width="72" height="40" rx="4" fill="#e8eef7" stroke="#5b7fa6" stroke-width="1.4"/><text x="233.1" y="38.6" font-size="13" text-anchor="middle" fill="#1a1a2e" font-weight="bold">Bob</text>
+<rect x="197.1" y="166.5" width="72" height="40" rx="4" fill="#e8eef7" stroke="#5b7fa6" stroke-width="1.4"/><text x="233.1" y="191.1" font-size="13" text-anchor="middle" fill="#1a1a2e" font-weight="bold">Bob</text>
+</svg>
