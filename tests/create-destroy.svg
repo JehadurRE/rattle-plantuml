@@ -27,6 +27,6 @@
 <rect x="298" y="130.5" width="72" height="52.3" rx="4" fill="#e8eef7" stroke="#5b7fa6" stroke-width="1.4"/><text x="334" y="161.2" font-size="13" text-anchor="middle" fill="#1a1a2e" font-weight="bold">Other</text>
 <rect x="434" y="14" width="72" height="52.3" rx="4" fill="#e8eef7" stroke="#5b7fa6" stroke-width="1.4"/><text x="470" y="44.7" font-size="13" text-anchor="middle" fill="#1a1a2e" font-weight="bold">Alice</text>
 <rect x="434" y="452" width="72" height="52.3" rx="4" fill="#e8eef7" stroke="#5b7fa6" stroke-width="1.4"/><text x="470" y="482.7" font-size="13" text-anchor="middle" fill="#1a1a2e" font-weight="bold">Alice</text>
-<circle cx="606" cy="255" r="13" fill="#e8eef7" stroke="#5b7fa6" stroke-width="1.4"/><path d="M602 239 L608 245 L599 246" fill="none" stroke="#5b7fa6" stroke-width="1.6"/><text x="606" y="277.6" font-size="13" text-anchor="middle" fill="#1a1a2e" font-weight="bold">String</text>
-<circle cx="606" cy="468" r="13" fill="#e8eef7" stroke="#5b7fa6" stroke-width="1.4"/><path d="M602 452 L608 458 L599 459" fill="none" stroke="#5b7fa6" stroke-width="1.6"/><text x="606" y="490.6" font-size="13" text-anchor="middle" fill="#1a1a2e" font-weight="bold">String</text>
+<circle cx="606" cy="255" r="13" fill="#e8eef7" stroke="#5b7fa6" stroke-width="1.4"/><path d="M602 239 L608 245 L599 246" fill="none" stroke="#5b7fa6" stroke-width="1.6"/><text x="606" y="283.6" font-size="13" text-anchor="middle" fill="#1a1a2e" font-weight="bold">String</text>
+<circle cx="606" cy="468" r="13" fill="#e8eef7" stroke="#5b7fa6" stroke-width="1.4"/><path d="M602 452 L608 458 L599 459" fill="none" stroke="#5b7fa6" stroke-width="1.6"/><text x="606" y="496.6" font-size="13" text-anchor="middle" fill="#1a1a2e" font-weight="bold">String</text>
 </svg>

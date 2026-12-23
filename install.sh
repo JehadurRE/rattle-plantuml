@@ -7,7 +7,7 @@
 #
 # Environment:
 #   INSTALL_DIR              install directory (default: $HOME/.local/bin)
-#   RATTLE_PLANTUML_VERSION   pin a release tag (e.g. v0.6.0 or 0.6.0;
+#   RATTLE_PLANTUML_VERSION   pin a release tag (e.g. v0.1.0 or 0.1.0;
 #                            default: latest release)
 #   RATTLE_PLANTUML_BASE_URL  release download base URL override
 #                            (mirrors / offline testing)
@@ -26,7 +26,7 @@ command -v curl >/dev/null 2>&1 || fail "curl is required"
 os="$(uname -s)"
 arch="$(uname -m)"
 if [ "$os" != "Linux" ] || { [ "$arch" != "x86_64" ] && [ "$arch" != "amd64" ]; }; then
-    fail "prebuilt binaries are Linux x86-64 only (got $os/$arch); use Docker: docker run --rm -i ghcr.io/jehadurre/rattle-plantuml < diagram.mmd > diagram.svg"
+    fail "prebuilt binaries are Linux x86-64 only (got $os/$arch); build from source (see README) or use a locally built Docker image: docker run --rm -i rattle-plantuml -pipe < diagram.puml > diagram.svg"
 fi
 
 if command -v sha256sum >/dev/null 2>&1; then

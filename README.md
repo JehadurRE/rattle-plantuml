@@ -28,6 +28,40 @@ documentation; no PlantUML source code used) as a single static binary:
 | Output | SVG, PNG, … | SVG (PNG planned for v0.2.0) |
 | Safety | — | `--proved` build: 0 proof errors |
 
+## Install
+
+Prebuilt binary (Linux x86-64, checksum-verified; available with the
+v0.1.0 release):
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/JehadurRE/rattle-plantuml/main/install.sh | sh
+```
+
+That installs `rattle-plantuml` into `~/.local/bin` (override with
+`INSTALL_DIR`; pin a tag with `RATTLE_PLANTUML_VERSION=v0.1.0`). Or
+download `rattle-plantuml-v0.1.0-x86_64-linux` plus `SHA256SUMS.txt`
+from the [releases page](https://github.com/JehadurRE/rattle-plantuml/releases),
+verify the checksum, `chmod +x`, and put it on your `PATH`.
+
+From source (needs `rattle-run` from the community rattleup prebuilt
+toolchain, release `rattle-3237c1496`, on your `PATH`):
+
+```sh
+git clone https://github.com/JehadurRE/rattle-plantuml
+cd rattle-plantuml
+rattle-run --release --build-only -o build/rattle-plantuml src/main.rt
+./build/rattle-plantuml --version
+```
+
+Docker (no published image yet — build the binary first, then the
+`FROM scratch` image copies it in):
+
+```sh
+rattle-run --release --build-only -o rattle-plantuml src/main.rt
+docker build -t rattle-plantuml .
+docker run --rm -i rattle-plantuml -pipe < diagram.puml > diagram.svg
+```
+
 ## Quick start
 
 ```sh
@@ -140,14 +174,16 @@ Needs the community rattleup prebuilt toolchain (release
 `rattle-3237c1496`, same as rattle-mermaid):
 
 ```sh
-bin/rattle-run --build-only -o build/rattle-plantuml src/main.rt   # default
-bin/rattle-run --release --build-only -o build/rattle-plantuml src/main.rt
-bin/rattle-run --proved --release --build-only -o build/rattle-plantuml src/main.rt
+rattle-run --build-only -o build/rattle-plantuml src/main.rt   # default
+rattle-run --release --build-only -o build/rattle-plantuml src/main.rt
+rattle-run --proved --release --build-only -o build/rattle-plantuml src/main.rt
 ./tests/run.sh   # 44 golden fixtures + CLI/error/fuzz checks (72 tests)
 ```
 
-Docker: `docker build -t rattle-plantuml .` with the binary beside the
-`Dockerfile` gives a `FROM scratch` image.
+(`rattle-run` is the toolchain's `bin/rattle-run`; put it on your `PATH`
+or set `RATTLE_RUN` for the tests.) Docker is covered under
+[Install](#install) above: build the binary first, then
+`docker build -t rattle-plantuml .` gives a `FROM scratch` image.
 
 ## Honest limits
 

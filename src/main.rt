@@ -1755,7 +1755,10 @@ fn participant_shape(
                     esc(border)
                 ));
             }
-            o.push_str(&svg_text(cx, top + 34.0 + fs * 0.35, &p.label, fs, "middle", fg, "bold"));
+            // Label clear below the circle (bottom at top+29, entity
+            // underline at top+31): baseline at top+40+0.35fs leaves a
+            // visible gap instead of touching the icon.
+            o.push_str(&svg_text(cx, top + 40.0 + fs * 0.35, &p.label, fs, "middle", fg, "bold"));
         }
         _ => {
             o.push_str(&format!(
